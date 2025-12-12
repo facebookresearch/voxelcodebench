@@ -1,10 +1,10 @@
-# VoxelCodeBench2
+# VoxelCodeBench
 
-A comprehensive benchmarking framework for evaluating Large Language Models (LLMs) on their ability to generate Python code for 3D voxel-based scene creation in Unreal Engine.
+A comprehensive benchmarking framework for evaluating Large Language Models (LLMs) on their ability to generate Python code for 3D voxel-based scene creation.
 
 ## 📖 Overview
 
-VoxelCodeBench2 enables systematic evaluation of LLM code generation capabilities through:
+VoxelCodeBench enables systematic evaluation of LLM code generation capabilities through:
 - **Multi-Provider Support**: AWS Bedrock (Claude), Google Gemini, and OpenAI models
 - **Automated Testing**: Execute generated code in Unreal Engine and capture screenshots
 - **Human Evaluation**: Interactive web interfaces for ranking and comparing results
@@ -12,7 +12,7 @@ VoxelCodeBench2 enables systematic evaluation of LLM code generation capabilitie
 
 ## 🎮 Unreal Engine Setup Required
 
-**⚠️ Before using VoxelCodeBench2, you need to download and run the pre-built Unreal Engine application with VoxelPlugin and PixelStreaming.**
+**⚠️ Before using VoxelCodeBench, you need to download and run the pre-built Unreal Engine application with VoxelPlugin and PixelStreaming.**
 
 📖 **[Complete Setup Guide](docs/UNREAL_ENGINE_SETUP.md)** - Detailed instructions for:
 - Downloading the pre-built VoxelCodeBench application
@@ -106,7 +106,7 @@ See the [full setup guide](docs/UNREAL_ENGINE_SETUP.md) for complete instruction
 
 ```bash
 git clone <repository-url>
-cd VoxelCodeBench2
+cd VoxelCodeBench
 ```
 
 ### 2. Install Python Dependencies
@@ -204,33 +204,44 @@ asyncio.run(run_single_test_async("./codes/task_001.py"))
 
 ```
 VoxelCodeBench2/
-├── VoxelCodeBench_OnlyModels.py  # Main code generation script
-├── runner.py                      # WebSocket test execution
-├── replace_call_python.py         # Code transformation utilities
-├── test_reload_current_level.py   # Example test for resetting scene
-├── generate_prompt.py             # Task generation script (see below)
-├── voxelcodebench_final_tasks.json # Benchmark task dataset (1200+ tasks)
+├── README.md                      # Main documentation
+├── LICENSE                        # MIT License
 ├── requirements.txt               # Python dependencies
 ├── .env.example                   # Environment variable template
-├── .gitignore                     # Git ignore patterns
 │
-├── distribute_sampling.sh         # SLURM: Distributed execution (Meta-specific)
-├── distribute_voxelcodebench.sh   # SLURM: Distributed generation (Meta-specific)
+├── scripts/                       # Main execution scripts
+│   ├── VoxelCodeBench_OnlyModels.py  # Code generation
+│   ├── runner.py                     # Test execution
+│   └── test_reload_current_level.py  # Scene reset
 │
-├── LiveEval/                      # Interactive web interface
-│   ├── app.py                     # FastAPI server with Gradio
-│   ├── player.html                # WebRTC player interface
-│   ├── scripts/                   # JavaScript assets
-│   ├── images/                    # UI assets
-│   └── css/                       # Stylesheets
+├── tools/                         # Internal utilities
+│   ├── replace_call_python.py         # Code transformation
+│   └── generate_prompt.py             # Task generation
 │
-├── Webapp/                        # Screenshot evaluation tool
-│   ├── screenshot_ranking_app.html     # Human evaluation interface
-│   ├── screenshot_ranking_server.py    # Flask server
-│   └── README_RANKING_APP.md          # Webapp documentation
+├── benchmarks/                    # Benchmark data
+│   └── voxelcodebench_final_tasks.json  # 1200+ tasks
 │
-└── api/                           # API examples (not included)
-    └── api_voxelcodebench/       # VoxelPlugin Python API examples
+├── docs/                          # Documentation
+│   ├── UNREAL_ENGINE_SETUP.md         # UE installation guide
+│   └── RELEASE_SUMMARY.md             # Release notes
+│
+├── examples/                      # Example code
+│   └── README.md                      # Examples overview
+│
+├── distribution/                  # HPC distribution scripts
+│   ├── distribute_sampling.sh         # SLURM execution
+│   ├── distribute_voxelcodebench.sh   # SLURM generation
+│   └── README.md                      # Distribution guide
+│
+├── LiveEvalDemo/                  # Interactive web interface
+│   ├── app.py                         # FastAPI server with Gradio
+│   ├── images/                        # UI assets
+│   └── scripts/                       # JavaScript assets
+│
+└── HumanEvaluationApp/            # Screenshot ranking tool
+    ├── screenshot_ranking_app.html     # Web interface
+    ├── screenshot_ranking_server.py    # Flask server
+    └── README_RANKING_APP.md          # Detailed documentation
 ```
 
 ### Task Generation (`generate_prompt.py`)
@@ -375,18 +386,45 @@ for code_file in os.listdir("./codes"):
 
 ### 3. Human Evaluation
 
-Use the Webapp tool to rank screenshots:
+Use the HumanEvaluationApp to manually rank and compare screenshot outputs from different models:
 
 ```bash
-cd Webapp
+cd HumanEvaluationApp
 python screenshot_ranking_server.py
 ```
 
-Open `http://localhost:5000` and follow the ranking workflow.
+Open `http://localhost:5000` in your browser.
 
-## 🎮 LiveEval Usage
+**Features:**
+- 📊 Task-by-task screenshot review
+- ✅ Quality assessment per model
+- ⭐ Best model selection
+- 📝 Optional notes for each rendering
+- 💾 Save/load rankings
+- 📥 Export to CSV
+- 🖼️ Click images to zoom
+- ⌨️ Keyboard shortcuts (arrow keys for navigation)
 
-The LiveEval interface provides real-time interaction:
+**Setup:**
+1. Organize screenshots in directories by model:
+   ```
+   screenshots/
+     model1/
+       task_001_screenshot.png
+       task_002_screenshot.png
+     model2/
+       task_001_screenshot.png
+   ```
+
+2. Ensure `benchmarks/voxelcodebench_final_tasks.json` contains task metadata
+
+3. Configure paths in the web interface or modify defaults in `screenshot_ranking_server.py`
+
+See [`HumanEvaluationApp/README_RANKING_APP.md`](HumanEvaluationApp/README_RANKING_APP.md) for complete documentation.
+
+## 🎮 LiveEvalDemo Usage
+
+The LiveEvalDemo interface provides real-time interaction with Unreal Engine:
 
 1. Start the server:
 ```bash
