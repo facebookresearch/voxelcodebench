@@ -474,8 +474,8 @@ if __name__ == "__main__":
         default=None,
         help='Model names/IDs to use for code generation (space-separated list). '
              'For bedrock: e.g., us.anthropic.claude-sonnet-4-5-20250929-v1:0. '
-             'For gemini: e.g., gemini-1.5-pro, gemini-1.5-flash, gemini-2.0-flash-exp. '
-             'For openai: e.g., gpt-4, gpt-5, gpt-4-turbo, gpt-3.5-turbo'
+             'For gemini: e.g., gemini-pro-latest, gemini-3-pro-preview, gemini-2.5-pro. '
+             'For openai: e.g., gpt-5, gpt-5-chat'
     )
     parser.add_argument(
         '--output-dir',
@@ -509,7 +509,7 @@ if __name__ == "__main__":
         if args.provider == 'bedrock':
             args.model_names = ["us.anthropic.claude-sonnet-4-5-20250929-v1:0"]
         elif args.provider == 'gemini':
-            args.model_names = ["gemini-1.5-pro"]
+            args.model_names = ["gemini-3-pro-preview"]
         elif args.provider == 'openai':
             args.model_names = ["gpt-4-turbo"]
 

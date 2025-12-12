@@ -154,32 +154,32 @@ TEST_RELOAD_LEVEL_PATH=./test_reload_current_level.py
 
 ```bash
 # Using AWS Bedrock (Claude)
-python VoxelCodeBench_OnlyModels.py \
+python scripts/VoxelCodeBench_OnlyModels.py \
   --provider bedrock \
   --model-names us.anthropic.claude-sonnet-4-5-20250929-v1:0 \
   --output-dir ./codes \
   --max-concurrent 2
 
 # Using Google Gemini
-python VoxelCodeBench_OnlyModels.py \
+python scripts/VoxelCodeBench_OnlyModels.py \
   --provider gemini \
   --model-names gemini-1.5-pro gemini-2.0-flash-exp \
   --gemini-api-key <your-key> \
   --output-dir ./codes
 
 # Using OpenAI
-python VoxelCodeBench_OnlyModels.py \
+python scripts/VoxelCodeBench_OnlyModels.py \
   --provider openai \
   --model-names gpt-4-turbo gpt-4 \
   --openai-api-key <your-key> \
   --output-dir ./codes
 ```
 
-### Option 2: Interactive LiveEval Interface
+### Option 2: Interactive LiveEvalDemo Interface
 
 ```bash
-cd LiveEval
-python app.py
+# Run from repository root
+python LiveEvalDemo/app.py
 ```
 
 Then open your browser to `http://localhost:8001`
@@ -194,7 +194,10 @@ Features:
 
 ```python
 import asyncio
-from runner import run_single_test_async
+import sys
+sys.path.insert(0, '.')  # Add repo root to path
+
+from scripts.runner import run_single_test_async
 
 # Execute a generated Python file in Unreal Engine
 asyncio.run(run_single_test_async("./codes/task_001.py"))
@@ -424,25 +427,44 @@ See [`HumanEvaluationApp/README_RANKING_APP.md`](HumanEvaluationApp/README_RANKI
 
 ## 🎮 LiveEvalDemo Usage
 
-The LiveEvalDemo interface provides real-time interaction with Unreal Engine:
+The LiveEvalDemo interface provides real-time interaction with Unreal Engine and now supports multiple LLM providers:
 
 1. Start the server:
 ```bash
-cd LiveEval
-python app.py
+# Run from repository root
+python LiveEvalDemo/app.py
 ```
 
 2. Navigate to `http://localhost:8001`
 
-3. Select a model from the dropdown
+3. **Select your provider**: Choose from:
+   - **AWS Bedrock** (Claude models) - Uses AWS credentials configured via `aws configure`
+   - **Google Gemini** - Requires `GEMINI_API_KEY` environment variable or manual input
+   - **OpenAI** (GPT models) - Requires `OPENAI_API_KEY` environment variable or manual input
 
-4. Enter your prompt (e.g., "Create a red cube at position (0, 0, 50)")
+4. **Select a model** from the dropdown (automatically updates based on provider):
+   - **Bedrock**: Claude Sonnet 4.5, Claude 3.7 Sonnet, Claude 3.5 Haiku, etc.
+   - **Gemini**: gemini-2.0-flash-exp, gemini-1.5-pro, gemini-1.5-flash
+   - **OpenAI**: gpt-4-turbo, gpt-4, gpt-3.5-turbo
 
-5. Click "Generate Code"
+5. **(Optional)** Enter API key if not set in environment variables
 
-6. View the WebRTC stream showing the generated scene
+6. Enter your prompt (e.g., "Create a red pyramid at position (0, 0, 100)")
 
-7. Use "Reset Scene" to clear between generations
+7. Click "Generate Code"
+
+8. View the WebRTC stream showing the generated scene
+
+9. Use "Reset Scene" to clear between generations
+
+**Features:**
+- 🌐 Multi-provider support (Bedrock, Gemini, OpenAI)
+- 🔄 Dynamic model selection based on provider
+- 🔑 API key input with environment variable fallback
+- 📹 Real-time WebRTC streaming from Unreal Engine
+- 💻 Live code generation and execution
+- 🎨 Interactive scene manipulation
+- 🔄 One-click scene reset
 
 ## 🛠️ Troubleshooting
 

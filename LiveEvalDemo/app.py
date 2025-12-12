@@ -15,8 +15,30 @@ import sys
 import time
 import asyncio
 from dotenv import load_dotenv
-from replace_call_python import process_file, in_place_replace
-from runner import run_single_test_async
+
+# Add parent directory to path to allow imports from tools/ and scripts/
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from tools.replace_call_python import process_file, in_place_replace
+from scripts.runner import run_single_test_async
+
+# Google Gemini imports
+try:
+    import google.generativeai as genai
+    GEMINI_AVAILABLE = True
+except ImportError:
+    GEMINI_AVAILABLE = False
+    print("[WARNING] google-generativeai not installed. Gemini models will not be available.")
+    print("[WARNING] Install with: pip install google-generativeai")
+
+# OpenAI imports
+try:
+    from openai import OpenAI
+    OPENAI_AVAILABLE = True
+except ImportError:
+    OPENAI_AVAILABLE = False
+    print("[WARNING] openai not installed. OpenAI models will not be available.")
+    print("[WARNING] Install with: pip install openai")
 
 # Load environment variables
 load_dotenv()
@@ -229,88 +251,193 @@ async def catch_all_websocket(websocket: WebSocket, path: str):
         print(f"❌ WebSocket error on /{path}: {e}")
 
 # Configure your AI API
-# openai.api_key = "your-api-key"
-def generate_code(prompt, model_id):
-    # clean_level()
+def generate_code_bedrock(prompt, model_id):
+    """AWS Bedrock Claude implementation"""
     try:
         aws_region = os.environ.get('AWS_REGION', 'us-west-2')
         bedrock = boto3.client(service_name="bedrock-runtime", region_name=aws_region)
-        list_apis = ["api_voxelcodebench"]
 
-        for api in list_apis:
-            repo_path = os.environ.get('VOXEL_API_PATH', './api/api_voxelcodebench/')
-            repo_code = read_repo_files(repo_path)
+        repo_path = os.environ.get('VOXEL_API_PATH', './api/api_voxelcodebench/')
+        repo_code = read_repo_files(repo_path)
 
-            input_length = len(repo_code)
-            if input_length < 20000:
-                max_tokens = 2048
-            elif input_length < 80000:
-                max_tokens = 4096
-            else:
-                max_tokens = 8192
+        input_length = len(repo_code)
+        max_tokens = 8192
 
-            max_tokens = 8192
-            print(f"[INFO] Input length: {input_length} chars | max_tokens set to {max_tokens}")
-            OUTPUT_FILE = "/tmp/elephant4.py"
-            os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
-            # ✅ Bedrock uses "system" field instead of system role message
-            body = json.dumps({
-                "system": SYSTEM_PROMPT.strip(),
-                "messages": [
-                    {
-                        "role": "user",
-                        "content": f"""
-                        Here are files from the repository:
+        print(f"[INFO] Input length: {input_length} chars | max_tokens set to {max_tokens}")
 
-                        {repo_code}
+        body = json.dumps({
+            "system": SYSTEM_PROMPT.strip(),
+            "messages": [
+                {
+                    "role": "user",
+                    "content": f"""
+                    Here are files from the repository:
 
-                        {prompt.strip()}
-                        """
-                                    }
-                                ],
-                                "max_tokens": max_tokens,
-                                "anthropic_version": "bedrock-2023-05-31"
-                            })
+                    {repo_code}
 
-            print("[INFO] Invoking Claude model through AWS Bedrock...")
-            # Use model ID directly if it starts with 'arn:', otherwise construct ARN if AWS_ACCOUNT_ID is set
-            if model_id.startswith('arn:'):
-                model_arn = model_id
-            elif 'AWS_ACCOUNT_ID' in os.environ:
-                aws_account_id = os.environ['AWS_ACCOUNT_ID']
-                model_arn = f"arn:aws:bedrock:{aws_region}:{aws_account_id}:inference-profile/{model_id}"
-            else:
-                # Use model ID directly (works for cross-region inference profiles)
-                model_arn = model_id
+                    {prompt.strip()}
+                    """
+                }
+            ],
+            "max_tokens": max_tokens,
+            "anthropic_version": "bedrock-2023-05-31"
+        })
 
-            response = bedrock.invoke_model(
-                body=body,
-                modelId=model_arn
-            )
+        print("[INFO] Invoking Claude model through AWS Bedrock...")
 
-            result = json.loads(response["body"].read())
-            output_text = result["content"][0]["text"]
+        # Use model ID directly if it starts with 'arn:', otherwise construct ARN if AWS_ACCOUNT_ID is set
+        if model_id.startswith('arn:'):
+            model_arn = model_id
+        elif 'AWS_ACCOUNT_ID' in os.environ:
+            aws_account_id = os.environ['AWS_ACCOUNT_ID']
+            model_arn = f"arn:aws:bedrock:{aws_region}:{aws_account_id}:inference-profile/{model_id}"
+        else:
+            # Use model ID directly (works for cross-region inference profiles)
+            model_arn = model_id
 
-            # Extract Python code from markdown output
-            python_code = extract_python_code(output_text)
-            python_code = in_place_replace(python_code)
-            # python_code = in_place_replace2(python_code)
+        response = bedrock.invoke_model(
+            body=body,
+            modelId=model_arn
+        )
 
-            os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
-            with open(OUTPUT_FILE, "w+", encoding="utf-8") as f:
-                f.write(python_code)
+        result = json.loads(response["body"].read())
+        output_text = result["content"][0]["text"]
 
-            print(f"[✅] Generated script saved to: {OUTPUT_FILE}")
+        # Extract Python code from markdown output
+        python_code = extract_python_code(output_text)
+        python_code = in_place_replace(python_code)
 
-            execute_with_subprocess(python_code)
-            replacement = '''import time;import unreal_runtime as ur;path = ur.TakeScreenshot("test4.jpeg");print(f"Screenshot saved at: {path}")'''
-            execute_with_subprocess(replacement)
-            return f"""# Generated code for: {prompt}
+        print(f"[✅] Generated code successfully")
+        execute_with_subprocess(python_code)
 
-{python_code}
-"""
+        return f"""# Generated code for: {prompt}\n\n{python_code}"""
     except Exception as e:
         return f"Error: {str(e)}"
+
+
+def generate_code_gemini(prompt, model_id, api_key):
+    """Google Gemini implementation"""
+    if not GEMINI_AVAILABLE:
+        return "Error: google-generativeai is not installed. Install with: pip install google-generativeai"
+
+    try:
+        genai.configure(api_key=api_key)
+
+        repo_path = os.environ.get('VOXEL_API_PATH', './api/api_voxelcodebench/')
+        repo_code = read_repo_files(repo_path)
+
+        max_tokens = 8192
+
+        print(f"[INFO] Using Gemini model: {model_id}")
+
+        # Create the model with system instruction
+        model = genai.GenerativeModel(
+            model_name=model_id,
+            system_instruction=SYSTEM_PROMPT.strip()
+        )
+
+        user_prompt = f"""
+        Here are files from the repository:
+
+        {repo_code}
+
+        {prompt.strip()}
+        """
+
+        print("[INFO] Invoking Gemini model...")
+
+        response = model.generate_content(
+            user_prompt,
+            generation_config=genai.types.GenerationConfig(
+                max_output_tokens=max_tokens,
+                temperature=0.7,
+            )
+        )
+
+        output_text = response.text
+
+        # Extract Python code from markdown output
+        python_code = extract_python_code(output_text)
+        python_code = in_place_replace(python_code)
+
+        print(f"[✅] Generated code successfully")
+        execute_with_subprocess(python_code)
+
+        return f"""# Generated code for: {prompt}\n\n{python_code}"""
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+
+def generate_code_openai(prompt, model_id, api_key):
+    """OpenAI implementation"""
+    if not OPENAI_AVAILABLE:
+        return "Error: openai is not installed. Install with: pip install openai"
+
+    try:
+        client = OpenAI(api_key=api_key)
+
+        repo_path = os.environ.get('VOXEL_API_PATH', './api/api_voxelcodebench/')
+        repo_code = read_repo_files(repo_path)
+
+        max_tokens = 8192
+
+        print(f"[INFO] Using OpenAI model: {model_id}")
+
+        user_prompt = f"""
+        Here are files from the repository:
+
+        {repo_code}
+
+        {prompt.strip()}
+        """
+
+        print("[INFO] Invoking OpenAI model...")
+
+        response = client.chat.completions.create(
+            model=model_id,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT.strip()},
+                {"role": "user", "content": user_prompt}
+            ],
+            max_tokens=max_tokens,
+            temperature=0.7,
+        )
+
+        output_text = response.choices[0].message.content
+
+        # Extract Python code from markdown output
+        python_code = extract_python_code(output_text)
+        python_code = in_place_replace(python_code)
+
+        print(f"[✅] Generated code successfully")
+        execute_with_subprocess(python_code)
+
+        return f"""# Generated code for: {prompt}\n\n{python_code}"""
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+
+def generate_code(prompt, provider, model_id, api_key=None):
+    """Main function that routes to appropriate provider"""
+    print(f"[INFO] Using provider: {provider}")
+    print(f"[INFO] Using model: {model_id}")
+
+    if provider == "bedrock":
+        return generate_code_bedrock(prompt, model_id)
+    elif provider == "google":
+        if not api_key:
+            api_key = os.environ.get('GEMINI_API_KEY')
+        if not api_key:
+            return "Error: GEMINI_API_KEY not set. Please provide API key or set environment variable."
+        return generate_code_gemini(prompt, model_id, api_key)
+    elif provider == "openai":
+        if not api_key:
+            api_key = os.environ.get('OPENAI_API_KEY')
+        if not api_key:
+            return "Error: OPENAI_API_KEY not set. Please provide API key or set environment variable."
+        return generate_code_openai(prompt, model_id, api_key)
+    else:
+        return f"Error: Unknown provider '{provider}'"
 
 # Use iframe to load the HTML page
 webrtc_interface = '''
@@ -323,7 +450,7 @@ webrtc_interface = '''
 
 # Create Gradio interface
 with gr.Blocks(theme=gr.themes.Soft()) as gradio_app:
-    gr.Markdown("# 🤖 VoxelCodeBench")
+    gr.Markdown("# 🤖 VoxelCodeBench - Multi-Provider Code Generation")
 
     with gr.Row():
         # Panel 1: WebRTC Video
@@ -331,28 +458,99 @@ with gr.Blocks(theme=gr.themes.Soft()) as gradio_app:
             gr.Markdown("### 📹 WebRTC Stream")
             gr.HTML(webrtc_interface)
 
-        # Panel 2: Prompt Input
+        # Panel 2: Prompt Input & Configuration
         with gr.Column(scale=1):
-            gr.Markdown("### ✍️ Enter Your Prompt")
+            gr.Markdown("### ✍️ Configuration")
+
+            # Provider selector
+            provider_selector = gr.Radio(
+                choices=["bedrock", "google", "openai"],
+                value="bedrock",
+                label="🌐 Select Provider",
+                interactive=True
+            )
 
             # Model selector dropdown
             model_selector = gr.Dropdown(
                 choices=[
-                    "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
-                    "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
-                    "us.anthropic.claude-3-5-haiku-20241022-v1:0",
+                    # Bedrock models
                     "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+                    "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+                    "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+                    "us.anthropic.claude-3-5-haiku-20241022-v1:0",
                     "us.anthropic.claude-haiku-4-5-20251001-v1:0",
                     "us.anthropic.claude-sonnet-4-20250514-v1:0",
                 ],
-                value="us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+                value="us.anthropic.claude-sonnet-4-5-20250929-v1:0",
                 label="🤖 Select Model",
                 interactive=True
             )
 
+            # API key input (for Gemini/OpenAI)
+            api_key_input = gr.Textbox(
+                label="🔑 API Key (optional - uses env var if not provided)",
+                placeholder="Enter API key for Gemini/OpenAI",
+                type="password",
+                visible=False
+            )
+
+            # Update model choices and API key visibility based on provider
+            def update_ui_for_provider(provider):
+                if provider == "bedrock":
+                    return {
+                        model_selector: gr.Dropdown(
+                            choices=[
+                                "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+                                "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+                                "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+                                "us.anthropic.claude-3-5-haiku-20241022-v1:0",
+                                "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+                                "us.anthropic.claude-sonnet-4-20250514-v1:0",
+                            ],
+                            value="us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+                            label="🤖 Select Claude Model"
+                        ),
+                        api_key_input: gr.Textbox(visible=False)
+                    }
+                elif provider == "google":
+                    return {
+                        model_selector: gr.Dropdown(
+                            choices=[
+                                "gemini-pro-latest",
+                                "gemini-3-pro-preview",
+                                "gemini-2.5-pro"
+                            ],
+                            value="gemini-pro-latest",
+                            label="🤖 Select Gemini Model"
+                        ),
+                        api_key_input: gr.Textbox(visible=True, label="🔑 Gemini API Key (optional - uses GEMINI_API_KEY env var if not provided)")
+                    }
+                elif provider == "openai":
+                    return {
+                        model_selector: gr.Dropdown(
+                            choices=[
+                                "gpt-5",
+                                "gpt-5-mini",
+                                "gpt-5-nano",
+                                "gpt-5-chat",
+                            ],
+                            value="gpt-5",
+                            label="🤖 Select OpenAI Model"
+                        ),
+                        api_key_input: gr.Textbox(visible=True, label="🔑 OpenAI API Key (optional - uses OPENAI_API_KEY env var if not provided)")
+                    }
+
+            provider_selector.change(
+                fn=update_ui_for_provider,
+                inputs=[provider_selector],
+                outputs=[model_selector, api_key_input]
+            )
+
+            gr.Markdown("### ✍️ Enter Your Prompt")
+
             prompt = gr.Textbox(
-                lines=15,
-                placeholder="Enter your coding prompt here..."
+                lines=10,
+                placeholder="Enter your coding prompt here...\n\nExample: Create a red pyramid at position (0, 0, 100)"
             )
 
             with gr.Row():
@@ -369,7 +567,7 @@ with gr.Blocks(theme=gr.themes.Soft()) as gradio_app:
             )
 
     # Connect button actions
-    btn.click(generate_code, inputs=[prompt, model_selector], outputs=code)
+    btn.click(generate_code, inputs=[prompt, provider_selector, model_selector, api_key_input], outputs=code)
     reset_btn.click(fn=clean_level, inputs=None, outputs=None)
 
 # Mount Gradio AFTER static files
