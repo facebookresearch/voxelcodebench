@@ -1,0 +1,542 @@
+# VoxelCodeBench2
+
+A comprehensive benchmarking framework for evaluating Large Language Models (LLMs) on their ability to generate Python code for 3D voxel-based scene creation in Unreal Engine.
+
+## 📖 Overview
+
+VoxelCodeBench2 enables systematic evaluation of LLM code generation capabilities through:
+- **Multi-Provider Support**: AWS Bedrock (Claude), Google Gemini, and OpenAI models
+- **Automated Testing**: Execute generated code in Unreal Engine and capture screenshots
+- **Human Evaluation**: Interactive web interfaces for ranking and comparing results
+- **Live Development**: Real-time code generation with WebRTC streaming
+
+## 🎮 Unreal Engine Setup Required
+
+**⚠️ Before using VoxelCodeBench2, you need to download and run the pre-built Unreal Engine application with VoxelPlugin and PixelStreaming.**
+
+📖 **[Complete Setup Guide](docs/UNREAL_ENGINE_SETUP.md)** - Detailed instructions for:
+- Downloading the pre-built VoxelCodeBench application
+- Running with PixelStreaming on Windows/Linux
+- Environment configuration and troubleshooting
+
+**Quick Setup Steps:**
+
+1. **Download** the pre-built VoxelCodeBench application:
+   ```bash
+   # PLACEHOLDER: Download link will be provided
+   wget https://example.com/VoxelCodeBench_Linux.tar.gz
+   tar -xzf VoxelCodeBench_Linux.tar.gz
+   ```
+
+2. **Run** the application with PixelStreaming:
+   ```bash
+   # Set environment
+   export CUDA_VISIBLE_DEVICES=0
+
+   # Install Vulkan SDK (if not already installed)
+   # See detailed instructions in the setup guide
+
+   # Launch (adjust path to your download location)
+   cd ~/VoxelCodeBench/Linux
+   ./Sila.sh -AudioMixer -PixelStreamingIP=127.0.0.1 \
+     -PixelStreamingPort=9002 -graphicsadapter=0 \
+     -NoScreenMessages -RenderOffScreen -nosound
+   ```
+
+See the [full setup guide](docs/UNREAL_ENGINE_SETUP.md) for complete instructions and platform-specific details.
+
+## 🎯 Key Features
+
+- 🤖 **Multiple LLM Providers**: Support for Claude, Gemini, and GPT models
+- 🎮 **Unreal Engine Integration**: Execute code via WebSocket in real-time
+- 📸 **Screenshot Capture**: Automatic visual output for evaluation
+- 🌐 **Web Interfaces**:
+  - LiveEval: Interactive code generation with live preview
+  - Webapp: Human evaluation tool for ranking screenshots
+- ⚡ **Concurrent Processing**: Parallel code generation with rate limiting
+- 🔄 **Retry Logic**: Built-in exponential backoff for API reliability
+
+## 🏗️ Architecture
+
+```
+┌─────────────────┐
+│   User Prompt   │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  LLM Provider   │  ◄── AWS Bedrock / Gemini / OpenAI
+│  (Code Gen)     │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Python Code    │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│ Unreal Engine   │  ◄── WebSocket Execution
+│  (via runner)   │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Screenshot     │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│   Evaluation    │  ◄── Human ranking
+└─────────────────┘
+```
+
+## 📋 Prerequisites
+
+- **Python 3.8+**
+- **Unreal Engine** with VoxelPlugin and PixelStreaming enabled
+- **API Keys** (depending on provider):
+  - AWS credentials configured for Bedrock (via `aws configure`)
+  - Google Gemini API key
+  - OpenAI API key
+
+## 🚀 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd VoxelCodeBench2
+```
+
+### 2. Install Python Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file (use `.env.example` as template):
+
+```bash
+# API Repository Path (path to voxel API code examples)
+VOXEL_API_PATH=./api/api_voxelcodebench/
+
+# AWS Configuration (for Bedrock)
+AWS_REGION=us-west-2
+# AWS_ACCOUNT_ID=<optional, only needed for custom ARNs>
+
+# Google Gemini API Key (for Gemini models)
+GEMINI_API_KEY=<your-gemini-api-key>
+
+# OpenAI API Key (for OpenAI models)
+OPENAI_API_KEY=<your-openai-api-key>
+
+# WebSocket Configuration (for runner.py)
+WEBSOCKET_URI=ws://localhost:9002
+
+# Unreal Engine Paths (optional, for LiveEval)
+TEST_RELOAD_LEVEL_PATH=./test_reload_current_level.py
+```
+
+### 4. Set Up Unreal Engine
+
+1. Install Unreal Engine (version compatible with VoxelPlugin)
+2. Install VoxelPlugin
+3. Enable PixelStreaming plugin
+4. Configure WebSocket port (default: 9002)
+5. Launch your Unreal Engine project with PixelStreaming enabled
+
+## 📖 Quick Start
+
+### Option 1: Generate Code with CLI
+
+```bash
+# Using AWS Bedrock (Claude)
+python VoxelCodeBench_OnlyModels.py \
+  --provider bedrock \
+  --model-names us.anthropic.claude-sonnet-4-5-20250929-v1:0 \
+  --output-dir ./codes \
+  --max-concurrent 2
+
+# Using Google Gemini
+python VoxelCodeBench_OnlyModels.py \
+  --provider gemini \
+  --model-names gemini-1.5-pro gemini-2.0-flash-exp \
+  --gemini-api-key <your-key> \
+  --output-dir ./codes
+
+# Using OpenAI
+python VoxelCodeBench_OnlyModels.py \
+  --provider openai \
+  --model-names gpt-4-turbo gpt-4 \
+  --openai-api-key <your-key> \
+  --output-dir ./codes
+```
+
+### Option 2: Interactive LiveEval Interface
+
+```bash
+cd LiveEval
+python app.py
+```
+
+Then open your browser to `http://localhost:8001`
+
+Features:
+- Real-time WebRTC streaming from Unreal Engine
+- Interactive code generation
+- Model selection dropdown
+- Scene reset functionality
+
+### Option 3: Run Tests with Execution
+
+```python
+import asyncio
+from runner import run_single_test_async
+
+# Execute a generated Python file in Unreal Engine
+asyncio.run(run_single_test_async("./codes/task_001.py"))
+```
+
+## 📁 Project Structure
+
+```
+VoxelCodeBench2/
+├── VoxelCodeBench_OnlyModels.py  # Main code generation script
+├── runner.py                      # WebSocket test execution
+├── replace_call_python.py         # Code transformation utilities
+├── test_reload_current_level.py   # Example test for resetting scene
+├── generate_prompt.py             # Task generation script (see below)
+├── voxelcodebench_final_tasks.json # Benchmark task dataset (1200+ tasks)
+├── requirements.txt               # Python dependencies
+├── .env.example                   # Environment variable template
+├── .gitignore                     # Git ignore patterns
+│
+├── distribute_sampling.sh         # SLURM: Distributed execution (Meta-specific)
+├── distribute_voxelcodebench.sh   # SLURM: Distributed generation (Meta-specific)
+│
+├── LiveEval/                      # Interactive web interface
+│   ├── app.py                     # FastAPI server with Gradio
+│   ├── player.html                # WebRTC player interface
+│   ├── scripts/                   # JavaScript assets
+│   ├── images/                    # UI assets
+│   └── css/                       # Stylesheets
+│
+├── Webapp/                        # Screenshot evaluation tool
+│   ├── screenshot_ranking_app.html     # Human evaluation interface
+│   ├── screenshot_ranking_server.py    # Flask server
+│   └── README_RANKING_APP.md          # Webapp documentation
+│
+└── api/                           # API examples (not included)
+    └── api_voxelcodebench/       # VoxelPlugin Python API examples
+```
+
+### Task Generation (`generate_prompt.py`)
+
+The repository includes a comprehensive task generation script that creates the benchmark dataset with 1200+ diverse tasks across three main categories:
+
+**How to Generate New Tasks:**
+```bash
+python generate_prompt.py
+```
+
+This will create a new `voxelcodebench_final_tasks.json` file with:
+
+**1. Symbolic Reasoning (400 tasks)**
+- **Discrete Placement** (60 tasks): Basic voxel placement at specific coordinates
+- **Pattern Reconstruction** (60 tasks): Create 2D/3D patterns (grids, letters, numbers)
+- **Single 3D Object Shape** (100 tasks): Individual geometric primitives (spheres, cubes, pyramids)
+- **Multiple 3D Object Shapes** (100 tasks): Multiple objects with spatial relationships
+- **Simple Spatial Arrangements** (80 tasks): Linear, circular, and grid formations
+
+**2. Geometric Construction (500 tasks)**
+- **Parameterized Primitives** (125 tasks): Complex shapes (arches, spirals, helixes, gears)
+- **Geometry Operations** (125 tasks): Boolean operations (union, subtract, intersect)
+- **Iterative Construction** (125 tasks): Procedural patterns (staircases, fractals, waves)
+- **Surface Generation** (125 tasks): Smooth surfaces, terrain, organic forms
+
+**3. Artistic Composition (300 tasks)**
+- **Everyday Objects** (70 tasks): Furniture, tools, electronics, kitchen items
+- **Animals** (40 tasks): Various animals in different poses
+- **Vehicles** (40 tasks): Cars, airplanes, boats, spacecraft
+- **Housing & Buildings** (40 tasks): Houses, castles, bridges, towers
+- **Natural Forms** (40 tasks): Trees, flowers, mountains, celestial objects
+- **Fruits** (30 tasks): Realistic fruit representations
+- **Writing Systems - Words** (20 tasks): Text in various scripts (Latin, Chinese, Arabic, etc.)
+- **Writing Systems - Sentences** (20 tasks): Multi-word text arrangements
+
+**Task Structure:**
+```json
+{
+  "id": "symbolic_discrete_1",
+  "category": "symbolic_reasoning",
+  "subcategory": "discrete_placement",
+  "difficulty": "easy",
+  "prompt": "Place a Chartreuse cube at position (-760, -120, 280)."
+}
+```
+
+**Difficulty Distribution:**
+- **Easy**: Basic single-object tasks, simple placements
+- **Medium**: Multiple objects, moderate complexity
+- **Hard**: Complex spatial relationships, procedural patterns, advanced compositions
+
+The task generator uses controlled randomization with `random.seed(42)` for reproducibility. Each task includes color/material variations and appropriate difficulty scaling.
+
+### Distribution Scripts (Meta-Specific)
+
+The repository includes two SLURM distribution scripts for large-scale parallel execution:
+
+- **`distribute_voxelcodebench.sh`**: Distributes code generation tasks across 30 GPUs
+- **`distribute_sampling.sh`**: Distributes code execution and screenshot capture across 32 GPUs
+
+**Note**: These scripts are designed for Meta's internal SLURM cluster and require:
+- SLURM workload manager
+- Internal account names and QOS settings
+- Unreal Engine builds (`Sila.sh`)
+- Specific GPU configurations
+
+**For External Users**: These scripts serve as examples of how to parallelize VoxelCodeBench operations. You can:
+1. Adapt them to your own HPC/cloud infrastructure
+2. Use them as templates for other job schedulers (PBS, SGE, Kubernetes)
+3. Run tasks sequentially using the main scripts if parallel execution isn't needed
+
+## 🔧 Configuration
+
+### Model Selection
+
+**AWS Bedrock (Claude)**
+- `us.anthropic.claude-sonnet-4-5-20250929-v1:0` (Claude Sonnet 4.5)
+- `us.anthropic.claude-3-7-sonnet-20250219-v1:0` (Claude 3.7 Sonnet)
+- `us.anthropic.claude-3-5-haiku-20241022-v1:0` (Claude 3.5 Haiku)
+
+**Google Gemini**
+- `gemini-1.5-pro`
+- `gemini-1.5-flash`
+- `gemini-2.0-flash-exp`
+
+**OpenAI**
+- `gpt-4-turbo`
+- `gpt-4`
+- `gpt-3.5-turbo`
+
+### Task Format
+
+Tasks are defined in `voxelcodebench_final_tasks.json`:
+
+```json
+[
+  {
+    "id": "task_001",
+    "prompt": "Create a pyramid made of stone blocks at position (0, 0, 10)",
+    "category": "basic_shapes",
+    "difficulty": "easy"
+  }
+]
+```
+
+### Voxel API Reference
+
+The VoxelPlugin Python API supports:
+
+**Coordinate System**
+- X-axis: -800 to 800
+- Y-axis: -800 to 800
+- Z-axis: 0 to 600 (Z=0 is the floor)
+
+**Material Indices** (via `surface_type_array`):
+- 0-3: Ground materials (Gravel, Muddy Leaves, Wooden Floor)
+- 4-7: Metal materials (Bark, Gold, Black Metal, Metallic Blue)
+- 8-12: Natural materials (Grass variants, Ice, Pavement)
+- 13-21: Stone/Brick materials
+- 22-23: Wood and Copper
+- 24-32: Colored materials (Blue, White, Sand, Red, etc.)
+- 33: Glass
+
+## 📊 Evaluation Workflow
+
+### 1. Generate Code
+
+```bash
+python VoxelCodeBench_OnlyModels.py --provider bedrock --model-names <model-id>
+```
+
+### 2. Execute Tests (Optional)
+
+```python
+from runner import run_single_test_async
+import asyncio
+
+for code_file in os.listdir("./codes"):
+    asyncio.run(run_single_test_async(f"./codes/{code_file}"))
+```
+
+### 3. Human Evaluation
+
+Use the Webapp tool to rank screenshots:
+
+```bash
+cd Webapp
+python screenshot_ranking_server.py
+```
+
+Open `http://localhost:5000` and follow the ranking workflow.
+
+## 🎮 LiveEval Usage
+
+The LiveEval interface provides real-time interaction:
+
+1. Start the server:
+```bash
+cd LiveEval
+python app.py
+```
+
+2. Navigate to `http://localhost:8001`
+
+3. Select a model from the dropdown
+
+4. Enter your prompt (e.g., "Create a red cube at position (0, 0, 50)")
+
+5. Click "Generate Code"
+
+6. View the WebRTC stream showing the generated scene
+
+7. Use "Reset Scene" to clear between generations
+
+## 🛠️ Troubleshooting
+
+### WebSocket Connection Errors
+
+**Problem**: `Connection refused` when executing tests
+
+**Solutions**:
+1. Ensure Unreal Engine is running with PixelStreaming enabled
+2. Check WebSocket URI in environment variables matches your setup
+3. Verify firewall settings allow connections on port 9002
+
+### API Rate Limiting
+
+**Problem**: Throttling errors from LLM providers
+
+**Solutions**:
+1. Reduce `--max-concurrent` parameter (default: 2)
+2. The script includes exponential backoff retry logic
+3. For AWS Bedrock, request quota increases if needed
+
+### Import Errors
+
+**Problem**: Missing Python packages
+
+**Solution**:
+```bash
+pip install -r requirements.txt
+```
+
+### Generated Code Doesn't Execute
+
+**Problem**: Code runs but nothing appears in Unreal Engine
+
+**Solutions**:
+1. Check Z-coordinate is > 0 (floor is at Z=0)
+2. Verify coordinates are within bounds (X/Y: -800 to 800, Z: 0 to 600)
+3. Check material indices are valid (0-33)
+
+## 📚 API Documentation
+
+### VoxelCodeBench_OnlyModels.py
+
+```python
+python VoxelCodeBench_OnlyModels.py [OPTIONS]
+
+Options:
+  --provider {bedrock,gemini,openai}
+                        LLM provider to use
+  --model-names MODEL [MODEL ...]
+                        Model IDs (space-separated for multiple models)
+  --output-dir PATH     Output directory for generated code
+  --max-concurrent N    Maximum concurrent API requests (default: 2)
+  --gemini-api-key KEY  Google Gemini API key
+  --openai-api-key KEY  OpenAI API key
+```
+
+### runner.py
+
+```python
+import asyncio
+from runner import run_single_test_async
+
+# Execute code file in Unreal Engine
+asyncio.run(run_single_test_async("path/to/code.py"))
+```
+
+### replace_call_python.py
+
+```python
+from replace_call_python import in_place_replace
+
+# Transform generated code (handles specific Unreal Engine formatting)
+transformed_code = in_place_replace(original_code)
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Areas for improvement:
+
+- Additional LLM providers (Anthropic API, Azure OpenAI, etc.)
+- More sophisticated evaluation metrics
+- Automated visual comparison tools
+- Extended API examples and tutorials
+- Docker containerization
+- CI/CD pipelines
+
+## 📄 License
+
+MIT License - See LICENSE file for details
+
+## 📞 Citation
+
+If you use VoxelCodeBench2 in your research, please cite:
+
+```bibtex
+@software{voxelcodebench2,
+  title={VoxelCodeBench2: A Benchmark for Evaluating LLM Code Generation for 3D Voxel Scenes},
+  author={Your Name},
+  year={2025},
+  url={https://github.com/yourusername/VoxelCodeBench2}
+}
+```
+
+## 🙏 Acknowledgments
+
+- Unreal Engine and Epic Games for the game engine
+- VoxelPlugin developers
+- AWS Bedrock, Google Gemini, and OpenAI for LLM APIs
+- FastAPI and Gradio for web framework support
+
+## 📈 Performance Tips
+
+1. **Concurrent Requests**: Start with `--max-concurrent 2` to avoid rate limiting
+2. **Model Selection**: Faster models (e.g., Haiku, Flash) for rapid iteration
+3. **Batch Processing**: Generate all codes first, then execute in parallel
+4. **Caching**: The system caches API repository code to avoid re-reading
+
+## 🔐 Security Notes
+
+- Never commit `.env` files or API keys to version control
+- Use environment variables for all sensitive configuration
+- AWS credentials should be configured via `aws configure` or IAM roles
+- Review generated code before execution in production environments
+
+## 🆘 Support
+
+For issues, questions, or contributions:
+- Open an issue on GitHub
+- Check existing documentation in `Webapp/README_RANKING_APP.md`
+- Review example tasks in `voxelcodebench_final_tasks.json`
+
+---
+
+**Happy Benchmarking! 🚀**
