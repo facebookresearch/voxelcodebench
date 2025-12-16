@@ -11,18 +11,6 @@ VoxelCodeBench enables systematic evaluation of LLM code generation capabilities
 - **Live Development**: Real-time code generation with WebRTC streaming
 - **Centralized Configuration**: Single YAML config file for all settings
 
-## 🎯 Key Features
-
-- 🤖 **Multiple LLM Providers**: Support for Claude, Gemini, and GPT models
-- 🎮 **Unreal Engine Integration**: Execute code via WebSocket in real-time
-- 📸 **Screenshot Capture**: Automatic visual output for evaluation
-- 🌐 **Web Interfaces**:
-  - LiveEval: Interactive code generation with live preview
-  - Webapp: Human evaluation tool for ranking screenshots
-- ⚡ **Concurrent Processing**: Parallel code generation with rate limiting
-- 🔄 **Retry Logic**: Built-in exponential backoff for API reliability
-- ⚙️ **Centralized Configuration**: Single `config.yaml` for all settings
-
 ## 🏗️ Architecture
 
 ```
@@ -61,12 +49,12 @@ VoxelCodeBench enables systematic evaluation of LLM code generation capabilities
 ## 📋 Prerequisites
 
 - **Python 3.8+**
-- **Unreal Engine** with VoxelPlugin and PixelStreaming enabled
 - **PyYAML** for configuration loading (`pip install pyyaml`)
 - **API Keys** (depending on provider):
   - AWS credentials configured for Bedrock (via `aws configure`)
   - Google Gemini API key
   - OpenAI API key
+- **A GPU** that supports Vulkan.
 
 ## 🚀 Installation
 
@@ -86,11 +74,6 @@ pip install -r requirements.txt
 ### 3. Configure the Application
 
 VoxelCodeBench uses a centralized configuration file (`config.yaml`) for all settings. Edit this file to customize your setup:
-
-```bash
-# Edit the configuration file
-nano config.yaml
-```
 
 **Key configuration sections:**
 
@@ -139,72 +122,11 @@ GEMINI_API_KEY=<your-gemini-api-key>
 OPENAI_API_KEY=<your-openai-api-key>
 ```
 
-## ⚙️ Configuration Reference
-
-The `config.yaml` file at the repository root contains all configuration settings:
-
-### SLURM Configuration
-```yaml
-slurm:
-  account: "synthetic-data"      # SLURM account name
-  qos: "l40s_lowest"             # Quality of Service
-  time_limit: "72:00:00"         # Maximum job time
-  mem_per_gpu: "32G"             # Memory allocation
-  cpus_per_gpu: 32               # CPU cores per GPU
-  total_gpus: 32                 # Number of GPUs for distribution
-```
-
-### Model Configuration
-```yaml
-model:
-  model_id: "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
-  provider: "bedrock"            # bedrock, gemini, or openai
-  max_concurrent: 2              # Concurrent API requests
-  max_tokens: 8192               # Max response tokens
-```
-
-### Paths Configuration
-```yaml
-paths:
-  output_base_dir: "sampling_distributed"
-  generated_code_dir: "GeneratedCode"
-  screenshot_dir: "screenshots"
-  logs_dir: "logs"
-  task_file: "benchmarks/voxelcodebench_final_tasks.json"
-  api_path: "api/api_voxelcodebench"
-```
-
-### Unreal Engine Configuration
-```yaml
-unreal_engine:
-  app_dir: "${HOME}/VoxelCodeBench/Linux"
-  pixel_streaming_base_port: 8555
-  websocket_port: 9002
-  init_wait_time: 60
-  vulkan_icd_path: "${HOME}/.local/share/vulkan.idc.d/nvidia_icd.json"
-```
-
-### System Prompt
-```yaml
-system_prompt: |
-  You are an expert software analyst specialized in Python and Unreal Engine integration.
-  ...
-```
-
-### Execution Timing
-```yaml
-execution:
-  post_execution_wait: 3         # Seconds to wait after code execution
-  post_screenshot_wait: 3        # Seconds to wait after screenshots
-  post_clean_wait: 3             # Seconds to wait after cleaning level
-  max_retries: 5                 # Maximum API retry attempts
-```
-
 ## 📖 Quick Start
 
 ### 🎮 Unreal Engine Setup Required
 
-**⚠️ Before using VoxelCodeBench, you need to download and run the pre-built Unreal Engine application with VoxelPlugin and PixelStreaming.**
+**⚠️ Before using VoxelCodeBench, you need to download and run the pre-built Unreal Engine application.**
 
 📖 **[Complete Setup Guide](docs/UNREAL_ENGINE_SETUP.md)** - Detailed instructions for:
 - Downloading the pre-built VoxelCodeBench application
@@ -237,7 +159,7 @@ execution:
 
 See the [full setup guide](docs/UNREAL_ENGINE_SETUP.md) for complete instructions and platform-specific details.
 
-### Option 1: Generate Code with CLI
+### 1: Generate Code with CLI
 
 ```bash
 # Using AWS Bedrock (Claude) - uses config.yaml settings by default
@@ -265,7 +187,69 @@ python scripts/generate_code.py \
   --output-dir ./codes
 ```
 
-### Option 2: Interactive LiveEvalDemo Interface
+### 2: Execute Code and Generate Screenshots
+
+```bash
+# Generate screenshots from previously generated code files
+# This requires Unreal Engine to be running
+
+# Use the start_sila.sh script to launch Unreal Engine first
+./distribution/start_sila.sh --gpu-id 0 --wait-time 60
+
+# Then run image generation
+python scripts/generate_images.py \
+    --python-module VoxelCodeBench_Sampling \
+    --generated-code-dir ./codes/us.anthropic.claude-sonnet-4-5-20250929-v1_0 \
+    --file-list-path ./task_files.txt \
+    --gpu-id 0 \
+    --screenshot-dir ./screenshots
+```
+
+The `generate_images.py` script:
+- Executes each generated Python file in Unreal Engine
+- Moves the camera to multiple positions (configurable via `params.jsonl`)
+- Takes screenshots from each camera angle
+- Cleans the scene between tasks
+- Saves results to a JSON database for analysis
+
+### 3. Human Evaluation
+
+Use the HumanEvaluationApp to manually rank and compare screenshot outputs from different models:
+
+```bash
+python HumanEvaluationApp/screenshot_ranking_server.py
+```
+
+Open `http://localhost:5000` in your browser.
+
+**Features:**
+- 📊 Task-by-task screenshot review
+- ✅ Quality assessment per model
+- ⭐ Best model selection
+- 📝 Optional notes for each rendering
+- 💾 Save/load rankings
+- 📥 Export to CSV
+- 🖼️ Click images to zoom
+- ⌨️ Keyboard shortcuts (arrow keys for navigation)
+
+**Setup:**
+1. Organize screenshots in directories by model:
+   ```
+   screenshots/
+     model1/
+       task_001_screenshot.png
+       task_002_screenshot.png
+     model2/
+       task_001_screenshot.png
+   ```
+
+2. Ensure `benchmarks/voxelcodebench_final_tasks.json` contains task metadata
+
+3. Configure paths in the web interface or modify defaults in `screenshot_ranking_server.py`
+
+See [`HumanEvaluationApp/README_RANKING_APP.md`](HumanEvaluationApp/README_RANKING_APP.md) for complete documentation.
+
+### 4 (Optional): Interactive LiveEvalDemo Interface
 
 ```bash
 # Run from repository root
@@ -279,19 +263,6 @@ Features:
 - Interactive code generation
 - Model selection dropdown
 - Scene reset functionality
-
-### Option 3: Run Tests with Execution
-
-```python
-import asyncio
-import sys
-sys.path.insert(0, '.')  # Add repo root to path
-
-from scripts.runner import run_single_test_async
-
-# Execute a generated Python file in Unreal Engine
-asyncio.run(run_single_test_async("./codes/task_001.py"))
-```
 
 ## 📁 Project Structure
 
@@ -464,62 +435,6 @@ The VoxelPlugin Python API supports:
 - 24-32: Colored materials (Blue, White, Sand, Red, etc.)
 - 33: Glass
 
-## 📊 Evaluation Workflow
-
-### 1. Generate Code
-
-```bash
-python scripts/generate_code.py --provider bedrock --model-names <model-id>
-```
-
-### 2. Execute Tests (Optional)
-
-```python
-from runner import run_single_test_async
-import asyncio
-
-for code_file in os.listdir("./codes"):
-    asyncio.run(run_single_test_async(f"./codes/{code_file}"))
-```
-
-### 3. Human Evaluation
-
-Use the HumanEvaluationApp to manually rank and compare screenshot outputs from different models:
-
-```bash
-cd HumanEvaluationApp
-python screenshot_ranking_server.py
-```
-
-Open `http://localhost:5000` in your browser.
-
-**Features:**
-- 📊 Task-by-task screenshot review
-- ✅ Quality assessment per model
-- ⭐ Best model selection
-- 📝 Optional notes for each rendering
-- 💾 Save/load rankings
-- 📥 Export to CSV
-- 🖼️ Click images to zoom
-- ⌨️ Keyboard shortcuts (arrow keys for navigation)
-
-**Setup:**
-1. Organize screenshots in directories by model:
-   ```
-   screenshots/
-     model1/
-       task_001_screenshot.png
-       task_002_screenshot.png
-     model2/
-       task_001_screenshot.png
-   ```
-
-2. Ensure `benchmarks/voxelcodebench_final_tasks.json` contains task metadata
-
-3. Configure paths in the web interface or modify defaults in `screenshot_ranking_server.py`
-
-See [`HumanEvaluationApp/README_RANKING_APP.md`](HumanEvaluationApp/README_RANKING_APP.md) for complete documentation.
-
 ## 🎮 LiveEvalDemo Usage
 
 The LiveEvalDemo interface provides real-time interaction with Unreal Engine and now supports multiple LLM providers:
@@ -649,18 +564,19 @@ Contributions are welcome! Areas for improvement:
 
 ## 📄 License
 
-MIT License - See LICENSE file for details
+CC-By-NC License - See LICENSE file for details
 
 ## 📞 Citation
 
-If you use VoxelCodeBench2 in your research, please cite:
+If you use VoxelCodeBench in your research, please cite:
 
 ```bibtex
 @software{voxelcodebench2,
-  title={VoxelCodeBench2: A Benchmark for Evaluating LLM Code Generation for 3D Voxel Scenes},
+  title={VoxelCodeBench: Benchmarking 3D
+World Modeling Through Code Generation},
   author={Your Name},
   year={2025},
-  url={https://github.com/yourusername/VoxelCodeBench2}
+  url={https://github.com/facebookresearch/VoxelCodeBench2}
 }
 ```
 
