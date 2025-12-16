@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Horizontal_000deg",
+    "target_x": 0,
+    "target_y": 0,
+    "target_z": 800,
+    "orbit_distance": 3000,
+    "orbit_angle": 0,
+    "elevation_angle": 0,
+    "screenshot_name": "horizontal_000deg.png"
+  },
+  {
+    "name": "Horizontal_090deg",
+    "target_x": 0,
+    "target_y": 0,
+    "target_z": 800,
+    "orbit_distance": 3000,
+    "orbit_angle": 90,
+    "elevation_angle": 0,
+    "screenshot_name": "horizontal_090deg.png"
+  },
+  {
+    "name": "Horizontal_180deg",
+    "target_x": 0,
+    "target_y": 0,
+    "target_z": 800,
+    "orbit_distance": 3000,
+    "orbit_angle": 180,
+    "elevation_angle": 0,
+    "screenshot_name": "horizontal_180deg.png"
+  },
+  {
+    "name": "Horizontal_270deg",
+    "target_x": 0,
+    "target_y": 0,
+    "target_z": 800,
+    "orbit_distance": 3000,
+    "orbit_angle": 270,
+    "elevation_angle": 0,
+    "screenshot_name": "horizontal_270deg.png"
+  }
+]
