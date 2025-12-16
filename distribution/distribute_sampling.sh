@@ -18,7 +18,6 @@ eval "$(python3 "${SCRIPTS_DIR}/config_loader.py")"
 # Configuration from config.yaml (with command-line overrides if needed)
 TOTAL_GPUS="${SLURM_TOTAL_GPUS:-32}"
 PYTHON_SCRIPT="${SCRIPTS_DIR}/generate_images.py"
-PYTHON_MODULE="VoxelCodeBench_Sampling"
 
 # SLURM Configuration from config
 ACCOUNT="${SLURM_ACCOUNT:-synthetic-data}"
@@ -180,7 +179,6 @@ cd __SCRIPT_DIR__
 # Execute Python script for this GPU's subset
 python __SCRIPTS_DIR__/generate_images.py \
     --scripts-dir "__SCRIPTS_DIR__" \
-    --python-module "__PYTHON_MODULE__" \
     --model-id "__MODEL_ID__" \
     --generated-code-dir "__GENERATED_CODE_DIR__" \
     --file-list-path "__OUTPUT_BASE_DIR__/files_gpu___GPU_ID_FORMATTED__.txt" \
@@ -212,8 +210,6 @@ echo "======================================"
 JOBEOF
 
     # Replace placeholders in job script
-    # Extract just the module name (basename without .py extension)
-    PYTHON_MODULE=$(basename "${PYTHON_SCRIPT%.py}")
     SCRIPTS_DIR_ABS=$(realpath "${SCRIPTS_DIR}")
     sed -i "s|__GPU_ID__|${gpu_id}|g" "$JOB_SCRIPT"
     sed -i "s|__GPU_ID_FORMATTED__|${gpu_id_formatted}|g" "$JOB_SCRIPT"
@@ -228,7 +224,6 @@ JOBEOF
     sed -i "s|__MODEL_ID__|${MODEL_ID}|g" "$JOB_SCRIPT"
     sed -i "s|__GENERATED_CODE_DIR__|${GENERATED_CODE_DIR}|g" "$JOB_SCRIPT"
     sed -i "s|__SCREENSHOT_DIR__|${SCREENSHOT_DIR}|g" "$JOB_SCRIPT"
-    sed -i "s|__PYTHON_MODULE__|${PYTHON_MODULE}|g" "$JOB_SCRIPT"
 
     # Make job script executable
     chmod +x "$JOB_SCRIPT"

@@ -4,6 +4,7 @@ import time
 import asyncio
 import json
 import argparse
+import glob
 from pathlib import Path
 
 # Add scripts directory to path for imports
@@ -13,6 +14,7 @@ sys.path.insert(0, str(scripts_dir))
 from config_loader import get_config
 from runner import run_single_test_async, execute_test_code
 from websocket_client import AsyncWebSocketClient
+from VoxelCodeBench_Sampling import clean_level, execute_with_subprocess
 
 # Load configuration
 config = get_config()
@@ -20,10 +22,9 @@ config = get_config()
 def parse_args():
     parser = argparse.ArgumentParser(description='Generate images from code files')
     parser.add_argument('--scripts-dir', required=False, help='Path to scripts directory (optional, uses config if not provided)')
-    parser.add_argument('--python-module', required=True, help='Python module name (e.g., VoxelCodeBench_Sampling)')
     parser.add_argument('--model-id', required=False, help='Model ID (optional, uses config if not provided)')
     parser.add_argument('--generated-code-dir', required=True, help='Path to generated code directory')
-    parser.add_argument('--file-list-path', required=True, help='Path to file list')
+    parser.add_argument('--file-list-path', required=False, default='', help='Path to file list (optional, if empty reads all .py files from generated-code-dir)')
     parser.add_argument('--gpu-id', type=int, required=True, help='GPU ID')
     parser.add_argument('--screenshot-dir', required=True, help='Path to screenshot directory')
     return parser.parse_args()
@@ -34,15 +35,6 @@ args = parse_args()
 # Use config values with command-line overrides
 MODEL_ID = args.model_id or config.get('model.model_id')
 SCRIPTS_DIR = args.scripts_dir or str(scripts_dir)
-
-# Add scripts directory to path if provided via argument
-if args.scripts_dir:
-    sys.path.insert(0, args.scripts_dir)
-
-# Dynamically import the python module
-python_module = __import__(args.python_module)
-clean_level = python_module.clean_level
-execute_with_subprocess = python_module.execute_with_subprocess
 
 # Configuration from arguments
 GENERATED_CODE_DIR = Path(args.generated_code_dir)
@@ -57,9 +49,25 @@ POST_SCREENSHOT_WAIT = config.get('execution.post_screenshot_wait', 3)
 POST_CLEAN_WAIT = config.get('execution.post_clean_wait', 3)
 WEBSOCKET_PORT = config.get('unreal_engine.websocket_port', 9002)
 
-# Read file list
-with open(FILE_LIST_PATH, 'r') as f:
-    py_files = [line.strip() for line in f if line.strip()]
+# Read file list or discover Python files from directory
+if FILE_LIST_PATH and os.path.exists(FILE_LIST_PATH):
+    # Read from file list
+    with open(FILE_LIST_PATH, 'r') as f:
+        py_files = [line.strip() for line in f if line.strip()]
+    print(f"[INFO] Loaded {len(py_files)} files from file list: {FILE_LIST_PATH}")
+else:
+    # Discover all .py files in the generated code directory
+    if not GENERATED_CODE_DIR.exists():
+        print(f"[ERROR] Generated code directory does not exist: {GENERATED_CODE_DIR}")
+        sys.exit(1)
+
+    py_files = sorted([f.name for f in GENERATED_CODE_DIR.glob("*.py")])
+
+    if not py_files:
+        print(f"[ERROR] No Python files found in: {GENERATED_CODE_DIR}")
+        sys.exit(1)
+
+    print(f"[INFO] Discovered {len(py_files)} Python files in: {GENERATED_CODE_DIR}")
 
 print(f"GPU {GPU_ID}: Processing {len(py_files)} files")
 print(f"Model ID: {MODEL_ID}")
