@@ -11,41 +11,6 @@ VoxelCodeBench enables systematic evaluation of LLM code generation capabilities
 - **Live Development**: Real-time code generation with WebRTC streaming
 - **Centralized Configuration**: Single YAML config file for all settings
 
-## 🎮 Unreal Engine Setup Required
-
-**⚠️ Before using VoxelCodeBench, you need to download and run the pre-built Unreal Engine application with VoxelPlugin and PixelStreaming.**
-
-📖 **[Complete Setup Guide](docs/UNREAL_ENGINE_SETUP.md)** - Detailed instructions for:
-- Downloading the pre-built VoxelCodeBench application
-- Running with PixelStreaming on Windows/Linux
-- Environment configuration and troubleshooting
-
-**Quick Setup Steps:**
-
-1. **Download** the pre-built VoxelCodeBench application:
-   ```bash
-   # PLACEHOLDER: Download link will be provided
-   wget https://example.com/VoxelCodeBench_Linux.tar.gz
-   tar -xzf VoxelCodeBench_Linux.tar.gz
-   ```
-
-2. **Run** the application with PixelStreaming:
-   ```bash
-   # Set environment
-   export CUDA_VISIBLE_DEVICES=0
-
-   # Install Vulkan SDK (if not already installed)
-   # See detailed instructions in the setup guide
-
-   # Launch (adjust path to your download location)
-   cd ~/VoxelCodeBench/Linux
-   ./Sila.sh -AudioMixer -PixelStreamingIP=127.0.0.1 \
-     -PixelStreamingPort=9002 -graphicsadapter=0 \
-     -NoScreenMessages -RenderOffScreen -nosound
-   ```
-
-See the [full setup guide](docs/UNREAL_ENGINE_SETUP.md) for complete instructions and platform-specific details.
-
 ## 🎯 Key Features
 
 - 🤖 **Multiple LLM Providers**: Support for Claude, Gemini, and GPT models
@@ -174,14 +139,6 @@ GEMINI_API_KEY=<your-gemini-api-key>
 OPENAI_API_KEY=<your-openai-api-key>
 ```
 
-### 5. Set Up Unreal Engine
-
-1. Install Unreal Engine (version compatible with VoxelPlugin)
-2. Install VoxelPlugin
-3. Enable PixelStreaming plugin
-4. Configure WebSocket port (default: 9002)
-5. Launch your Unreal Engine project with PixelStreaming enabled
-
 ## ⚙️ Configuration Reference
 
 The `config.yaml` file at the repository root contains all configuration settings:
@@ -244,6 +201,41 @@ execution:
 ```
 
 ## 📖 Quick Start
+
+### 🎮 Unreal Engine Setup Required
+
+**⚠️ Before using VoxelCodeBench, you need to download and run the pre-built Unreal Engine application with VoxelPlugin and PixelStreaming.**
+
+📖 **[Complete Setup Guide](docs/UNREAL_ENGINE_SETUP.md)** - Detailed instructions for:
+- Downloading the pre-built VoxelCodeBench application
+- Running with PixelStreaming on Windows/Linux
+- Environment configuration and troubleshooting
+
+**Quick Setup Steps:**
+
+1. **Download** the pre-built VoxelCodeBench application:
+   ```bash
+   # PLACEHOLDER: Download link will be provided
+   wget https://example.com/VoxelCodeBench_Linux.tar.gz
+   tar -xzf VoxelCodeBench_Linux.tar.gz
+   ```
+
+2. **Run** the application with PixelStreaming:
+   ```bash
+   # Set environment
+   export CUDA_VISIBLE_DEVICES=0
+
+   # Install Vulkan SDK (if not already installed)
+   # See detailed instructions in the setup guide
+
+   # Launch (adjust path to your download location)
+   cd ~/VoxelCodeBench/Linux
+   ./Sila.sh -AudioMixer -PixelStreamingIP=127.0.0.1 \
+     -PixelStreamingPort=9002 -graphicsadapter=0 \
+     -NoScreenMessages -RenderOffScreen -nosound
+   ```
+
+See the [full setup guide](docs/UNREAL_ENGINE_SETUP.md) for complete instructions and platform-specific details.
 
 ### Option 1: Generate Code with CLI
 
