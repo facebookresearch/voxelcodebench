@@ -28,16 +28,24 @@ def load_metadata(metadata_file):
 def find_screenshots(base_dir):
     """
     Scan directory for screenshots organized by model and task.
-    Expected structure:
+    Supports multiple screenshots per task (4 screenshots per prompt in 2x2 grid).
+
+    Expected structure for multi-screenshot format:
+      base_dir/
+        model1/
+          task_id1_Horizontal_000deg.png, task_id1_Horizontal_090deg.png,
+          task_id1_Horizontal_180deg.png, task_id1_Horizontal_270deg.png
+        model2/
+          task_id1_Horizontal_000deg.png, ...
+
+    Also supports legacy single-screenshot format:
       base_dir/
         model1/
           task_id1.png
           task_id2.png
-        model2/
-          task_id1.png
-          task_id2.png
 
-    Returns dict: {task_id: {model: image_path}}
+    Returns dict: {task_id: {model: [image_path1, image_path2, ...] or image_path}}
+    For backward compatibility, single screenshots return a string, multiple return a list.
     """
     screenshots = {}
     base_path = Path(base_dir)
@@ -57,15 +65,50 @@ def find_screenshots(base_dir):
 
         print(f"Model '{model_name}': found {len(images)} images")
 
-        for img in images:
-            # Task ID is the filename without extension
-            task_id = img.stem
+        # Group images by task ID (handle both multi-screenshot and single screenshot)
+        task_images = {}
 
+        # Define angle order for consistent sorting
+        angle_order = {'000deg': 0, '090deg': 1, '180deg': 2, '270deg': 3}
+
+        for img in images:
+            filename = img.stem
+            rel_path = img.relative_to(base_path)
+            img_url = f'/screenshots/{rel_path}'
+
+            # Check if filename matches the Horizontal angle pattern
+            # Pattern: task_id_Horizontal_XXXdeg where XXX is 000, 090, 180, or 270
+            import re
+            multi_match = re.match(r'^(.+)_Horizontal_(000deg|090deg|180deg|270deg)$', filename)
+
+            if multi_match:
+                # Multi-screenshot format with horizontal angles
+                task_id = multi_match.group(1)
+                angle = multi_match.group(2)
+                idx = angle_order.get(angle, 0)
+
+                if task_id not in task_images:
+                    task_images[task_id] = {}
+                task_images[task_id][idx] = img_url
+            else:
+                # Single screenshot format (legacy)
+                task_id = filename
+                if task_id not in task_images:
+                    task_images[task_id] = {}
+                task_images[task_id]['single'] = img_url
+
+        # Convert grouped images to final format
+        for task_id, img_data in task_images.items():
             if task_id not in screenshots:
                 screenshots[task_id] = {}
 
-            rel_path = img.relative_to(base_path)
-            screenshots[task_id][model_name] = f'/screenshots/{rel_path}'
+            if 'single' in img_data:
+                # Legacy single screenshot - return as string
+                screenshots[task_id][model_name] = img_data['single']
+            else:
+                # Multi-screenshot - return as sorted list
+                sorted_imgs = [img_data[i] for i in sorted(img_data.keys()) if isinstance(i, int)]
+                screenshots[task_id][model_name] = sorted_imgs
 
     print(f"Total tasks found: {len(screenshots)}")
     return screenshots

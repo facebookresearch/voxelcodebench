@@ -88,7 +88,7 @@ If you don't have access to an HPC cluster, run tasks sequentially:
 
 ```bash
 # Generate code sequentially
-python scripts/VoxelCodeBench_OnlyModels.py \
+python scripts/generate_code.py \
   --provider bedrock \
   --model-names <model-id> \
   --max-concurrent 1
@@ -145,7 +145,7 @@ PIXEL_STREAMING_PORT=$((8555 + GPU_ID))
 source /path/to/venv/bin/activate
 
 # Or use specific Python:
-/path/to/python3.10 scripts/VoxelCodeBench_OnlyModels.py ...
+/path/to/python3.10 scripts/generate_code.py ...
 ```
 
 ## Monitoring Jobs

@@ -245,6 +245,7 @@
             padding: 20px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             transition: all 0.3s;
+            position: relative;
         }
 
         .model-card:hover {
@@ -255,6 +256,35 @@
         .model-card.best {
             border: 3px solid #4CAF50;
             background: #f0fff0;
+        }
+
+        .model-card.failed {
+            border: 3px solid #f44336;
+            background: #ffebee;
+            opacity: 0.7;
+        }
+
+        .model-card.good {
+            border: 2px solid #2196F3;
+            background: #e3f2fd;
+        }
+
+        .failed-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f44336;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+            z-index: 10;
+            display: none;
+        }
+
+        .model-card.failed .failed-badge {
+            display: block;
         }
 
         .model-name {
@@ -366,6 +396,36 @@
             color: #721c24;
         }
 
+        .auto-save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auto-save-indicator.saving {
+            background: rgba(255, 152, 0, 0.9);
+        }
+
+        .auto-save-indicator.error {
+            background: rgba(244, 67, 54, 0.9);
+        }
+
+        .save-icon {
+            width: 16px;
+            height: 16px;
+        }
+
         .no-data {
             text-align: center;
             padding: 50px;
@@ -421,6 +481,380 @@
             margin-bottom: 5px;
             font-weight: 500;
             color: #555;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quick-action-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quick-action-btn.failed-btn {
+            background: white;
+            color: #f44336;
+            border-color: #f44336;
+        }
+
+        .quick-action-btn.failed-btn:hover {
+            background: #f44336;
+            color: white;
+        }
+
+        .quick-action-btn.failed-btn.active {
+            background: #f44336;
+            color: white;
+            box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.3);
+        }
+
+        .quick-action-btn.good-btn {
+            background: white;
+            color: #2196F3;
+            border-color: #2196F3;
+        }
+
+        .quick-action-btn.good-btn:hover {
+            background: #2196F3;
+            color: white;
+        }
+
+        .quick-action-btn.good-btn.active {
+            background: #2196F3;
+            color: white;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+        }
+
+        .quick-action-btn.best-btn {
+            background: white;
+            color: #4CAF50;
+            border-color: #4CAF50;
+        }
+
+        .quick-action-btn.best-btn:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .quick-action-btn.best-btn.active {
+            background: #4CAF50;
+            color: white;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+        }
+
+        .keyboard-hints {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+            font-size: 0.9em;
+        }
+
+        .keyboard-hints h4 {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .keyboard-hints code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #d63384;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 30px;
+            background: #f0f4ff;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            color: #667eea;
+        }
+
+        .tab-btn:hover {
+            background: #e0e9ff;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            border-bottom-color: #667eea;
+            margin-bottom: -3px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Single Model View */
+        .model-selector {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 8px;
+        }
+
+        .model-selector label {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .model-selector select {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .single-model-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .large-screenshot {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 12px;
+            margin: 20px auto;
+            display: block;
+            border: 3px solid #ddd;
+            cursor: pointer;
+        }
+
+        /* 2x2 Grid for multiple screenshots */
+        .screenshot-grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .screenshot-grid-2x2 img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .screenshot-grid-2x2 img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Small 2x2 grid for comparison view */
+        .screenshot-grid-small {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .screenshot-grid-small img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .quality-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .quality-btn {
+            flex: 1;
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            text-align: center;
+            background: white;
+        }
+
+        .quality-btn.failed {
+            color: #f44336;
+            border-color: #f44336;
+        }
+
+        .quality-btn.failed:hover,
+        .quality-btn.failed.active {
+            background: #f44336;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(244, 67, 54, 0.3);
+        }
+
+        .quality-btn.okay {
+            color: #ff9800;
+            border-color: #ff9800;
+        }
+
+        .quality-btn.okay:hover,
+        .quality-btn.okay.active {
+            background: #ff9800;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.3);
+        }
+
+        .quality-btn.good {
+            color: #4CAF50;
+            border-color: #4CAF50;
+        }
+
+        .quality-btn.good:hover,
+        .quality-btn.good.active {
+            background: #4CAF50;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3);
+        }
+
+        .progress-indicator {
+            text-align: center;
+            padding: 15px;
+            background: #f0f4ff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e9ff;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        /* Comparison View */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .comparison-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .comparison-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .comparison-card.selected {
+            border-color: #4CAF50;
+            background: #f0fff0;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+        }
+
+        .comparison-card.failed {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .comparison-card.failed:hover {
+            transform: none;
+        }
+
+        .quality-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+            z-index: 10;
+        }
+
+        .quality-badge.failed {
+            background: #f44336;
+            color: white;
+        }
+
+        .quality-badge.okay {
+            background: #ff9800;
+            color: white;
+        }
+
+        .quality-badge.good {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .best-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #4CAF50;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1em;
+            display: none;
+        }
+
+        .comparison-card.selected .best-indicator {
+            display: block;
         }
     </style>
 </head>
@@ -490,8 +924,65 @@
             <button onclick="nextTask()" id="nextBtn">Next ➡️</button>
         </div>
 
-        <div id="taskContent">
-            <div class="no-data">Load data to begin ranking screenshots</div>
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchTab('quality')">
+                📝 Tab 1: Quality Assessment (Single Model)
+            </button>
+            <button class="tab-btn" onclick="switchTab('comparison')">
+                🏆 Tab 2: Best Model Selection (Compare All)
+            </button>
+        </div>
+
+        <!-- Tab 1: Single Model Quality Assessment -->
+        <div id="qualityTab" class="tab-content active">
+            <div class="keyboard-hints">
+                <h4>⌨️ Keyboard Shortcuts:</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px;">
+                    <div><code>←</code> / <code>→</code> Previous/Next Task</div>
+                    <div><code>F</code> Mark as Failed</div>
+                    <div><code>O</code> Mark as Okay</div>
+                    <div><code>G</code> Mark as Good</div>
+                </div>
+            </div>
+
+            <div class="model-selector">
+                <label>Select Model to Evaluate:</label>
+                <select id="selectedModel" onchange="renderQualityTab()">
+                    <option value="">Choose a model...</option>
+                </select>
+            </div>
+
+            <div class="progress-indicator">
+                <div>Progress: <span id="qualityProgress">0</span>/<span id="qualityTotal">0</span> tasks evaluated for
+                    this model</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="qualityProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="qualityContent"></div>
+        </div>
+
+        <!-- Tab 2: Model Comparison -->
+        <div id="comparisonTab" class="tab-content">
+            <div class="keyboard-hints">
+                <h4>⌨️ Keyboard Shortcuts:</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px;">
+                    <div><code>←</code> / <code>→</code> Previous/Next Task</div>
+                    <div><code>1-9</code> Select model #1-9 as best</div>
+                </div>
+            </div>
+
+            <div class="progress-indicator">
+                <div>Progress: <span id="comparisonProgress">0</span>/<span id="comparisonTotal">0</span> tasks with
+                    best model selected</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="comparisonProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="comparisonContent"></div>
         </div>
 
         <div class="save-status" id="saveStatus" style="display: none;"></div>
@@ -502,6 +993,14 @@
         <img class="modal-content" id="modalImg">
     </div>
 
+    <!-- Auto-save indicator -->
+    <div id="autoSaveIndicator" class="auto-save-indicator">
+        <svg class="save-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+        </svg>
+        <span id="autoSaveText">Saved</span>
+    </div>
+
     <script>
         let screenshots = {};
         let metadata = {};
@@ -510,6 +1009,330 @@
         let filteredTaskIds = [];
         let currentTaskIndex = 0;
         let categoryToSubcategories = {}; // Mapping of categories to their subcategories
+        let currentTab = 'quality'; // Track active tab
+        let allModels = []; // List of all available models
+
+        // Helper function to render screenshots (handles both single and 2x2 grid format)
+        function renderScreenshots(screenshotData, cssClass = 'screenshot-grid-2x2', fallbackClass = 'large-screenshot') {
+            // Check if it's an array (multiple screenshots) or string (single screenshot)
+            if (Array.isArray(screenshotData)) {
+                // Multiple screenshots - render as 2x2 grid
+                let html = `<div class="${cssClass}">`;
+                screenshotData.forEach((url, idx) => {
+                    html += `<img src="${url}"
+                                  alt="Screenshot ${idx + 1}"
+                                  onclick="openModal('${url}')"
+                                  onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2218%22%3EImage ${idx + 1} not found%3C/text%3E%3C/svg%3E'">`;
+                });
+                html += '</div>';
+                return html;
+            } else {
+                // Single screenshot - render as single image (legacy format)
+                return `<img src="${screenshotData}"
+                             class="${fallbackClass}"
+                             alt="Screenshot"
+                             onclick="openModal('${screenshotData}')"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22%3E%3Crect fill=%22%23ddd%22 width=%22800%22 height=%22600%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2224%22%3EImage not found%3C/text%3E%3C/svg%3E'">`;
+            }
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            if (tabName === 'quality') {
+                document.getElementById('qualityTab').classList.add('active');
+                renderQualityTab();
+            } else if (tabName === 'comparison') {
+                document.getElementById('comparisonTab').classList.add('active');
+                renderComparisonTab();
+            }
+        }
+
+        function renderQualityTab() {
+            const selectedModel = document.getElementById('selectedModel').value;
+            const qualityContent = document.getElementById('qualityContent');
+
+            if (!selectedModel) {
+                qualityContent.innerHTML = '<div class="no-data">Please select a model to evaluate</div>';
+                // Reset to all tasks when no model selected - DON'T call applyFilters to avoid recursion
+                filteredTaskIds = [...allTaskIds];
+                updateTaskCounter();
+                return;
+            }
+
+            // Filter tasks to only those that have screenshots for this model
+            const tasksWithScreenshots = allTaskIds.filter(taskId => {
+                const taskScreenshots = screenshots[taskId] || {};
+                return taskScreenshots[selectedModel] !== undefined;
+            });
+
+            // Apply category/subcategory filters on top
+            const categoryFilter = document.getElementById('filterCategory').value;
+            const subcategoryFilter = document.getElementById('filterSubcategory').value;
+            const difficultyFilter = document.getElementById('filterDifficulty').value;
+
+            filteredTaskIds = tasksWithScreenshots.filter(taskId => {
+                const taskMeta = metadata[taskId] || {};
+
+                if (categoryFilter && taskMeta.category !== categoryFilter) {
+                    return false;
+                }
+                if (subcategoryFilter && taskMeta.subcategory !== subcategoryFilter) {
+                    return false;
+                }
+                if (difficultyFilter && taskMeta.difficulty !== difficultyFilter) {
+                    return false;
+                }
+                return true;
+            });
+
+            // Ensure current index is valid
+            if (currentTaskIndex >= filteredTaskIds.length) {
+                currentTaskIndex = Math.max(0, filteredTaskIds.length - 1);
+            }
+
+            updateTaskCounter();
+
+            const taskId = filteredTaskIds[currentTaskIndex];
+            if (!taskId) {
+                qualityContent.innerHTML = '<div class="no-data">No tasks available with screenshots for this model</div>';
+                return;
+            }
+
+            const taskMeta = metadata[taskId] || {};
+            const taskScreenshots = screenshots[taskId] || {};
+            const screenshotUrl = taskScreenshots[selectedModel];
+
+            const taskRankings = rankings[taskId] || {};
+            const quality = taskRankings.quality || {};
+            const currentQuality = quality[selectedModel];
+
+            let html = `
+                <div class="prompt-section">
+                    <h3>Task: ${taskId}</h3>
+                    <div class="task-info">
+                        <div class="info-item">
+                            <div class="info-label">Model</div>
+                            <div class="info-value">${selectedModel}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Category</div>
+                            <div class="info-value">${taskMeta.category || 'N/A'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Subcategory</div>
+                            <div class="info-value">${taskMeta.subcategory || 'N/A'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Difficulty</div>
+                            <div class="info-value">${taskMeta.difficulty || 'N/A'}</div>
+                        </div>
+                    </div>
+                    <div class="prompt-text">${taskMeta.prompt || 'No prompt available'}</div>
+                </div>
+
+                <div class="single-model-card">
+                    ${renderScreenshots(screenshotUrl, 'screenshot-grid-2x2', 'large-screenshot')}
+
+                    <div class="quality-buttons">
+                        <button class="quality-btn failed ${currentQuality === 'failed' ? 'active' : ''}"
+                                onclick="setQuality('${selectedModel}', 'failed')">
+                            ❌ Failed<br/><small>(Code didn't work)</small>
+                        </button>
+                        <button class="quality-btn okay ${currentQuality === 'okay' ? 'active' : ''}"
+                                onclick="setQuality('${selectedModel}', 'okay')">
+                            😐 Okay<br/><small>(Works but not great)</small>
+                        </button>
+                        <button class="quality-btn good ${currentQuality === 'good' ? 'active' : ''}"
+                                onclick="setQuality('${selectedModel}', 'good')">
+                            ✅ Good<br/><small>(High quality)</small>
+                        </button>
+                    </div>
+
+                    <div class="notes-section">
+                        <label>Notes (optional):</label>
+                        <textarea placeholder="Add any additional notes about this rendering..."
+                                onchange="updateNotes('${selectedModel}', this.value)">${(taskRankings.notes && taskRankings.notes[selectedModel]) || ''}</textarea>
+                    </div>
+                </div>
+            `;
+
+            qualityContent.innerHTML = html;
+            updateQualityProgress();
+        }
+
+        function renderComparisonTab() {
+            const taskId = filteredTaskIds[currentTaskIndex];
+            if (!taskId) {
+                document.getElementById('comparisonContent').innerHTML = '<div class="no-data">No tasks available</div>';
+                return;
+            }
+
+            const taskMeta = metadata[taskId] || {};
+            const taskScreenshots = screenshots[taskId] || {};
+            const taskRankings = rankings[taskId] || {};
+
+            let html = `
+                <div class="prompt-section">
+                    <h3>Task: ${taskId}</h3>
+                    <div class="task-info">
+                        <div class="info-item">
+                            <div class="info-label">Category</div>
+                            <div class="info-value">${taskMeta.category || 'N/A'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Subcategory</div>
+                            <div class="info-value">${taskMeta.subcategory || 'N/A'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Difficulty</div>
+                            <div class="info-value">${taskMeta.difficulty || 'N/A'}</div>
+                        </div>
+                    </div>
+                    <div class="prompt-text">${taskMeta.prompt || 'No prompt available'}</div>
+                </div>
+
+                <div class="comparison-grid">
+            `;
+
+            const models = Object.keys(taskScreenshots);
+            const quality = taskRankings.quality || {};
+
+            models.forEach((modelName, index) => {
+                const isBest = taskRankings.bestModel === modelName;
+                const modelQuality = quality[modelName];
+                const screenshotData = taskScreenshots[modelName];
+
+                let qualityClass = '';
+                let qualityBadgeHTML = '';
+
+                if (modelQuality === 'failed') {
+                    qualityClass = 'failed';
+                    qualityBadgeHTML = '<div class="quality-badge failed">Failed</div>';
+                } else if (modelQuality === 'okay') {
+                    qualityBadgeHTML = '<div class="quality-badge okay">Okay</div>';
+                } else if (modelQuality === 'good') {
+                    qualityBadgeHTML = '<div class="quality-badge good">Good</div>';
+                }
+
+                html += `
+                    <div class="comparison-card ${isBest ? 'selected' : ''} ${qualityClass}"
+                         data-model="${modelName}"
+                         data-index="${index + 1}"
+                         onclick="${qualityClass === 'failed' ? '' : `selectBestInComparison('${modelName}')`}">
+                        <div class="best-indicator">⭐ BEST</div>
+                        ${qualityBadgeHTML}
+                        <div class="model-name">${modelName}</div>
+                        ${renderScreenshots(screenshotData, 'screenshot-grid-small', 'screenshot-img')}
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            document.getElementById('comparisonContent').innerHTML = html;
+            updateComparisonProgress();
+        }
+
+        function setQuality(modelName, qualityLevel) {
+            const taskId = filteredTaskIds[currentTaskIndex];
+            if (!rankings[taskId]) {
+                rankings[taskId] = { quality: {}, notes: {}, bestModel: null };
+            }
+            if (!rankings[taskId].quality) {
+                rankings[taskId].quality = {};
+            }
+
+            rankings[taskId].quality[modelName] = qualityLevel;
+            renderQualityTab();
+            updateStats();
+
+            // Auto-advance to next task after rating
+            setTimeout(() => {
+                if (currentTaskIndex < filteredTaskIds.length - 1) {
+                    nextTask();
+                }
+            }, 300);
+        }
+
+        function selectBestInComparison(modelName) {
+            const taskId = filteredTaskIds[currentTaskIndex];
+            if (!rankings[taskId]) {
+                rankings[taskId] = { quality: {}, notes: {}, bestModel: null };
+            }
+
+            // Toggle: if clicking the same model, unselect it
+            if (rankings[taskId].bestModel === modelName) {
+                rankings[taskId].bestModel = null;
+            } else {
+                rankings[taskId].bestModel = modelName;
+            }
+
+            renderComparisonTab();
+            updateStats();
+        }
+
+        function updateQualityProgress() {
+            const selectedModel = document.getElementById('selectedModel').value;
+            if (!selectedModel) {
+                document.getElementById('qualityProgress').textContent = '0';
+                document.getElementById('qualityTotal').textContent = filteredTaskIds.length;
+                document.getElementById('qualityProgressBar').style.width = '0%';
+                return;
+            }
+
+            let evaluated = 0;
+            filteredTaskIds.forEach(taskId => {
+                const taskRankings = rankings[taskId];
+                if (taskRankings && taskRankings.quality && taskRankings.quality[selectedModel]) {
+                    evaluated++;
+                }
+            });
+
+            const percentage = filteredTaskIds.length > 0 ? (evaluated / filteredTaskIds.length * 100) : 0;
+
+            document.getElementById('qualityProgress').textContent = evaluated;
+            document.getElementById('qualityTotal').textContent = filteredTaskIds.length;
+            document.getElementById('qualityProgressBar').style.width = percentage + '%';
+        }
+
+        function updateComparisonProgress() {
+            let withBest = 0;
+            filteredTaskIds.forEach(taskId => {
+                const taskRankings = rankings[taskId];
+                if (taskRankings && taskRankings.bestModel) {
+                    withBest++;
+                }
+            });
+
+            const percentage = filteredTaskIds.length > 0 ? (withBest / filteredTaskIds.length * 100) : 0;
+
+            document.getElementById('comparisonProgress').textContent = withBest;
+            document.getElementById('comparisonTotal').textContent = filteredTaskIds.length;
+            document.getElementById('comparisonProgressBar').style.width = percentage + '%';
+        }
+
+        function populateModelSelector() {
+            const selector = document.getElementById('selectedModel');
+            selector.innerHTML = '<option value="">Choose a model...</option>';
+
+            allModels.forEach(model => {
+                const option = document.createElement('option');
+                option.value = model;
+                option.textContent = model;
+                selector.appendChild(option);
+            });
+        }
 
         async function loadData() {
             const dir = document.getElementById('screenshotDir').value;
@@ -534,12 +1357,42 @@
                     throw new Error('No screenshots found');
                 }
 
+                // Extract all unique models
+                const modelsSet = new Set();
+                allTaskIds.forEach(taskId => {
+                    Object.keys(screenshots[taskId] || {}).forEach(model => {
+                        modelsSet.add(model);
+                    });
+                });
+                allModels = Array.from(modelsSet).sort();
+
+                // Populate filters
                 populateFilters();
+
+                // Populate model selector
+                populateModelSelector();
+
+                // Reset to first task
                 currentTaskIndex = 0;
-                renderTask();
+
+                // Update task counter
+                updateTaskCounter();
+
+                // Render based on current tab
+                if (currentTab === 'quality') {
+                    renderQualityTab();
+                } else {
+                    renderComparisonTab();
+                }
+
                 updateStats();
-                showStatus('Data loaded successfully!', 'success');
+
+                // Start periodic server backup
+                startServerBackup();
+
+                showStatus('Data loaded successfully! Found ' + allModels.length + ' models and ' + allTaskIds.length + ' tasks. Auto-save enabled.', 'success');
             } catch (error) {
+                console.error('Load data error:', error);
                 showStatus('Error loading data: ' + error.message, 'error');
             }
         }
@@ -645,19 +1498,31 @@
             const difficulty = document.getElementById('filterDifficulty').value;
 
             filteredTaskIds = allTaskIds.filter(taskId => {
-                const meta = metadata[taskId];
-                if (!meta) return false;
+                const taskMeta = metadata[taskId] || {};
 
-                if (category && meta.category !== category) return false;
-                if (subcategory && meta.subcategory !== subcategory) return false;
-                if (difficulty && meta.difficulty !== difficulty) return false;
+                if (category && taskMeta.category !== category) {
+                    return false;
+                }
+                if (subcategory && taskMeta.subcategory !== subcategory) {
+                    return false;
+                }
+                if (difficulty && taskMeta.difficulty !== difficulty) {
+                    return false;
+                }
 
                 return true;
             });
 
             currentTaskIndex = 0;
             updateFilterSummary();
-            renderTask();
+
+            // Render based on current tab
+            if (currentTab === 'quality') {
+                renderQualityTab();
+            } else {
+                renderComparisonTab();
+            }
+
             updateStats();
         }
 
@@ -689,87 +1554,33 @@
             document.getElementById('filterSummary').innerHTML = summary;
         }
 
-        function renderTask() {
-            const taskId = filteredTaskIds[currentTaskIndex];
-            const taskMeta = metadata[taskId] || {};
-            const taskScreenshots = screenshots[taskId] || {};
-
-            const content = document.getElementById('taskContent');
-
-            if (!taskId) {
-                content.innerHTML = '<div class="no-data">No tasks match the selected filters</div>';
-                return;
+        function nextTask() {
+            if (currentTaskIndex < filteredTaskIds.length - 1) {
+                currentTaskIndex++;
+                if (currentTab === 'quality') {
+                    renderQualityTab();
+                } else {
+                    renderComparisonTab();
+                }
+                updateTaskCounter();
             }
+        }
 
-            let html = `
-                <div class="prompt-section">
-                    <h3>Task: ${taskId}</h3>
-                    <div class="task-info">
-                        <div class="info-item">
-                            <div class="info-label">Category</div>
-                            <div class="info-value">${taskMeta.category || 'N/A'}</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Subcategory</div>
-                            <div class="info-value">${taskMeta.subcategory || 'N/A'}</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Difficulty</div>
-                            <div class="info-value">${taskMeta.difficulty || 'N/A'}</div>
-                        </div>
-                    </div>
-                    <div class="prompt-text">${taskMeta.prompt || 'No prompt available'}</div>
-                </div>
+        function previousTask() {
+            if (currentTaskIndex > 0) {
+                currentTaskIndex--;
+                if (currentTab === 'quality') {
+                    renderQualityTab();
+                } else {
+                    renderComparisonTab();
+                }
+                updateTaskCounter();
+            }
+        }
 
-                <div class="models-comparison">
-            `;
-
-            const models = Object.keys(taskScreenshots);
-            const taskRankings = rankings[taskId] || {};
-
-            models.forEach(modelName => {
-                const isBest = taskRankings.bestModel === modelName;
-                const isGood = taskRankings.quality && taskRankings.quality[modelName];
-                const notes = (taskRankings.notes && taskRankings.notes[modelName]) || '';
-
-                html += `
-                    <div class="model-card ${isBest ? 'best' : ''}">
-                        <div class="model-name">${modelName}</div>
-                        <img src="${taskScreenshots[modelName]}"
-                             class="screenshot-img"
-                             alt="${modelName}"
-                             onclick="openModal('${taskScreenshots[modelName]}')"
-                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23999%22%3EImage not found%3C/text%3E%3C/svg%3E'">
-
-                        <div class="quality-check ${isGood ? 'checked' : ''}">
-                            <input type="checkbox"
-                                   id="quality_${modelName}"
-                                   ${isGood ? 'checked' : ''}
-                                   onchange="toggleQuality('${modelName}')">
-                            <label for="quality_${modelName}">✅ Good Rendering</label>
-                        </div>
-
-                        <button class="best-model-btn ${isBest ? 'selected' : ''}"
-                                onclick="selectBestModel('${modelName}')">
-                            ${isBest ? '⭐ Best Model' : 'Select as Best'}
-                        </button>
-
-                        <div class="notes-section">
-                            <label>Notes:</label>
-                            <textarea placeholder="Add notes about this rendering..."
-                                    onchange="updateNotes('${modelName}', this.value)">${notes}</textarea>
-                        </div>
-                    </div>
-                `;
-            });
-
-            html += '</div>';
-            content.innerHTML = html;
-
+        function updateTaskCounter() {
             document.getElementById('currentTaskIndex').textContent = currentTaskIndex + 1;
             document.getElementById('totalTasksCount').textContent = filteredTaskIds.length;
-            document.getElementById('prevBtn').disabled = currentTaskIndex === 0;
-            document.getElementById('nextBtn').disabled = currentTaskIndex === filteredTaskIds.length - 1;
         }
 
         function toggleQuality(modelName) {
@@ -807,21 +1618,8 @@
             if (!rankings[taskId].notes) {
                 rankings[taskId].notes = {};
             }
+
             rankings[taskId].notes[modelName] = notes;
-        }
-
-        function previousTask() {
-            if (currentTaskIndex > 0) {
-                currentTaskIndex--;
-                renderTask();
-            }
-        }
-
-        function nextTask() {
-            if (currentTaskIndex < filteredTaskIds.length - 1) {
-                currentTaskIndex++;
-                renderTask();
-            }
         }
 
         function openModal(imageSrc) {
@@ -866,7 +1664,7 @@
         }
 
         function exportRankings() {
-            let csv = 'Task ID,Category,Subcategory,Difficulty,Prompt,Model,Good Rendering,Is Best,Notes\n';
+            let csv = 'Task ID,Category,Subcategory,Difficulty,Prompt,Model,Quality Rating,Is Best,Notes\n';
 
             allTaskIds.forEach(taskId => {
                 const taskMeta = metadata[taskId] || {};
@@ -874,12 +1672,28 @@
                 const taskScreenshots = screenshots[taskId] || {};
 
                 Object.keys(taskScreenshots).forEach(model => {
-                    const isGood = taskRankings.quality && taskRankings.quality[model] ? 'Yes' : 'No';
+                    // Get quality rating (failed/okay/good or legacy boolean)
+                    let qualityRating = '';
+                    if (taskRankings.quality && taskRankings.quality[model]) {
+                        const qualityValue = taskRankings.quality[model];
+                        // Handle new string format (failed/okay/good)
+                        if (typeof qualityValue === 'string') {
+                            qualityRating = qualityValue.charAt(0).toUpperCase() + qualityValue.slice(1);
+                        }
+                        // Handle legacy boolean format
+                        else if (qualityValue === true) {
+                            qualityRating = 'Good';
+                        }
+                    }
+                    if (!qualityRating) {
+                        qualityRating = 'Not Rated';
+                    }
+
                     const isBest = taskRankings.bestModel === model ? 'Yes' : 'No';
                     const notes = (taskRankings.notes && taskRankings.notes[model]) || '';
                     const prompt = (taskMeta.prompt || '').replace(/"/g, '""');
 
-                    csv += `"${taskId}","${taskMeta.category || ''}","${taskMeta.subcategory || ''}","${taskMeta.difficulty || ''}","${prompt}","${model}","${isGood}","${isBest}","${notes}"\n`;
+                    csv += `"${taskId}","${taskMeta.category || ''}","${taskMeta.subcategory || ''}","${taskMeta.difficulty || ''}","${prompt}","${model}","${qualityRating}","${isBest}","${notes}"\n`;
                 });
             });
 
@@ -926,9 +1740,205 @@
             }, 3000);
         }
 
+        // Auto-save functionality
+        let autoSaveTimeout = null;
+        const AUTO_SAVE_DELAY = 500; // ms after last change
+        const SERVER_BACKUP_INTERVAL = 60000; // Auto-backup to server every 60 seconds
+
+        function showAutoSaveIndicator(state = 'saved', message = null) {
+            const indicator = document.getElementById('autoSaveIndicator');
+            const text = document.getElementById('autoSaveText');
+
+            indicator.className = 'auto-save-indicator';
+
+            if (state === 'saving') {
+                indicator.classList.add('saving');
+                text.textContent = message || 'Saving...';
+            } else if (state === 'error') {
+                indicator.classList.add('error');
+                text.textContent = message || 'Save failed';
+            } else {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                text.textContent = message || `Saved ${timeStr}`;
+            }
+
+            indicator.style.display = 'flex';
+
+            // Auto-hide after 3 seconds
+            setTimeout(() => {
+                indicator.style.display = 'none';
+            }, 3000);
+        }
+
+        function saveToLocalStorage() {
+            try {
+                const data = {
+                    rankings: rankings,
+                    timestamp: new Date().toISOString(),
+                    version: '2.0'
+                };
+                localStorage.setItem('voxelcode_rankings', JSON.stringify(data));
+                showAutoSaveIndicator('saved');
+                return true;
+            } catch (error) {
+                console.error('Failed to save to localStorage:', error);
+                showAutoSaveIndicator('error', 'Local save failed');
+                return false;
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const saved = localStorage.getItem('voxelcode_rankings');
+                if (saved) {
+                    const data = JSON.parse(saved);
+
+                    // Check if we have rankings data
+                    if (data.rankings && Object.keys(data.rankings).length > 0) {
+                        const timestamp = new Date(data.timestamp);
+                        const timeStr = timestamp.toLocaleString();
+
+                        // Ask user if they want to restore
+                        if (confirm(`Found auto-saved data from ${timeStr}. Do you want to restore it?`)) {
+                            rankings = data.rankings;
+                            updateStats();
+
+                            // Re-render current view
+                            if (currentTab === 'quality') {
+                                renderQualityTab();
+                            } else {
+                                renderComparisonTab();
+                            }
+
+                            showStatus('Auto-saved data restored successfully!', 'success');
+                            return true;
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load from localStorage:', error);
+            }
+            return false;
+        }
+
+        function triggerAutoSave() {
+            // Clear any pending save
+            if (autoSaveTimeout) {
+                clearTimeout(autoSaveTimeout);
+            }
+
+            // Show saving indicator
+            showAutoSaveIndicator('saving');
+
+            // Debounce: save after a short delay
+            autoSaveTimeout = setTimeout(() => {
+                saveToLocalStorage();
+            }, AUTO_SAVE_DELAY);
+        }
+
+        // Periodic server backup
+        let serverBackupInterval = null;
+
+        function startServerBackup() {
+            // Stop any existing interval
+            if (serverBackupInterval) {
+                clearInterval(serverBackupInterval);
+            }
+
+            // Auto-backup to server periodically
+            serverBackupInterval = setInterval(async () => {
+                // Only backup if we have data
+                if (Object.keys(rankings).length > 0) {
+                    try {
+                        const response = await fetch('/api/rankings', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(rankings)
+                        });
+
+                        if (response.ok) {
+                            console.log('Auto-backup to server successful');
+                        }
+                    } catch (error) {
+                        console.error('Auto-backup to server failed:', error);
+                    }
+                }
+            }, SERVER_BACKUP_INTERVAL);
+        }
+
+        function stopServerBackup() {
+            if (serverBackupInterval) {
+                clearInterval(serverBackupInterval);
+                serverBackupInterval = null;
+            }
+        }
+
+        // Override functions to include auto-save
+        const originalSetQuality = setQuality;
+        setQuality = function (modelName, qualityLevel) {
+            originalSetQuality(modelName, qualityLevel);
+            triggerAutoSave();
+        };
+
+        const originalSelectBestInComparison = selectBestInComparison;
+        selectBestInComparison = function (modelName) {
+            originalSelectBestInComparison(modelName);
+            triggerAutoSave();
+        };
+
+        const originalUpdateNotes = updateNotes;
+        updateNotes = function (modelName, notes) {
+            originalUpdateNotes(modelName, notes);
+            triggerAutoSave();
+        };
+
+        // Load auto-saved data on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+        });
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') previousTask();
-            if (e.key === 'ArrowRight') nextTask();
+            // Navigation keys
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousTask();
+            }
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                nextTask();
+            }
+
+            // Tab 1: Single Model Quality Assessment shortcuts
+            if (currentTab === 'quality') {
+                const selectedModel = document.getElementById('selectedModel').value;
+                if (selectedModel) {
+                    if (e.key.toLowerCase() === 'f') {
+                        e.preventDefault();
+                        setQuality(selectedModel, 'failed');
+                    } else if (e.key.toLowerCase() === 'o') {
+                        e.preventDefault();
+                        setQuality(selectedModel, 'okay');
+                    } else if (e.key.toLowerCase() === 'g') {
+                        e.preventDefault();
+                        setQuality(selectedModel, 'good');
+                    }
+                }
+            }
+
+            // Tab 2: Model Comparison shortcuts
+            if (currentTab === 'comparison') {
+                const num = parseInt(e.key);
+                if (num >= 1 && num <= 9) {
+                    const comparisonCards = document.querySelectorAll('.comparison-card:not(.failed)');
+                    if (num <= comparisonCards.length) {
+                        e.preventDefault();
+                        const card = comparisonCards[num - 1];
+                        const modelName = card.getAttribute('data-model');
+                        selectBestInComparison(modelName);
+                    }
+                }
+            }
         });
 
         window.addEventListener('load', () => {

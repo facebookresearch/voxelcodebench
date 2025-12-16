@@ -1,0 +1,233 @@
+import sys
+import os
+import time
+import asyncio
+import json
+import argparse
+from pathlib import Path
+
+# Add scripts directory to path for imports
+scripts_dir = Path(__file__).parent.absolute()
+sys.path.insert(0, str(scripts_dir))
+
+from config_loader import get_config
+from runner import run_single_test_async, execute_test_code
+from websocket_client import AsyncWebSocketClient
+
+# Load configuration
+config = get_config()
+
+def parse_args():
+    parser = argparse.ArgumentParser(description='Generate images from code files')
+    parser.add_argument('--scripts-dir', required=False, help='Path to scripts directory (optional, uses config if not provided)')
+    parser.add_argument('--python-module', required=True, help='Python module name (e.g., VoxelCodeBench_Sampling)')
+    parser.add_argument('--model-id', required=False, help='Model ID (optional, uses config if not provided)')
+    parser.add_argument('--generated-code-dir', required=True, help='Path to generated code directory')
+    parser.add_argument('--file-list-path', required=True, help='Path to file list')
+    parser.add_argument('--gpu-id', type=int, required=True, help='GPU ID')
+    parser.add_argument('--screenshot-dir', required=True, help='Path to screenshot directory')
+    return parser.parse_args()
+
+
+args = parse_args()
+
+# Use config values with command-line overrides
+MODEL_ID = args.model_id or config.get('model.model_id')
+SCRIPTS_DIR = args.scripts_dir or str(scripts_dir)
+
+# Add scripts directory to path if provided via argument
+if args.scripts_dir:
+    sys.path.insert(0, args.scripts_dir)
+
+# Dynamically import the python module
+python_module = __import__(args.python_module)
+clean_level = python_module.clean_level
+execute_with_subprocess = python_module.execute_with_subprocess
+
+# Configuration from arguments
+GENERATED_CODE_DIR = Path(args.generated_code_dir)
+FILE_LIST_PATH = args.file_list_path
+GPU_ID = args.gpu_id
+SCREENSHOT_DIR = args.screenshot_dir
+CSB_DB_PATH = f"{SCREENSHOT_DIR}/sampling_results_gpu_{GPU_ID:02d}.json"
+
+# Get execution timing from config
+POST_EXECUTION_WAIT = config.get('execution.post_execution_wait', 3)
+POST_SCREENSHOT_WAIT = config.get('execution.post_screenshot_wait', 3)
+POST_CLEAN_WAIT = config.get('execution.post_clean_wait', 3)
+WEBSOCKET_PORT = config.get('unreal_engine.websocket_port', 9002)
+
+# Read file list
+with open(FILE_LIST_PATH, 'r') as f:
+    py_files = [line.strip() for line in f if line.strip()]
+
+print(f"GPU {GPU_ID}: Processing {len(py_files)} files")
+print(f"Model ID: {MODEL_ID}")
+print(f"WebSocket Port: {WEBSOCKET_PORT}")
+print("")
+
+# Track results for CSB database
+results_database = []
+
+successful = 0
+failed = 0
+start_time = time.time()
+
+async def process_files():
+    global successful, failed
+
+    for i, filename in enumerate(py_files):
+        print(i, filename)
+        task_id = filename.replace(".py", "")
+        py_file_path = GENERATED_CODE_DIR / filename
+        screenshot_path = f"{SCREENSHOT_DIR}/{task_id}"
+
+        print(f"\n[{i+1}/{len(py_files)}] Processing: {filename}")
+        print(f"Task ID: {task_id}")
+
+        # Screenshot path should be model_id/task_id format for Unreal Engine
+        screenshot_relative_path = f"{MODEL_ID}/{task_id}"
+
+        # Initialize result entry
+        result_entry = {
+            "task_id": task_id,
+            "filename": filename,
+            "screenshot_path": screenshot_path,
+            "has_exception": False,
+            "exception_type": "none",
+            "exception_info": "",
+            "status": "pending"
+        }
+
+        try:
+            # Execute the code file and capture result
+            print(f"Executing: {py_file_path}")
+            py_file_resolved = py_file_path.resolve()
+
+            # Read the code to execute
+            with open(py_file_resolved, 'r') as f:
+                code_content = f.read()
+
+            # Create WebSocket client for exception detection
+            uri = f"ws://localhost:{WEBSOCKET_PORT}"
+            ws_client = AsyncWebSocketClient(uri=uri, timeout=None)
+            # Connect to WebSocket
+            if not await ws_client.connect():
+                print(f"⚠️  Failed to connect to WebSocket on port {WEBSOCKET_PORT}")
+
+            # Execute using execute_test_code to get exception information
+            test_result = await execute_test_code(code_content, ws_client, is_save=False)
+            # test_result = await execute_with_subprocess(code_content)
+
+            # Extract exception information from result
+            if hasattr(test_result, 'data') and test_result.data:
+                result_entry["has_exception"] = test_result.data.get("has_exception", False)
+                result_entry["exception_type"] = test_result.data.get("exception_type", "none")
+                result_entry["exception_info"] = test_result.data.get("exception_info", "")
+
+            # Wait for execution to complete
+            time.sleep(POST_EXECUTION_WAIT)
+
+            # Load JSON parameters from config or default path
+            params_file = config.get('camera_params.params_file', 'params.jsonl')
+            params_path = os.path.join(config.repo_root, params_file)
+
+            # Fallback to hardcoded path if config path doesn't exist
+            if not os.path.exists(params_path):
+                params_path = os.path.join(str(scripts_dir.parent), 'params.jsonl')
+
+            if not os.path.exists(params_path):
+                print(f"ERROR: Parameters not found: {params_path}")
+                sys.exit(1)
+
+            with open(params_path, 'r', encoding='utf-8') as f:
+                params_list = json.load(f)
+
+            # Process each camera position
+            for j, params in enumerate(params_list):
+
+                # Move camera around:
+                camera_code_path = os.path.join(SCRIPTS_DIR, "move_camera.py")
+                with open(camera_code_path, 'r') as f:
+                    code_camera = f.read()
+
+                code_camera = code_camera.replace("{target_x}",str(params["target_x"]))
+                code_camera = code_camera.replace("{target_y}",str(params["target_y"]))
+                code_camera = code_camera.replace("{target_z}",str(params["target_z"]))
+                code_camera = code_camera.replace("{orbit_distance}",str(params["orbit_distance"]))
+                code_camera = code_camera.replace("{orbit_angle}",str(params["orbit_angle"]))
+                code_camera = code_camera.replace("{elevation_angle}",str(params["elevation_angle"]))
+
+                # Move camera
+                print(f"Moving camera for {task_id} and {code_camera}...")
+                await execute_with_subprocess(code_camera)
+
+                # Take screenshot
+                print(f"Taking screenshot for {task_id}...")
+                tmp_path = screenshot_path + "_" + params["name"] + ".png"
+                screenshot_code = f'''import time;import unreal_runtime as ur;path = ur.TakeScreenshot("{tmp_path}");print(f"Screenshot saved at: {{path}}")'''
+                await execute_with_subprocess(screenshot_code)
+
+            # Wait between executions
+            time.sleep(POST_SCREENSHOT_WAIT)
+
+            # Clean the level
+            print(f"Cleaning level...")
+            await clean_level()
+            time.sleep(POST_CLEAN_WAIT)
+
+            # Update status
+            if result_entry["has_exception"]:
+                result_entry["status"] = "completed_with_exception"
+                failed += 1
+                print(f"[⚠️] Task {task_id} completed with exception: {result_entry['exception_type']}")
+            else:
+                result_entry["status"] = "completed_successfully"
+                successful += 1
+                print(f"[✅] Task {task_id} completed successfully")
+
+        except Exception as e:
+            result_entry["has_exception"] = True
+            result_entry["exception_type"] = "processing_error"
+            result_entry["exception_info"] = str(e)
+            result_entry["status"] = "failed"
+            failed += 1
+            print(f"[❌] Task {task_id} failed with error: {e}")
+
+        finally:
+            # Close WebSocket connection
+            await ws_client.close()
+
+        # Add to database
+        results_database.append(result_entry)
+
+# Run the async processing
+asyncio.run(process_files())
+
+elapsed_time = time.time() - start_time
+
+# Save CSB database
+print(f"\n💾 Saving results database to: {CSB_DB_PATH}")
+try:
+    os.makedirs(os.path.dirname(CSB_DB_PATH), exist_ok=True)
+    with open(CSB_DB_PATH, 'w') as f:
+        json.dump({
+            "gpu_id": GPU_ID,
+            "model_id": MODEL_ID,
+            "total_files": len(py_files),
+            "successful": successful,
+            "failed": failed,
+            "elapsed_time": elapsed_time,
+            "results": results_database
+        }, f, indent=2)
+    print(f"✅ Database saved successfully")
+except Exception as e:
+    print(f"❌ Failed to save database: {e}")
+
+print(f"\n{'='*60}")
+print(f"GPU {GPU_ID} SUMMARY:")
+print(f"Completed in {elapsed_time:.2f} seconds ({elapsed_time/3600:.2f} hours)")
+print(f"Successful: {successful}/{len(py_files)}")
+print(f"Failed (with exceptions): {failed}/{len(py_files)}")
+print(f"Results database: {CSB_DB_PATH}")
+print(f"{'='*60}\n")

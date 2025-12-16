@@ -4,7 +4,7 @@
 
 ### 1. Security & Privacy ✓
 - **Removed AWS Account ID** `396608793503` from:
-  - `VoxelCodeBench_OnlyModels.py`
+  - `generate_code.py`
   - `LiveEval/app.py`
 - **Removed hardcoded paths**:
   - Replaced `/home/fbordes/` paths with environment variables
@@ -24,7 +24,7 @@
   - `.env.example` - Configuration template
 
 ### 3. Code Improvements ✓
-- **VoxelCodeBench_OnlyModels.py**:
+- **generate_code.py**:
   - Uses `VOXEL_API_PATH` environment variable
   - Uses `AWS_REGION` environment variable
   - Supports optional `AWS_ACCOUNT_ID` for custom ARNs
@@ -135,7 +135,7 @@ cp .env.example .env
 # Edit .env with your API keys and paths
 
 # Run code generation
-python VoxelCodeBench_OnlyModels.py --provider bedrock --model-names <model-id>
+python scripts/generate_code.py --provider bedrock --model-names <model-id>
 
 # Or launch interactive interface
 cd LiveEval

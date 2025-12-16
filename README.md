@@ -9,6 +9,7 @@ VoxelCodeBench enables systematic evaluation of LLM code generation capabilities
 - **Automated Testing**: Execute generated code in Unreal Engine and capture screenshots
 - **Human Evaluation**: Interactive web interfaces for ranking and comparing results
 - **Live Development**: Real-time code generation with WebRTC streaming
+- **Centralized Configuration**: Single YAML config file for all settings
 
 ## 🎮 Unreal Engine Setup Required
 
@@ -55,6 +56,7 @@ See the [full setup guide](docs/UNREAL_ENGINE_SETUP.md) for complete instruction
   - Webapp: Human evaluation tool for ranking screenshots
 - ⚡ **Concurrent Processing**: Parallel code generation with rate limiting
 - 🔄 **Retry Logic**: Built-in exponential backoff for API reliability
+- ⚙️ **Centralized Configuration**: Single `config.yaml` for all settings
 
 ## 🏗️ Architecture
 
@@ -95,6 +97,7 @@ See the [full setup guide](docs/UNREAL_ENGINE_SETUP.md) for complete instruction
 
 - **Python 3.8+**
 - **Unreal Engine** with VoxelPlugin and PixelStreaming enabled
+- **PyYAML** for configuration loading (`pip install pyyaml`)
 - **API Keys** (depending on provider):
   - AWS credentials configured for Bedrock (via `aws configure`)
   - Google Gemini API key
@@ -115,9 +118,47 @@ cd VoxelCodeBench
 pip install -r requirements.txt
 ```
 
-### 3. Configure Environment Variables
+### 3. Configure the Application
 
-Create a `.env` file (use `.env.example` as template):
+VoxelCodeBench uses a centralized configuration file (`config.yaml`) for all settings. Edit this file to customize your setup:
+
+```bash
+# Edit the configuration file
+nano config.yaml
+```
+
+**Key configuration sections:**
+
+```yaml
+# SLURM settings (for distributed execution)
+slurm:
+  account: "your-account"
+  qos: "your-qos"
+  total_gpus: 32
+
+# Model configuration
+model:
+  model_id: "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+  provider: "bedrock"
+  max_concurrent: 2
+
+# Paths
+paths:
+  output_base_dir: "sampling_distributed"
+  task_file: "benchmarks/voxelcodebench_final_tasks.json"
+
+# Unreal Engine settings
+unreal_engine:
+  app_dir: "${HOME}/VoxelCodeBench/Linux"
+  pixel_streaming_base_port: 8555
+  websocket_port: 9002
+```
+
+See [Configuration Reference](#-configuration-reference) for complete documentation.
+
+### 4. (Optional) Environment Variables
+
+You can also use environment variables to override configuration. Create a `.env` file:
 
 ```bash
 # API Repository Path (path to voxel API code examples)
@@ -125,22 +166,15 @@ VOXEL_API_PATH=./api/api_voxelcodebench/
 
 # AWS Configuration (for Bedrock)
 AWS_REGION=us-west-2
-# AWS_ACCOUNT_ID=<optional, only needed for custom ARNs>
 
 # Google Gemini API Key (for Gemini models)
 GEMINI_API_KEY=<your-gemini-api-key>
 
 # OpenAI API Key (for OpenAI models)
 OPENAI_API_KEY=<your-openai-api-key>
-
-# WebSocket Configuration (for runner.py)
-WEBSOCKET_URI=ws://localhost:9002
-
-# Unreal Engine Paths (optional, for LiveEval)
-TEST_RELOAD_LEVEL_PATH=./test_reload_current_level.py
 ```
 
-### 4. Set Up Unreal Engine
+### 5. Set Up Unreal Engine
 
 1. Install Unreal Engine (version compatible with VoxelPlugin)
 2. Install VoxelPlugin
@@ -148,29 +182,93 @@ TEST_RELOAD_LEVEL_PATH=./test_reload_current_level.py
 4. Configure WebSocket port (default: 9002)
 5. Launch your Unreal Engine project with PixelStreaming enabled
 
+## ⚙️ Configuration Reference
+
+The `config.yaml` file at the repository root contains all configuration settings:
+
+### SLURM Configuration
+```yaml
+slurm:
+  account: "synthetic-data"      # SLURM account name
+  qos: "l40s_lowest"             # Quality of Service
+  time_limit: "72:00:00"         # Maximum job time
+  mem_per_gpu: "32G"             # Memory allocation
+  cpus_per_gpu: 32               # CPU cores per GPU
+  total_gpus: 32                 # Number of GPUs for distribution
+```
+
+### Model Configuration
+```yaml
+model:
+  model_id: "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+  provider: "bedrock"            # bedrock, gemini, or openai
+  max_concurrent: 2              # Concurrent API requests
+  max_tokens: 8192               # Max response tokens
+```
+
+### Paths Configuration
+```yaml
+paths:
+  output_base_dir: "sampling_distributed"
+  generated_code_dir: "GeneratedCode"
+  screenshot_dir: "screenshots"
+  logs_dir: "logs"
+  task_file: "benchmarks/voxelcodebench_final_tasks.json"
+  api_path: "api/api_voxelcodebench"
+```
+
+### Unreal Engine Configuration
+```yaml
+unreal_engine:
+  app_dir: "${HOME}/VoxelCodeBench/Linux"
+  pixel_streaming_base_port: 8555
+  websocket_port: 9002
+  init_wait_time: 60
+  vulkan_icd_path: "${HOME}/.local/share/vulkan.idc.d/nvidia_icd.json"
+```
+
+### System Prompt
+```yaml
+system_prompt: |
+  You are an expert software analyst specialized in Python and Unreal Engine integration.
+  ...
+```
+
+### Execution Timing
+```yaml
+execution:
+  post_execution_wait: 3         # Seconds to wait after code execution
+  post_screenshot_wait: 3        # Seconds to wait after screenshots
+  post_clean_wait: 3             # Seconds to wait after cleaning level
+  max_retries: 5                 # Maximum API retry attempts
+```
+
 ## 📖 Quick Start
 
 ### Option 1: Generate Code with CLI
 
 ```bash
-# Using AWS Bedrock (Claude)
-python scripts/VoxelCodeBench_OnlyModels.py \
+# Using AWS Bedrock (Claude) - uses config.yaml settings by default
+python scripts/generate_code.py
+
+# Override provider and model via command line
+python scripts/generate_code.py \
   --provider bedrock \
   --model-names us.anthropic.claude-sonnet-4-5-20250929-v1:0 \
   --output-dir ./codes \
   --max-concurrent 2
 
 # Using Google Gemini
-python scripts/VoxelCodeBench_OnlyModels.py \
+python scripts/generate_code.py \
   --provider gemini \
-  --model-names gemini-1.5-pro gemini-2.0-flash-exp \
+  --model-names gemini-pro-latest \
   --gemini-api-key <your-key> \
   --output-dir ./codes
 
 # Using OpenAI
-python scripts/VoxelCodeBench_OnlyModels.py \
+python scripts/generate_code.py \
   --provider openai \
-  --model-names gpt-4-turbo gpt-4 \
+  --model-names gpt-5 \
   --openai-api-key <your-key> \
   --output-dir ./codes
 ```
@@ -210,10 +308,13 @@ VoxelCodeBench2/
 ├── README.md                      # Main documentation
 ├── LICENSE                        # MIT License
 ├── requirements.txt               # Python dependencies
+├── config.yaml                    # ⭐ Centralized configuration file
 ├── .env.example                   # Environment variable template
 │
 ├── scripts/                       # Main execution scripts
-│   ├── VoxelCodeBench_OnlyModels.py  # Code generation
+│   ├── generate_code.py              # Code generation (uses config)
+│   ├── generate_images.py            # Screenshot generation (uses config)
+│   ├── config_loader.py              # ⭐ Configuration loader utility
 │   ├── runner.py                     # Test execution
 │   └── test_reload_current_level.py  # Scene reset
 │
@@ -232,8 +333,9 @@ VoxelCodeBench2/
 │   └── README.md                      # Examples overview
 │
 ├── distribution/                  # HPC distribution scripts
-│   ├── distribute_sampling.sh         # SLURM execution
-│   ├── distribute_voxelcodebench.sh   # SLURM generation
+│   ├── distribute_sampling.sh         # SLURM execution (uses config)
+│   ├── distribute_voxelcodebench.sh   # SLURM generation (uses config)
+│   ├── start_sila.sh                  # ⭐ Unreal Engine launcher script
 │   └── README.md                      # Distribution guide
 │
 ├── LiveEvalDemo/                  # Interactive web interface
@@ -316,25 +418,26 @@ The repository includes two SLURM distribution scripts for large-scale parallel 
 1. Adapt them to your own HPC/cloud infrastructure
 2. Use them as templates for other job schedulers (PBS, SGE, Kubernetes)
 3. Run tasks sequentially using the main scripts if parallel execution isn't needed
-
-## 🔧 Configuration
-
 ### Model Selection
 
 **AWS Bedrock (Claude)**
-- `us.anthropic.claude-sonnet-4-5-20250929-v1:0` (Claude Sonnet 4.5)
+- `us.anthropic.claude-sonnet-4-5-20250929-v1:0` (Claude Sonnet 4.5) ⭐ Default
 - `us.anthropic.claude-3-7-sonnet-20250219-v1:0` (Claude 3.7 Sonnet)
+- `us.anthropic.claude-3-5-sonnet-20241022-v2:0` (Claude 3.5 Sonnet v2)
 - `us.anthropic.claude-3-5-haiku-20241022-v1:0` (Claude 3.5 Haiku)
+- `us.anthropic.claude-haiku-4-5-20251001-v1:0` (Claude Haiku 4.5)
+- `us.anthropic.claude-sonnet-4-20250514-v1:0` (Claude Sonnet 4)
 
 **Google Gemini**
-- `gemini-1.5-pro`
-- `gemini-1.5-flash`
-- `gemini-2.0-flash-exp`
+- `gemini-pro-latest` ⭐ Default
+- `gemini-3-pro-preview`
+- `gemini-2.5-pro`
 
 **OpenAI**
-- `gpt-4-turbo`
-- `gpt-4`
-- `gpt-3.5-turbo`
+- `gpt-5` ⭐ Default
+- `gpt-5-mini`
+- `gpt-5-nano`
+- `gpt-5-chat`
 
 ### Task Format
 
@@ -374,7 +477,7 @@ The VoxelPlugin Python API supports:
 ### 1. Generate Code
 
 ```bash
-python VoxelCodeBench_OnlyModels.py --provider bedrock --model-names <model-id>
+python scripts/generate_code.py --provider bedrock --model-names <model-id>
 ```
 
 ### 2. Execute Tests (Optional)
@@ -506,10 +609,10 @@ pip install -r requirements.txt
 
 ## 📚 API Documentation
 
-### VoxelCodeBench_OnlyModels.py
+### generate_code.py
 
 ```python
-python VoxelCodeBench_OnlyModels.py [OPTIONS]
+python scripts/generate_code.py [OPTIONS]
 
 Options:
   --provider {bedrock,gemini,openai}

@@ -332,7 +332,8 @@ if __name__ == "__main__":
 
 ```bash
 # Generate a simple test
-python scripts/VoxelCodeBench_OnlyModels.py \
+# Test the application
+python scripts/generate_code.py \
   --provider bedrock \
   --model-names <your-model> \
   --output-dir ./test_output \

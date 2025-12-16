@@ -44,7 +44,7 @@ except ImportError:
 load_dotenv()
 
 def clean_level():
-    test_path = os.environ.get('TEST_RELOAD_LEVEL_PATH', './test_reload_current_level.py')
+    test_path = os.environ.get('TEST_RELOAD_LEVEL_PATH', './scripts/test_reload_current_level.py')
     asyncio.run(run_single_test_async(test_path))
 
 def save_and_execute_code(code):
@@ -560,15 +560,37 @@ with gr.Blocks(theme=gr.themes.Soft()) as gradio_app:
     # Second Row: Generated Code (full width)
     with gr.Row():
         with gr.Column():
-            gr.Markdown("### 💻 Generated Code")
+            render_btn = gr.Button("▶️ Render Edited Code", variant="primary")
+            gr.Markdown("### 💻 Generated Code (Editable)")
             code = gr.Code(
                 language="python",
-                lines=20
+                lines=20,
+                interactive=True
             )
+
+    def render_edited_code(edited_code):
+        """Execute the edited code to render the scene"""
+        if not edited_code or edited_code.strip() == "":
+            return "Error: No code to render"
+        try:
+            # Remove the comment header if present
+            lines = edited_code.split('\n')
+            # Filter out the "# Generated code for:" comment line
+            clean_lines = [line for line in lines if not line.startswith("# Generated code for:")]
+            clean_code = '\n'.join(clean_lines).strip()
+
+            if clean_code:
+                execute_with_subprocess(clean_code)
+                return edited_code
+            else:
+                return "Error: No valid code to execute"
+        except Exception as e:
+            return f"Error executing code: {str(e)}"
 
     # Connect button actions
     btn.click(generate_code, inputs=[prompt, provider_selector, model_selector, api_key_input], outputs=code)
     reset_btn.click(fn=clean_level, inputs=None, outputs=None)
+    render_btn.click(fn=render_edited_code, inputs=[code], outputs=code)
 
 # Mount Gradio AFTER static files
 app = gr.mount_gradio_app(app, gradio_app, path="/")

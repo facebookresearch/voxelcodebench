@@ -19,6 +19,10 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from replace_call_python import process_file, in_place_replace
 from runner import run_single_test_async
+from config_loader import get_config
+
+# Load configuration
+config = get_config()
 
 # Google Gemini imports
 try:
@@ -31,7 +35,7 @@ except ImportError:
 
 # OpenAI imports
 try:
-    from openai import OpenAI
+    from openai import OpenAI, AzureOpenAI
     OPENAI_AVAILABLE = True
 except ImportError:
     OPENAI_AVAILABLE = False
@@ -55,9 +59,35 @@ def read_repo_files(repo_path, max_chars=150000):
     return code_context
 
 list_apis = ["api_voxelcodebench"]
-# Configure the path to the API repository
-repo_path = os.environ.get('VOXEL_API_PATH', './api/api_voxelcodebench/')
-repo_code = read_repo_files(repo_path)
+
+# Configure the path to the API repository using config
+# Priority: 1) VOXEL_API_PATH env var, 2) config file, 3) relative to script's parent dir
+if 'VOXEL_API_PATH' in os.environ:
+    repo_path = os.environ['VOXEL_API_PATH']
+else:
+    # Try to get from config
+    repo_path = config.get_path('paths.api_path', absolute=True)
+
+    if repo_path is None or not os.path.exists(repo_path):
+        # Fallback: relative to script's parent dir
+        script_dir = Path(__file__).parent.absolute()
+        repo_root = script_dir.parent
+        repo_path = str(repo_root / 'api' / 'api_voxelcodebench')
+
+        # Fallback to current directory if the repo path doesn't exist
+        if not os.path.exists(repo_path):
+            repo_path = './api/api_voxelcodebench/'
+
+print(f"[INFO] Loading API files from: {repo_path}")
+
+# Check if path exists
+if not os.path.exists(repo_path):
+    print(f"[WARNING] API path does not exist: {repo_path}")
+    print(f"[WARNING] The model will not have access to API documentation")
+    repo_code = ""
+else:
+    repo_code = read_repo_files(repo_path)
+    print(f"[INFO] Loaded {len(repo_code)} characters from API repository")
 
 def iterate_prompts(json_file_path):
     """
@@ -79,17 +109,8 @@ app = FastAPI()
 # Get the current directory where app.py is located
 CURRENT_DIR = Path(__file__).parent.absolute()
 
-SYSTEM_PROMPT = """
-You are an expert software analyst specialized in Python and Unreal Engine integration.
-You analyze code to learn how to use this voxelplugin python grammar to build new things,
-including how to call basic shapes, advanced shapes and XML-based boolean operations on them.
-Return only a complete Python script following the repository's conventions to implement
-the goal described in the semantic prompt.
-The floor is at z=0. You can spawn objects on the X axis between -800 to 800, same for the Y axis and the Z axis from 0 to 600. You can use the following materials that are accessible through the surface_type_array by the specifying the index key as index of the surface_type_array.
-    {0: '<VST_MI_Gravel>', 1: '<VST_MI_MuddyLeaves>', 2: '<VST_MI_Wooden_Floor_2>', 3: '<VST_Gravel>', 4: '<VST_bark_19-2K>', 5: '<VST_gold-2K>', 6: '<VST_black_metal_3-2K>', 7: '<VST_metallic_blue-2K>', 8: '<VST_Grass_1>', 9: '<VST_Grass_2>', 10: '<VST_Grass_3>', 11: '<VST_ice_0002_2k_AuS5d3>', 12: '<VST_pavement_34-2K>', 13: '<VST_Stone_1>', 14: '<VST_Stone_2>', 15: '<VST_Stone_3>', 16: '<VST_Tile_Grey>', 17: '<VST_Tile_Red>', 18: '<VST_Tile_Green>', 19: '<VST_Wall_1>', 20: '<VST_Brick>', 21: '<VST_Wall_3>', 22: '<VST_Wooden_Floor_1>', 23: '<VST_Copper>', 24: '<VST_Blue>', 25: '<VST_White>', 26: '<VST_Sand>', 27: '<VST_Red>', 28: '<VST_Chartreuse>', 29: '<VST_Orange>', 30: '<VST_rose>', 31: '<VST_teal>', 32: '<VST_Black>', 33: '<VST_Glass>'}
-test e.g be careful to spawn objects right above the floor
-.....
-"""
+# Load system prompt from config
+SYSTEM_PROMPT = config.system_prompt
 
 def extract_python_code(markdown_text):
     """
@@ -174,7 +195,7 @@ def generate_code_bedrock_sync(prompt, task_id, model_id, output_dir, max_retrie
             else:
                 # Use model ID directly (works for cross-region inference profiles)
                 model_arn = model_id
-            
+
             response = bedrock.invoke_model(
                 body=body,
                 modelId=model_arn
@@ -315,7 +336,11 @@ def generate_code_openai_sync(prompt, task_id, model_id, output_dir, api_key, ma
     max_tokens = 8192
 
     # Configure OpenAI client
-    client = OpenAI(api_key=api_key)
+    client = AzureOpenAI(
+        api_key=api_key,
+        api_version="2025-03-01-preview",
+        azure_endpoint="https://azure-services-fair-openai1-eastus2n3.azure-api.net",
+    )
 
     print(f"[INFO] [{task_id}] Input length: {input_length} chars | max_tokens set to {max_tokens}")
     OUTPUT_FILE = os.path.join(output_dir, task_id + ".py")
@@ -343,8 +368,6 @@ def generate_code_openai_sync(prompt, task_id, model_id, output_dir, api_key, ma
                     {"role": "system", "content": SYSTEM_PROMPT.strip()},
                     {"role": "user", "content": user_prompt}
                 ],
-                max_tokens=max_tokens,
-                temperature=0.7,
             )
 
             output_text = response.choices[0].message.content
@@ -404,10 +427,10 @@ async def generate_code(prompt, task_id, model_id, output_dir, executor, provide
     )
 
 
-async def run(model_id, output_dir, provider, gemini_api_key=None, openai_api_key=None, max_concurrent=2):
+async def run(model_id, output_dir, provider, task_file='voxelcodebench_final_tasks.json', gemini_api_key=None, openai_api_key=None, max_concurrent=2):
     """Run code generation for all tasks with concurrent API calls"""
     # Collect all tasks first
-    tasks = list(iterate_prompts('voxelcodebench_final_tasks.json'))
+    tasks = list(iterate_prompts(task_file))
 
     print(f"[INFO] Total tasks to process: {len(tasks)}")
     print(f"[INFO] Max concurrent requests: {max_concurrent}")
@@ -474,8 +497,8 @@ if __name__ == "__main__":
         default=None,
         help='Model names/IDs to use for code generation (space-separated list). '
              'For bedrock: e.g., us.anthropic.claude-sonnet-4-5-20250929-v1:0. '
-             'For gemini: e.g., gemini-1.5-pro, gemini-1.5-flash, gemini-2.0-flash-exp. '
-             'For openai: e.g., gpt-4, gpt-5, gpt-4-turbo, gpt-3.5-turbo'
+             'For gemini: e.g., gemini-pro-latest, gemini-3-pro-preview, gemini-2.5-pro. '
+             'For openai: e.g., gpt-5, gpt-5-chat'
     )
     parser.add_argument(
         '--output-dir',
@@ -501,6 +524,12 @@ if __name__ == "__main__":
         default=None,
         help='OpenAI API key (can also be set via OPENAI_API_KEY environment variable)'
     )
+    parser.add_argument(
+        '--task-file',
+        type=str,
+        default='benchmarks/voxelcodebench_final_tasks.json',
+        help='Path to the JSON file containing tasks (default: benchmarks/voxelcodebench_final_tasks.json)'
+    )
 
     args = parser.parse_args()
 
@@ -509,9 +538,9 @@ if __name__ == "__main__":
         if args.provider == 'bedrock':
             args.model_names = ["us.anthropic.claude-sonnet-4-5-20250929-v1:0"]
         elif args.provider == 'gemini':
-            args.model_names = ["gemini-1.5-pro"]
+            args.model_names = ["gemini-pro-latest"]
         elif args.provider == 'openai':
-            args.model_names = ["gpt-4-turbo"]
+            args.model_names = ["gpt-5"]
 
     # Get API keys from environment if not provided
     gemini_api_key = args.gemini_api_key or os.environ.get('GEMINI_API_KEY')
@@ -553,6 +582,6 @@ if __name__ == "__main__":
         print(f"[INFO] Output directory: {model_output_dir}")
 
         os.makedirs(model_output_dir, exist_ok=True)
-        asyncio.run(run(model_id, model_output_dir, args.provider, gemini_api_key, openai_api_key, args.max_concurrent))
+        asyncio.run(run(model_id, model_output_dir, args.provider, args.task_file, gemini_api_key, openai_api_key, args.max_concurrent))
 
     print(f"\n{'='*60}\n")

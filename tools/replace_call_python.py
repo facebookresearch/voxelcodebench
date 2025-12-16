@@ -3,7 +3,7 @@
 import os
 import sys
 
-SEARCH_LINE = "from utils import create_transform, get_world_setup"
+SEARCH_LINE = "from utils import create_transform, create_vector, get_world_setup"
 
 REPLACEMENT = '''def create_transform(location=(0, 0, 0), rotation=(0, 0, 0), scale=(1, 1, 1)):
     """Create a transform with location, rotation and scale"""
@@ -189,8 +189,7 @@ def orbit_camera(target_x, target_y, target_z, orbit_distance, orbit_angle, elev
     except Exception as e:
         print(f"❌ Orbit camera failed: {e}")
         import traceback
-        traceback.print_exc()
-        '''
+        traceback.print_exc()'''
 
 def in_place_replace(code):
     return code.replace(SEARCH_LINE, REPLACEMENT)

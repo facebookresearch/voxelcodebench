@@ -1,0 +1,288 @@
+# =============================================================================
+# VoxelCodeBench Configuration File
+# =============================================================================
+# This file contains all configuration variables for the VoxelCodeBench benchmark.
+# Modify these settings according to your environment and requirements.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# SLURM Configuration
+# -----------------------------------------------------------------------------
+# Adjust these settings based on your cluster setup
+slurm:
+  # Account for job submission
+  account: "synthetic-data"
+
+  # Quality of Service (QOS) - determines priority and resource limits
+  qos: "l40s_lowest"
+
+  # Maximum time limit for jobs (HH:MM:SS)
+  time_limit: "72:00:00"
+
+  # Memory per GPU allocation
+  mem_per_gpu: "32G"
+
+  # CPU cores per GPU
+  cpus_per_gpu: 32
+
+  # Number of GPUs to distribute work across
+  total_gpus: 32
+
+# -----------------------------------------------------------------------------
+# Model Configuration
+# -----------------------------------------------------------------------------
+# Configure the LLM models used for code generation
+model:
+  # Current model ID to use for generation
+  # Uncomment the model you want to use:
+  model_id: "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+  # model_id: "us.anthropic.claude-3-7-sonnet-20250219-v1:0"
+  # model_id: "us.anthropic.claude-opus-4-5-20251101-v1:0"
+  # model_id: "us.anthropic.claude-3-5-haiku-20241022-v1:0"
+  # model_id: "gemini-pro-latest"
+  # model_id: "gpt-5"
+
+  # LLM Provider: bedrock, gemini, or openai
+  provider: "bedrock"
+
+  # Maximum concurrent API requests per GPU (1-3 recommended to avoid throttling)
+  max_concurrent: 2
+
+  # Maximum tokens for model response
+  max_tokens: 8192
+
+# -----------------------------------------------------------------------------
+# AWS Configuration (for Bedrock provider)
+# -----------------------------------------------------------------------------
+aws:
+  # AWS region for Bedrock API calls
+  region: "us-west-2"
+
+  # AWS Account ID (optional, used for constructing model ARNs)
+  # account_id: ""
+
+# -----------------------------------------------------------------------------
+# Azure OpenAI Configuration (for OpenAI provider)
+# -----------------------------------------------------------------------------
+azure_openai:
+  api_version: "2025-03-01-preview"
+  endpoint: "https://azure-services-fair-openai1-eastus2n3.azure-api.net"
+
+# -----------------------------------------------------------------------------
+# Paths Configuration
+# -----------------------------------------------------------------------------
+paths:
+  # Base output directory for distributed jobs
+  output_base_dir: "sampling_distributed"
+
+  # Directory for generated code (relative to distribution/)
+  generated_code_dir: "GeneratedCode"
+
+  # Directory for screenshots (relative to distribution/)
+  screenshot_dir: "screenshots"
+
+  # Directory for job logs (relative to distribution/)
+  logs_dir: "logs"
+
+  # Task file containing benchmark tasks
+  task_file: "benchmarks/voxelcodebench_final_tasks.json"
+
+  # API repository path (relative to repo root)
+  api_path: "api/api_voxelcodebench"
+
+# -----------------------------------------------------------------------------
+# Unreal Engine Configuration
+# -----------------------------------------------------------------------------
+unreal_engine:
+  # Path to Unreal Engine application directory
+  app_dir: "${HOME}/VoxelCodeBench/Linux"
+
+  # Base port for pixel streaming (each GPU adds its ID to this)
+  pixel_streaming_base_port: 8555
+
+  # WebSocket port for code execution
+  websocket_port: 9002
+
+  # Wait time (seconds) for Unreal Engine initialization
+  init_wait_time: 60
+
+  # Vulkan ICD path (adjust for your environment)
+  vulkan_icd_path: "${HOME}/.local/share/vulkan.idc.d/nvidia_icd.json"
+
+# -----------------------------------------------------------------------------
+# Camera Parameters for Screenshots
+# -----------------------------------------------------------------------------
+# These define different camera angles for capturing screenshots
+camera_params:
+  params_file: "params.jsonl"
+
+  # Default camera positions (can be overridden by params_file)
+  positions:
+    - name: "front"
+      target_x: 0
+      target_y: 0
+      target_z: 200
+      orbit_distance: 1500
+      orbit_angle: 0
+      elevation_angle: 15
+
+    - name: "side"
+      target_x: 0
+      target_y: 0
+      target_z: 200
+      orbit_distance: 1500
+      orbit_angle: 90
+      elevation_angle: 15
+
+    - name: "top"
+      target_x: 0
+      target_y: 0
+      target_z: 200
+      orbit_distance: 1500
+      orbit_angle: 45
+      elevation_angle: 60
+
+# -----------------------------------------------------------------------------
+# System Prompt for Code Generation
+# -----------------------------------------------------------------------------
+# This prompt instructs the LLM on how to generate voxel code
+system_prompt: |
+  You are an expert software analyst specialized in Python and Unreal Engine integration.
+  You analyze code to learn how to use a voxelplugin python grammar to build new things,
+  including how to call basic shapes, advanced shapes and XML-based boolean operations on them.
+  Return only a complete and valid python script following only the api's conventions to implement the goal described in the semantic prompt.
+  The python script should always start by the following imports:
+
+  import unreal_runtime as ur
+  from utils import create_transform, create_vector, get_world_setup
+
+  The floor is at z=0. You can spawn objects on the X axis between -800 to 800, same for the Y axis and the Z axis from 0 to 600. You can use the following materials that are accessible through the surface_type_array by the specifying the index key as index of the surface_type_array.
+      {0: '<VST_MI_Gravel>', 1: '<VST_MI_MuddyLeaves>', 2: '<VST_MI_Wooden_Floor_2>', 3: '<VST_Gravel>', 4: '<VST_bark_19-2K>', 5: '<VST_gold-2K>', 6: '<VST_black_metal_3-2K>', 7: '<VST_metallic_blue-2K>', 8: '<VST_Grass_1>', 9: '<VST_Grass_2>', 10: '<VST_Grass_3>', 11: '<VST_ice_0002_2k_AuS5d3>', 12: '<VST_pavement_34-2K>', 13: '<VST_Stone_1>', 14: '<VST_Stone_2>', 15: '<VST_Stone_3>', 16: '<VST_Tile_Grey>', 17: '<VST_Tile_Red>', 18: '<VST_Tile_Green>', 19: '<VST_Wall_1>', 20: '<VST_Brick>', 21: '<VST_Wall_3>', 22: '<VST_Wooden_Floor_1>', 23: '<VST_Copper>', 24: '<VST_Blue>', 25: '<VST_White>', 26: '<VST_Sand>', 27: '<VST_Red>', 28: '<VST_Chartreuse>', 29: '<VST_Orange>', 30: '<VST_rose>', 31: '<VST_teal>', 32: '<VST_Black>', 33: '<VST_Glass>', 34: '<VST_Yellow>', 35: '<VST_AluminiumFoil>', 36: '<VST_BrickRed>', 37: '<VST_Violet>', 38: '<VST_Wood>', 39: '<VST_Concrete>', 40: '<VST_Green>'}
+  Be careful to spawn objects right above the floor.
+
+# -----------------------------------------------------------------------------
+# Material Mapping
+# -----------------------------------------------------------------------------
+# Available materials and their index in surface_type_array
+materials:
+  0: "VST_MI_Gravel"
+  1: "VST_MI_MuddyLeaves"
+  2: "VST_MI_Wooden_Floor_2"
+  3: "VST_Gravel"
+  4: "VST_bark_19-2K"
+  5: "VST_gold-2K"
+  6: "VST_black_metal_3-2K"
+  7: "VST_metallic_blue-2K"
+  8: "VST_Grass_1"
+  9: "VST_Grass_2"
+  10: "VST_Grass_3"
+  11: "VST_ice_0002_2k_AuS5d3"
+  12: "VST_pavement_34-2K"
+  13: "VST_Stone_1"
+  14: "VST_Stone_2"
+  15: "VST_Stone_3"
+  16: "VST_Tile_Grey"
+  17: "VST_Tile_Red"
+  18: "VST_Tile_Green"
+  19: "VST_Wall_1"
+  20: "VST_Brick"
+  21: "VST_Wall_3"
+  22: "VST_Wooden_Floor_1"
+  23: "VST_Copper"
+  24: "VST_Blue"
+  25: "VST_White"
+  26: "VST_Sand"
+  27: "VST_Red"
+  28: "VST_Chartreuse"
+  29: "VST_Orange"
+  30: "VST_rose"
+  31: "VST_teal"
+  32: "VST_Black"
+  33: "VST_Glass"
+  34: "VST_Yellow"
+  35: "VST_AluminiumFoil"
+  36: "VST_BrickRed"
+  37: "VST_Violet"
+  38: "VST_Wood"
+  39: "VST_Concrete"
+  40: "VST_Green"
+
+# -----------------------------------------------------------------------------
+# Color Palette
+# -----------------------------------------------------------------------------
+# Available colors for artistic composition
+colors:
+  - "Blue"
+  - "White"
+  - "Red"
+  - "Chartreuse"
+  - "Orange"
+  - "Rose"
+  - "Teal"
+  - "Black"
+  - "Yellow"
+  - "Green"
+  - "Violet"
+  - "Copper"
+
+# -----------------------------------------------------------------------------
+# Benchmark Task Categories
+# -----------------------------------------------------------------------------
+# Task distribution for the benchmark
+task_categories:
+  symbolic_reasoning:
+    total_tasks: 400
+    subcategories:
+      - discrete_placement
+      - pattern_reconstruction
+      - single_3d_object_shape
+      - multiple_3d_object_shapes
+      - simple_spatial_arrangements
+
+  geometric_construction:
+    total_tasks: 500
+    subcategories:
+      - parameterized_primitives
+      - geometry_operations
+      - iterative_construction
+      - surface_generation
+
+  artistic_composition:
+    total_tasks: 300
+    subcategories:
+      - everyday_objects
+      - animals
+      - vehicles
+      - housing_and_buildings
+      - natural_forms
+      - fruits
+      - writing_systems_words
+      - writing_systems_sentences
+
+# -----------------------------------------------------------------------------
+# World Bounds
+# -----------------------------------------------------------------------------
+# Coordinate limits for spawning objects
+world_bounds:
+  x_min: -800
+  x_max: 800
+  y_min: -800
+  y_max: 800
+  z_min: 0
+  z_max: 600
+
+# -----------------------------------------------------------------------------
+# Execution Settings
+# -----------------------------------------------------------------------------
+execution:
+  # Time to wait after executing code (seconds)
+  post_execution_wait: 3
+
+  # Time to wait after taking screenshots (seconds)
+  post_screenshot_wait: 3
+
+  # Time to wait after cleaning level (seconds)
+  post_clean_wait: 3
+
+  # Maximum retries for API calls
+  max_retries: 5

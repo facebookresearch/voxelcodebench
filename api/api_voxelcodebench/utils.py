@@ -60,10 +60,10 @@ def get_surface_types_from_world(world):
         actors = world.GetActorsOfClass(ur.Voxel.VoxelWorld)
         if len(actors) == 0:
             return []
-        
+
         vw = actors[0]
-        mega_mat = vw.MegaMaterial 
-        
+        mega_mat = vw.MegaMaterial
+
         if mega_mat is None:
             try:
                 mega_mat = ur.StaticLoadObject(
@@ -74,9 +74,9 @@ def get_surface_types_from_world(world):
                 vw.MegaMaterial = mega_mat
             except:
                 return []
-        
+
         types = ur.Voxel.VoxelSurfaceTypeBlueprintLibrary.GetSurfaceTypesFromMegaMaterial(mega_mat)
         return types
-        
+
     except Exception as e:
         return []
