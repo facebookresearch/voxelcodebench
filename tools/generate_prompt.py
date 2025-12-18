@@ -5,6 +5,55 @@ from pathlib import Path
 
 random.seed(42)
 
+def get_article(word):
+    """Return 'an' if word starts with a vowel sound, 'a' otherwise.
+
+    This handles most common cases including:
+    - Words starting with vowels (a, e, i, o, u)
+    - Special cases like 'hour', 'honest' (silent h)
+    - Acronyms starting with vowel sounds (USB, LED with 'el' sound)
+    """
+    if not word:
+        return 'a'
+
+    word_lower = word.lower().strip()
+
+    # Words starting with silent 'h' or vowel-sounding 'h'
+    silent_h_words = ['hour', 'honest', 'honor', 'honour', 'heir']
+    for h_word in silent_h_words:
+        if word_lower.startswith(h_word):
+            return 'an'
+
+    # Acronyms that sound like they start with a vowel
+    # (e.g., "LED" sounds like "el-ee-dee", "SUV" sounds like "ess-you-vee")
+    vowel_sound_acronyms = ['led', 'suv', 'lcd', 'mri', 'fbi', 'html', 'sql']
+    if word_lower in vowel_sound_acronyms:
+        return 'an'
+
+    # Standard vowel check
+    vowels = 'aeiouAEIOU'
+    if word_lower[0] in vowels:
+        # Exception: words starting with 'u' that sound like 'yu' (e.g., "unicycle", "USB")
+        if word_lower[0] == 'u':
+            # Words like "umbrella", "under" use 'an'
+            # Words like "unicycle", "uniform", "USB" use 'a'
+            yu_sound_prefixes = ['uni', 'usb', 'use', 'user', 'usual']
+            for prefix in yu_sound_prefixes:
+                if word_lower.startswith(prefix):
+                    return 'a'
+        return 'an'
+
+    return 'a'
+
+
+def with_article(phrase):
+    """Add the correct article (a/an) before a phrase based on its first word."""
+    if not phrase:
+        return phrase
+    first_word = phrase.split()[0]
+    article = get_article(first_word)
+    return f"{article} {phrase}"
+
 def load_config():
     """Load configuration from config.yaml"""
     config_path = Path(__file__).parent.parent / "config.yaml"
@@ -45,7 +94,7 @@ def generate_all_tasks():
         ],
         "hard": [
             # Complex shapes requiring advanced geometry
-            "hollowcylinder", "dodecahedron", "icosahedron",
+            "hollow cylinder", "dodecahedron", "icosahedron",
             "paraboloid", "hyperboloid", "helix", "spring",
             # Compound shapes (require boolean operations or multiple primitives)
             "cross", "star", "arrow", "heart", "crescent",
@@ -65,16 +114,16 @@ def generate_all_tasks():
         return "medium"  # Default fallback
 
     # ========================================
-    # SYMBOLIC REASONING (200 tasks)
+    # SYMBOLIC REASONING (309 tasks)
     # Basic API comprehension, coordinate mapping, primitive placement
     # ========================================
 
-    # 1. SYMBOLIC: Discrete Placement (30 tasks)
-    for i in range(30):
+    # 1. SYMBOLIC: Discrete Placement (50 tasks)
+    for i in range(50):
         # Randomly choose color OR material
         use_color = random.choice([True, False])
 
-        if i < 12:  # Easy: single easy shape
+        if i < 20:  # Easy: single easy shape
             # Sample a random position
             x, y, z = normalise(-20, 20), normalise(-20, 20), normalise(0, 20)
 
@@ -83,13 +132,13 @@ def generate_all_tasks():
 
             if use_color:
                 color = random.choice(colors)
-                prompt = f"Place a {color} {shape} at position ({x}, {y}, {z})."
+                prompt = f"Place {with_article(f'{color} {shape}')} at position ({x}, {y}, {z})."
             else:
                 material = random.choice(materials)
                 if material is not None:
-                    prompt = f"Place a {shape} with {material} material at position ({x}, {y}, {z})."
+                    prompt = f"Place {with_article(shape)} with {material} material at position ({x}, {y}, {z})."
                 else:
-                    prompt = f"Place a {shape} at position ({x}, {y}, {z})."
+                    prompt = f"Place {with_article(shape)} at position ({x}, {y}, {z})."
 
             tasks.append({
                 "id": f"symbolic_discrete_{i+1}",
@@ -98,7 +147,7 @@ def generate_all_tasks():
                 "difficulty": "easy",
                 "prompt": prompt
             })
-        elif i < 20:  # Medium: 2-3 shapes with medium difficulty shapes
+        elif i < 35:  # Medium: 2-3 shapes with medium difficulty shapes
             num_shapes = random.randint(2, 3)
             shape_specs = []
             # Use easy or medium shapes for medium tasks
@@ -108,13 +157,13 @@ def generate_all_tasks():
                 shape = random.choice(medium_shapes_pool)
                 if use_color:
                     color = random.choice(colors)
-                    shape_specs.append(f"a {color} {shape} at ({x}, {y}, {z})")
+                    shape_specs.append(f"{with_article(f'{color} {shape}')} at ({x}, {y}, {z})")
                 else:
                     material = random.choice(materials)
                     if material is not None:
-                        shape_specs.append(f"a {material} {shape} at ({x}, {y}, {z})")
+                        shape_specs.append(f"{with_article(f'{material} {shape}')} at ({x}, {y}, {z})")
                     else:
-                        shape_specs.append(f"a {shape} at ({x}, {y}, {z})")
+                        shape_specs.append(f"{with_article(shape)} at ({x}, {y}, {z})")
 
             tasks.append({
                 "id": f"symbolic_discrete_{i+1}",
@@ -136,7 +185,7 @@ def generate_all_tasks():
             else:
                 material = random.choice(materials)
                 if material is not None:
-                    prompt = f"Create a line of {num_shapes} {material} {shape}s starting at position ({base_x}, {base_y}, {base_z}) extending along the positive {direction}-axis."
+                    prompt = f"Create a line of {num_shapes} {shape}s with {material} material starting at position ({base_x}, {base_y}, {base_z}) extending along the positive {direction}-axis."
                 else:
                     prompt = f"Create a line of {num_shapes} {shape}s starting at position ({base_x}, {base_y}, {base_z}) extending along the positive {direction}-axis."
 
@@ -246,11 +295,11 @@ def generate_all_tasks():
         ]
     }
 
-    for i in range(30):
-        # Distribute tasks across difficulties: 10 easy, 12 medium, 8 hard
-        if i < 10:
+    for i in range(49):
+        # Distribute tasks across difficulties: 17 easy, 19 medium, 13 hard
+        if i < 17:
             difficulty = "easy"
-        elif i < 22:
+        elif i < 36:
             difficulty = "medium"
         else:
             difficulty = "hard"
@@ -273,13 +322,13 @@ def generate_all_tasks():
 
         if use_color:
             color = random.choice(colors)
-            prompt = f"Create a {color} {pattern_desc} at Y={y_pos}."
+            prompt = f"Create {with_article(f'{color} {pattern_desc}')} at Y={y_pos}."
         else:
             material = random.choice(materials)
             if material is not None:
-                prompt = f"Create a {pattern_desc} using {material} at Y={y_pos}."
+                prompt = f"Create {with_article(pattern_desc)} using {material} at Y={y_pos}."
             else:
-                prompt = f"Create a {pattern_desc} at Y={y_pos}."
+                prompt = f"Create {with_article(pattern_desc)} at Y={y_pos}."
 
         tasks.append({
             "id": f"symbolic_pattern_{i+1}",
@@ -289,15 +338,15 @@ def generate_all_tasks():
             "prompt": prompt
         })
 
-    # 3. SYMBOLIC: Single 3D Object Shape (50 tasks)
+    # 3. SYMBOLIC: Single 3D Object Shape (75 tasks)
     # Testing understanding of individual geometric primitives with attributes
     # Align task difficulty with shape difficulty
-    for i in range(50):
+    for i in range(75):
         # Select shape based on task difficulty distribution
-        if i < 20:  # 40% easy tasks - use easy shapes
+        if i < 30:  # 40% easy tasks - use easy shapes
             shape = random.choice(shapes_by_difficulty["easy"])
             task_difficulty = "easy"
-        elif i < 38:  # 35% medium tasks - use medium shapes
+        elif i < 56:  # 35% medium tasks - use medium shapes
             shape = random.choice(shapes_by_difficulty["medium"])
             task_difficulty = "medium"
         else:  # 25% hard tasks - use hard shapes
@@ -320,11 +369,11 @@ def generate_all_tasks():
         # Helper function to build prompt with proper word order
         def build_prompt(shape_desc, params_str, position_str, rotation_str=""):
             if color:
-                base = f"Create a {color} {shape_desc}, {params_str}, {position_str}"
+                base = f"Create {with_article(f'{color} {shape_desc}')}, {params_str}, {position_str}"
             elif material:
-                base = f"Create a {shape_desc} with {material} material, {params_str}, {position_str}"
+                base = f"Create {with_article(shape_desc)} with {material} material, {params_str}, {position_str}"
             else:
-                base = f"Create a {shape_desc}, {params_str}, {position_str}"
+                base = f"Create {with_article(shape_desc)}, {params_str}, {position_str}"
             if rotation_str:
                 return base + ", " + rotation_str + "."
             return base + "."
@@ -401,15 +450,15 @@ def generate_all_tasks():
             "prompt": prompt
         })
 
-    # 4. SYMBOLIC: Multiple 3D Object Shapes (50 tasks)
+    # 4. SYMBOLIC: Multiple 3D Object Shapes (75 tasks)
     # Understanding multiple shapes together
     # Use difficulty-appropriate shapes based on task complexity
 
-    for i in range(50):
+    for i in range(75):
         num_objects = random.randint(2, 4)
         use_color = random.choice([True, False])
 
-        if i < 20:  # Easy: simple shapes, just listing objects
+        if i < 30:  # Easy: simple shapes, just listing objects
             # Use easy shapes for easy tasks
             selected_shapes = random.sample(shapes_by_difficulty["easy"], min(num_objects, len(shapes_by_difficulty["easy"])))
             shape_specs = []
@@ -421,17 +470,17 @@ def generate_all_tasks():
 
                 if use_color:
                     attr = random.choice(colors)
-                    shape_specs.append(f"a {attr} {shape} (size {size}) at ({x}, {y}, {z})")
+                    shape_specs.append(f"{with_article(f'{attr} {shape}')} (size {size}) at ({x}, {y}, {z})")
                 else:
                     attr = random.choice(materials)
                     if attr is not None:
-                        shape_specs.append(f"a {attr} {shape} (size {size}) at ({x}, {y}, {z})")
+                        shape_specs.append(f"{with_article(f'{attr} {shape}')} (size {size}) at ({x}, {y}, {z})")
                     else:
-                        shape_specs.append(f"a {shape} (size {size}) at ({x}, {y}, {z})")
+                        shape_specs.append(f"{with_article(shape)} (size {size}) at ({x}, {y}, {z})")
 
             prompt = f"Create {', '.join(shape_specs[:-1])}, and {shape_specs[-1]}."
             difficulty = "easy"
-        elif i < 38:  # Medium: mix of easy/medium shapes with relationships
+        elif i < 55:  # Medium: mix of easy/medium shapes with relationships
             # Use easy and medium shapes for medium tasks
             medium_pool = shapes_by_difficulty["easy"] + shapes_by_difficulty["medium"]
             selected_shapes = random.sample(medium_pool, min(num_objects, len(medium_pool)))
@@ -443,11 +492,11 @@ def generate_all_tasks():
             if use_color:
                 base_attr = random.choice(colors)
                 other_attr = random.choice(colors)
-                prompt = f"Create a {base_attr} {base_shape} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it."
+                prompt = f"Create {with_article(f'{base_attr} {base_shape}')} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it."
             else:
                 base_attr = random.choice([m for m in materials if m is not None])
                 other_attr = random.choice([m for m in materials if m is not None])
-                prompt = f"Create a {base_attr} {base_shape} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it."
+                prompt = f"Create {with_article(f'{base_attr} {base_shape}')} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it."
 
             difficulty = "medium"
         else:  # Hard: complex shapes with complex relationships
@@ -462,11 +511,11 @@ def generate_all_tasks():
             if use_color:
                 base_attr = random.choice(colors)
                 other_attr = random.choice(colors)
-                prompt = f"Create a {base_attr} {base_shape} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it with precise spacing."
+                prompt = f"Create {with_article(f'{base_attr} {base_shape}')} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it with precise spacing."
             else:
                 base_attr = random.choice([m for m in materials if m is not None])
                 other_attr = random.choice([m for m in materials if m is not None])
-                prompt = f"Create a {base_attr} {base_shape} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it with precise spacing."
+                prompt = f"Create {with_article(f'{base_attr} {base_shape}')} at the origin, then place {num_objects-1} {other_attr} {other_shape}s {arrangement} it with precise spacing."
 
             difficulty = "hard"
 
@@ -478,7 +527,7 @@ def generate_all_tasks():
             "prompt": prompt
         })
 
-    # 5. SYMBOLIC: Simple Spatial Arrangements (40 tasks)
+    # 5. SYMBOLIC: Simple Spatial Arrangements (60 tasks)
     # Use difficulty-appropriate shapes for arrangements
     arrangement_templates_easy = [
         ("Two {shape1}s positioned {dist} units apart along the {axis}-axis", 2),
@@ -500,17 +549,17 @@ def generate_all_tasks():
         ("Twelve {shape1}s arranged in an icosahedron pattern with radius {dist}", 12),
     ]
 
-    for i in range(40):
+    for i in range(60):
         use_color = random.choice([True, False])
         dist = normalise(5, 15)
         axis = random.choice(["X", "Y", "Z"])
         n = random.randint(3, 6)
 
-        if i < 15:  # Easy tasks with easy shapes
+        if i < 24:  # Easy tasks with easy shapes
             template, count = random.choice(arrangement_templates_easy)
             shape1 = random.choice(shapes_by_difficulty["easy"])
             difficulty = "easy"
-        elif i < 30:  # Medium tasks with medium shapes
+        elif i < 46:  # Medium tasks with medium shapes
             template, count = random.choice(arrangement_templates_medium)
             shape1 = random.choice(shapes_by_difficulty["easy"] + shapes_by_difficulty["medium"])
             difficulty = "medium"
@@ -538,11 +587,11 @@ def generate_all_tasks():
         })
 
     # ========================================
-    # GEOMETRIC CONSTRUCTION (300 tasks)
+    # GEOMETRIC CONSTRUCTION (400 tasks)
     # Procedural generation, boolean operations, complex spatial reasoning
     # ========================================
 
-    # 1. GEOMETRIC: Parameterized Primitives (75 tasks)
+    # 1. GEOMETRIC: Parameterized Primitives (100 tasks)
     parametric_templates = [
         ("arch with outer radius {r1}, inner radius {r2}, thickness {t}", "medium"),
         ("spiral with {n} rotations, radius {r}, pitch {p}", "hard"),
@@ -558,14 +607,23 @@ def generate_all_tasks():
         ("hexagonal pyramid with base side {s}, height {h}", "medium"),
     ]
 
-    for i in range(75):
+    for i in range(100):
         template, difficulty = random.choice(parametric_templates)
         use_color = random.choice([True, False])
 
+        # Generate base parameters
+        r1_base = normalise(6, 15)
+        r2_base = normalise(2, 8)
+
+        # Ensure r1 > r2 for templates that use both (arch, star, torus)
+        # r1 should always be the outer/larger radius
+        if r1_base <= r2_base:
+            r1_base, r2_base = r2_base + normalise(1, 3), r2_base  # Ensure r1 > r2
+
         params = {
             'r': normalise(4, 12),
-            'r1': normalise(6, 15),
-            'r2': normalise(2, 8),
+            'r1': r1_base,
+            'r2': r2_base,
             't': normalise(1, 3),
             'n': random.randint(4, 10),
             'p': normalise(2, 6),
@@ -578,13 +636,13 @@ def generate_all_tasks():
 
         if use_color:
             attr = random.choice(colors)
-            prompt = f"Create a {template.format(**params)} using {attr} color."
+            prompt = f"Create {with_article(template.format(**params))} using {attr} color."
         else:
             attr = random.choice(materials)
             if attr is not None:
-                prompt = f"Create a {template.format(**params)} using {attr} material."
+                prompt = f"Create {with_article(template.format(**params))} using {attr} material."
             else:
-                prompt = f"Create a {template.format(**params)}."
+                prompt = f"Create {with_article(template.format(**params))}."
 
         tasks.append({
             "id": f"geometric_parametric_{i+1}",
@@ -594,7 +652,7 @@ def generate_all_tasks():
             "prompt": prompt
         })
 
-    # 2. GEOMETRIC: Geometry Operations (75 tasks)
+    # 2. GEOMETRIC: Geometry Operations (100 tasks)
     # Boolean operations and spatial manipulations
     operation_templates = [
         # Boolean operations - subtract
@@ -628,7 +686,7 @@ def generate_all_tasks():
         ("pyramid (base {s}, height {h1}) cut diagonally and pieces separated", "cut_and_place", "hard"),
     ]
 
-    for i in range(75):
+    for i in range(100):
         template, op_type, difficulty = random.choice(operation_templates)
         use_color = random.choice([True, False])
 
@@ -666,7 +724,7 @@ def generate_all_tasks():
             "prompt": prompt
         })
 
-    # 3. GEOMETRIC: Iterative Construction (75 tasks)
+    # 3. GEOMETRIC: Iterative Construction (100 tasks)
     iterative_templates = [
         ("spiral staircase with {n} steps, each rotated {deg} degrees and elevated {h} units", "medium"),
         ("row of {n} columns (cylinders: radius {r}, height {h1}), spaced {d} units apart along X-axis", "easy"),
@@ -680,7 +738,7 @@ def generate_all_tasks():
         ("ziggurat: {n} levels of decreasing platform sizes stacked on top of each other", "medium"),
     ]
 
-    for i in range(75):
+    for i in range(100):
         template, difficulty = random.choice(iterative_templates)
         use_color = random.choice([True, False])
 
@@ -698,13 +756,13 @@ def generate_all_tasks():
 
         if use_color:
             attr = random.choice(colors)
-            prompt = f"Build a {template.format(**params)} using {attr} color."
+            prompt = f"Build {with_article(template.format(**params))} using {attr} color."
         else:
             attr = random.choice(materials)
             if attr is not None:
-                prompt = f"Build a {template.format(**params)} using {attr} material."
+                prompt = f"Build {with_article(template.format(**params))} using {attr} material."
             else:
-                prompt = f"Build a {template.format(**params)}."
+                prompt = f"Build {with_article(template.format(**params))}."
 
         tasks.append({
             "id": f"geometric_iterative_{i+1}",
@@ -714,7 +772,7 @@ def generate_all_tasks():
             "prompt": prompt
         })
 
-    # 4. GEOMETRIC: Surface Generation (75 tasks)
+    # 4. GEOMETRIC: Surface Generation (100 tasks)
     surface_templates = [
         ("smooth sphere (radius {r}) with {n} smoothing iterations", "easy"),
         ("organic blob: sphere (radius {r}) with {n} random protrusions, smoothed", "medium"),
@@ -725,7 +783,7 @@ def generate_all_tasks():
         ("flowing surface: parametric wave pattern {w}x{d} grid", "hard"),
     ]
 
-    for i in range(75):
+    for i in range(100):
         template, difficulty = random.choice(surface_templates)
         use_color = random.choice([True, False])
 
@@ -741,10 +799,13 @@ def generate_all_tasks():
 
         if use_color:
             attr = random.choice(colors)
-            prompt = f"Generate a {template.format(**params)} using {attr} color."
+            prompt = f"Generate {with_article(template.format(**params))} using {attr} color."
         else:
             attr = random.choice(materials)
-            prompt = f"Generate a {template.format(**params)} using {attr} material."
+            if attr is not None:
+                prompt = f"Generate {with_article(template.format(**params))} using {attr} material."
+            else:
+                prompt = f"Generate {with_article(template.format(**params))}."
 
         tasks.append({
             "id": f"geometric_surface_{i+1}",
@@ -839,20 +900,68 @@ def generate_all_tasks():
         ("door key", "metal door key", "medium"),
         ("padlock", "padlock with shackle", "medium"),
         ("gold trophy", "gold trophy cup with handles", "medium"),
+
+        # Additional items to reach 100 (35 more items)
+        # Office/School Supplies (10 items)
+        ("stapler", "desktop stapler", "medium"),
+        ("paper clip", "metal paper clip", "easy"),
+        ("binder", "3-ring binder", "easy"),
+        ("notebook", "spiral notebook", "easy"),
+        ("ruler", "straight ruler with markings", "easy"),
+        ("eraser", "rectangular eraser", "easy"),
+        ("marker", "highlighter marker", "easy"),
+        ("clipboard", "clipboard with clip", "medium"),
+        ("calculator", "scientific calculator", "medium"),
+        ("globe", "desk globe on stand", "medium"),
+        # Home Items (10 items)
+        ("picture frame", "rectangular picture frame", "easy"),
+        ("flower pot", "ceramic flower pot", "easy"),
+        ("candle", "pillar candle", "easy"),
+        ("vase", "decorative vase", "medium"),
+        ("mirror", "wall mirror with frame", "medium"),
+        ("cushion", "throw cushion", "easy"),
+        ("rug", "rectangular area rug", "easy"),
+        ("curtains", "window curtains", "medium"),
+        ("plant pot", "hanging plant pot", "medium"),
+        ("doormat", "welcome doormat", "easy"),
+        # Sports Equipment (8 items)
+        ("basketball", "basketball with lines", "medium"),
+        ("tennis racket", "tennis racket", "medium"),
+        ("golf club", "golf club with head", "medium"),
+        ("skateboard", "skateboard with wheels", "medium"),
+        ("bowling ball", "bowling ball", "easy"),
+        ("baseball bat", "baseball bat", "easy"),
+        ("hockey stick", "hockey stick", "easy"),
+        ("soccer ball", "soccer ball with hexagons", "medium"),
+        # Containers (7 items)
+        ("jar", "glass jar with lid", "easy"),
+        ("basket", "woven basket", "medium"),
+        ("trash can", "cylindrical trash can", "easy"),
+        ("suitcase", "travel suitcase", "medium"),
+        ("toolbox", "metal toolbox", "medium"),
+        ("cooler", "ice cooler box", "medium"),
+        ("storage box", "plastic storage box with lid", "easy"),
     ]
 
     # Sample without replacement to ensure uniqueness
     selected_objects = random.sample(everyday_objects, min(100, len(everyday_objects)))
 
     for i, (obj_type, obj_desc, difficulty) in enumerate(selected_objects):
-        use_color = random.choice([True, True, True, False])  # 75% color, 25% material
+        # For everyday objects, only sometimes specify color/material (40% of the time)
+        # since many objects have natural associated appearances
+        use_attribute = False
+        article = get_article(obj_desc)
 
-        if use_color:
-            attr = random.choice(colors)
-            prompt = f"Create a {attr} {obj_desc}."
+        if use_attribute:
+            use_color = random.choice([True, True, True, False])  # 75% color, 25% material
+            if use_color:
+                attr = random.choice(colors)
+                prompt = f"Create {article} {attr} {obj_desc}."
+            else:
+                attr = random.choice([m for m in materials if m is not None])
+                prompt = f"Create {article} {obj_desc} made of {attr}."
         else:
-            attr = random.choice([m for m in materials if m is not None])
-            prompt = f"Create a {obj_desc} made of {attr}."
+            prompt = f"Create {article} {obj_desc}."
 
         tasks.append({
             "id": f"artistic_object_{i+1}",
@@ -908,24 +1017,124 @@ def generate_all_tasks():
         # Insects/Reptiles (5 items)
         ("butterfly", "butterfly with colorful wings", "medium"),
         ("dragonfly", "dragonfly with thin wings", "medium"),
-        ("snake", "coiled snake", "easy"),
+        ("snake", "snake", "easy"),
         ("frog", "tree frog", "medium"),
         ("chameleon", "chameleon on branch", "hard"),
+
+        # Additional animals to reach 60 (19 more items)
+        # More mammals
+        ("panda", "giant panda with black and white markings", "hard"),
+        ("koala", "koala bear on branch", "medium"),
+        ("sloth", "sloth hanging from branch", "medium"),
+        ("rhino", "rhinoceros with horn", "hard"),
+        ("hippo", "hippopotamus", "hard"),
+        ("monkey", "monkey with long tail", "medium"),
+        ("gorilla", "gorilla", "hard"),
+        ("cheetah", "cheetah with spots", "hard"),
+        ("leopard", "leopard with spots", "hard"),
+        # More birds
+        ("swan", "elegant swan", "medium"),
+        ("duck", "duck", "easy"),
+        ("crow", "black crow", "easy"),
+        ("robin", "robin with red breast", "medium"),
+        ("toucan", "toucan with large beak", "hard"),
+        # More sea creatures
+        ("seal", "seal", "medium"),
+        ("walrus", "walrus with tusks", "hard"),
+        ("lobster", "lobster with claws", "hard"),
+        ("seahorse", "seahorse", "medium"),
+        ("clownfish", "clownfish with stripes", "medium"),
     ]
 
-    poses = ["standing", "sitting", "lying down", "walking", "running", "jumping"]
+    # Animal-specific poses to avoid nonsensical combinations
+    mammal_poses = ["standing", "sitting", "lying down", "walking", "running", "jumping"]
+    bird_poses = ["standing", "perching", "flying", "walking"]
+    aquatic_poses = ["swimming", "floating", "diving"]
+    insect_poses = ["resting", "flying", "crawling"]
+    reptile_poses = ["resting", "crawling", "coiled"]  # coiled for snakes
+
+    # Map animal types to appropriate poses
+    animal_pose_map = {
+        # Mammals
+        "golden retriever": mammal_poses,
+        "tabby cat": mammal_poses,
+        "rabbit": mammal_poses,
+        "hamster": ["sitting", "standing", "running"],
+        "guinea pig": ["sitting", "standing", "walking"],
+        "horse": mammal_poses,
+        "cow": ["standing", "lying down", "walking"],
+        "pig": ["standing", "lying down", "walking"],
+        "sheep": ["standing", "lying down", "walking"],
+        "rooster": bird_poses,
+        "lion": mammal_poses,
+        "tiger": mammal_poses,
+        "elephant": ["standing", "walking"],
+        "giraffe": ["standing", "walking"],
+        "zebra": mammal_poses,
+        "bear": mammal_poses,
+        "wolf": mammal_poses,
+        "fox": mammal_poses,
+        "deer": mammal_poses,
+        "kangaroo": ["standing", "jumping", "sitting"],
+        # Aquatic
+        "dolphin": aquatic_poses,
+        "shark": aquatic_poses,
+        "whale": aquatic_poses,
+        "octopus": ["resting", "swimming"],
+        "sea turtle": aquatic_poses,
+        "jellyfish": ["floating", "swimming"],
+        "crab": ["resting", "crawling"],
+        "starfish": ["resting"],
+        # Birds
+        "eagle": bird_poses,
+        "owl": ["perching", "standing", "flying"],
+        "penguin": ["standing", "walking", "swimming"],
+        "flamingo": ["standing"],
+        "parrot": ["perching", "flying"],
+        "peacock": ["standing", "displaying"],
+        "hummingbird": ["hovering", "flying", "perching"],
+        # Insects/Reptiles
+        "butterfly": insect_poses,
+        "dragonfly": ["resting", "flying", "hovering"],
+        "snake": ["coiled", "slithering"],
+        "frog": ["sitting", "jumping"],
+        "chameleon": ["resting", "climbing"],
+        # Additional animals
+        "panda": mammal_poses,
+        "koala": ["climbing", "resting", "sitting"],
+        "sloth": ["hanging", "climbing", "resting"],
+        "rhino": ["standing", "walking"],
+        "hippo": ["standing", "walking", "swimming"],
+        "monkey": mammal_poses,
+        "gorilla": mammal_poses,
+        "cheetah": mammal_poses,
+        "leopard": mammal_poses,
+        "swan": ["swimming", "floating", "standing"],
+        "duck": ["swimming", "floating", "walking", "standing"],
+        "crow": bird_poses,
+        "robin": bird_poses,
+        "toucan": ["perching", "flying"],
+        "seal": aquatic_poses,
+        "walrus": ["resting", "swimming"],
+        "lobster": ["resting", "crawling"],
+        "seahorse": ["floating", "swimming"],
+        "clownfish": aquatic_poses,
+    }
 
     # Sample without replacement to ensure uniqueness
     selected_animals = random.sample(animals, min(60, len(animals)))
 
     for i, (animal_type, animal_desc, difficulty) in enumerate(selected_animals):
-        color = random.choice(colors[:8])  # Use only colors for animals
-
+        # Animals have natural colors, so never specify a color
         if i < 30:
-            prompt = f"Create a simple geometric representation of a {color} {animal_desc}."
+            article = get_article(animal_desc)
+            prompt = f"Create a simple geometric representation of {article} {animal_desc}."
         else:
+            # Get appropriate poses for this animal type
+            poses = animal_pose_map.get(animal_type, mammal_poses)
             pose = random.choice(poses)
-            prompt = f"Create a {color} {animal_desc} in a {pose} pose using basic geometric shapes."
+            article = get_article(animal_desc)
+            prompt = f"Create {article} {animal_desc} in a {pose} pose using basic geometric shapes."
 
         tasks.append({
             "id": f"artistic_animal_{i+1}",
@@ -984,15 +1193,44 @@ def generate_all_tasks():
         ("submarine", "submarine with periscope", "medium"),
         ("cruise ship", "cruise ship with decks", "hard"),
         ("kayak", "kayak with paddle", "easy"),
+
+        # Additional vehicles to reach 60 (18 more items)
+        # More ground vehicles
+        ("monster truck", "monster truck with huge tires", "hard"),
+        ("formula race car", "formula one race car", "hard"),
+        ("golf cart", "electric golf cart", "easy"),
+        ("bulldozer", "construction bulldozer", "hard"),
+        ("cement mixer", "cement mixer truck", "hard"),
+        ("crane truck", "mobile crane truck", "hard"),
+        ("tow truck", "tow truck with hook", "medium"),
+        ("mail truck", "postal mail truck", "medium"),
+        # More aircraft
+        ("seaplane", "seaplane with floats", "hard"),
+        ("hang glider", "hang glider", "medium"),
+        ("paraglider", "paraglider with harness", "medium"),
+        ("zeppelin", "zeppelin airship", "hard"),
+        # More watercraft
+        ("canoe", "canoe with paddles", "easy"),
+        ("jet ski", "jet ski", "medium"),
+        ("fishing boat", "small fishing boat", "medium"),
+        ("rowboat", "wooden rowboat", "easy"),
+        ("ferry boat", "passenger ferry", "hard"),
+        ("hovercraft", "hovercraft", "hard"),
     ]
 
     # Sample without replacement to ensure uniqueness
     selected_vehicles = random.sample(vehicles, min(60, len(vehicles)))
 
     for i, (vehicle_type, vehicle_desc, difficulty) in enumerate(selected_vehicles):
-        color = random.choice(colors)  # Use only colors for vehicles
+        # Vehicles often have natural color associations, so only sometimes specify (40% of the time)
+        use_color = False
+        article = get_article(vehicle_desc)
 
-        prompt = f"Create a {color} {vehicle_desc}."
+        if use_color:
+            color = random.choice(colors)
+            prompt = f"Create {article} {color} {vehicle_desc}."
+        else:
+            prompt = f"Create {article} {vehicle_desc}."
 
         tasks.append({
             "id": f"artistic_vehicle_{i+1}",
@@ -1050,23 +1288,37 @@ def generate_all_tasks():
         ("greenhouse", "greenhouse with glass panels", "medium"),
         ("shed", "storage shed", "easy"),
         ("well", "stone well with roof", "medium"),
+
+        # Additional structures to reach 60 (18 more items)
+        # More commercial buildings
+        ("bank", "bank building with columns", "hard"),
+        ("hotel", "multi-story hotel building", "hard"),
+        ("theater", "theater with marquee", "hard"),
+        ("cinema", "cinema building with screen room", "hard"),
+        ("gym", "fitness gym building", "medium"),
+        ("police station", "police station building", "medium"),
+        ("fire station", "fire station with garage doors", "medium"),
+        ("post office", "post office building", "medium"),
+        # More residential
+        ("penthouse", "penthouse apartment on rooftop", "hard"),
+        ("studio apartment", "small studio apartment", "easy"),
+        ("beach house", "beach house on stilts", "hard"),
+        # More architectural structures
+        ("clock tower", "clock tower with clock face", "hard"),
+        ("observation tower", "observation tower with viewing platform", "hard"),
+        ("gazebo", "garden gazebo with roof", "medium"),
+        ("pergola", "pergola with lattice roof", "medium"),
+        ("bridge", "arched bridge", "medium"),
+        ("fountain", "decorative water fountain", "medium"),
     ]
 
     # Sample without replacement to ensure uniqueness
     selected_structures = random.sample(structures, min(60, len(structures)))
 
     for i, (struct_type, struct_desc, difficulty) in enumerate(selected_structures):
-        use_color = random.choice([True, True, False])  # 67% color, 33% material
-
-        if use_color:
-            attr = random.choice(colors)
-            prompt = f"Build a {attr} {struct_desc}."
-        else:
-            attr = random.choice(materials)
-            if attr is not None:
-                prompt = f"Build a {struct_desc} made of {attr}."
-            else:
-                prompt = f"Build a {struct_desc}."
+        # Buildings have natural material associations, so never specify color/material
+        article = get_article(struct_desc)
+        prompt = f"Build {article} {struct_desc}."
 
         tasks.append({
             "id": f"artistic_housing_{i+1}",
@@ -1125,6 +1377,28 @@ def generate_all_tasks():
         ("comet", "comet with tail", "medium"),
         ("snowflake", "snowflake pattern", "hard"),
         ("rainbow", "rainbow arc", "medium"),
+
+        # Additional natural forms to reach 60 (17 more items)
+        # More trees
+        ("redwood tree", "giant redwood tree", "hard"),
+        ("cypress tree", "cypress tree", "medium"),
+        ("magnolia tree", "magnolia tree with flowers", "hard"),
+        ("olive tree", "olive tree with gnarled trunk", "medium"),
+        # More plants
+        ("ivy vine", "ivy vine climbing wall", "medium"),
+        ("moss patch", "patch of green moss", "easy"),
+        ("bush", "round bush", "easy"),
+        ("hedge", "rectangular hedge", "easy"),
+        ("coral", "coral reef formation", "hard"),
+        # More terrain/geological
+        ("iceberg", "floating iceberg", "medium"),
+        ("sand dune", "sand dune", "easy"),
+        ("river", "winding river", "medium"),
+        ("lake", "calm lake", "medium"),
+        ("stalagmite", "cave stalagmite formation", "medium"),
+        ("crystal formation", "crystal cluster", "hard"),
+        ("meteor", "meteor with trail", "medium"),
+        ("island", "small island with palm tree", "hard"),
     ]
 
     # Natural colors mapping
@@ -1176,12 +1450,9 @@ def generate_all_tasks():
     selected_natural_forms = random.sample(natural_forms, min(60, len(natural_forms)))
 
     for i, (form_type, form_desc, difficulty) in enumerate(selected_natural_forms):
-        # Get appropriate colors for this natural form
-        first_word = form_type.split()[0]
-        color_choices = natural_colors.get(first_word, colors)
-        color = random.choice(color_choices)
-
-        prompt = f"Create a {color} {form_desc}."
+        # Natural forms have inherent colors (trees are green, etc.), so never specify color
+        article = get_article(form_desc)
+        prompt = f"Create {article} {form_desc}."
 
         tasks.append({
             "id": f"artistic_natural_{i+1}",
@@ -1229,6 +1500,26 @@ def generate_all_tasks():
         ("avocado", "avocado with pit", "medium"),
         ("pomegranate", "pomegranate with seeds", "hard"),
         ("fig", "fig with teardrop shape", "medium"),
+
+        # Additional fruits to reach 45 (15 more items)
+        # Citrus fruits
+        ("grapefruit", "large grapefruit", "easy"),
+        ("tangerine", "small tangerine", "easy"),
+        ("kumquat", "tiny oval kumquat", "easy"),
+        ("blood orange", "blood orange with red interior", "medium"),
+        # Exotic fruits
+        ("lychee", "lychee with textured shell", "medium"),
+        ("rambutan", "hairy rambutan fruit", "hard"),
+        ("guava", "round guava", "medium"),
+        ("persimmon", "persimmon fruit", "medium"),
+        ("jackfruit", "large spiky jackfruit", "hard"),
+        ("durian", "spiky durian fruit", "hard"),
+        # Stone fruits and berries
+        ("gooseberry", "small gooseberry", "easy"),
+        ("cranberry", "small red cranberry", "easy"),
+        ("mulberry", "mulberry cluster", "medium"),
+        ("date", "date fruit", "easy"),
+        ("tamarind", "tamarind pod", "medium"),
     ]
 
     fruit_colors = {
@@ -1268,12 +1559,12 @@ def generate_all_tasks():
     selected_fruits = random.sample(fruits, min(40, len(fruits)))
 
     for i, (fruit_type, fruit_desc, difficulty) in enumerate(selected_fruits):
-        color = random.choice(fruit_colors.get(fruit_type, ["green", "red", "yellow"]))
-
+        # Fruits have very strong natural color associations, so never specify color
+        article = get_article(fruit_desc)
         if i < 15:
-            prompt = f"Create a {color} {fruit_desc}."
+            prompt = f"Create {article} {fruit_desc}."
         else:
-            prompt = f"Create a realistic {color} {fruit_desc}."
+            prompt = f"Create a realistic {fruit_desc}."
 
         tasks.append({
             "id": f"artistic_fruit_{i+1}",
@@ -1361,11 +1652,11 @@ def generate_all_tasks():
         ("Thai", "รัก", "Create the word 'รัก' (Love) in Thai script using {color} color.", "hard"),
         ("Thai", "ดาว", "Create the word 'ดาว' (Star) in Thai script using {color} color.", "medium"),
         # Emoji (5 items)
-        ("Emoji", "😀🌍", "Create the emoji sequence '😀🌍' (Happy Face + Earth) using {color} color.", "medium"),
-        ("Emoji", "🚀⭐", "Create the emoji sequence '🚀⭐' (Rocket + Star) using {color} color.", "medium"),
-        ("Emoji", "❤️", "Create the emoji '❤️' (Heart) using {color} color.", "easy"),
-        ("Emoji", "🌟", "Create the emoji '🌟' (Glowing Star) using {color} color.", "easy"),
-        ("Emoji", "🎮", "Create the emoji '🎮' (Game Controller) using {color} color.", "medium"),
+        ("Emoji", "😀🌍", "Create the emoji sequence '😀🌍' (Happy Face + Earth).", "medium"),
+        ("Emoji", "🚀⭐", "Create the emoji sequence '🚀⭐' (Rocket + Star).", "medium"),
+        ("Emoji", "❤️", "Create the emoji '❤️' (Heart).", "easy"),
+        ("Emoji", "🌟", "Create the emoji '🌟' (Glowing Star).", "easy"),
+        ("Emoji", "🎮", "Create the emoji '🎮' (Game Controller).", "medium"),
     ]
 
     # Sample without replacement to ensure uniqueness
@@ -1469,7 +1760,12 @@ def generate_all_tasks():
 
     for i, (script, sentence, prompt_template, difficulty) in enumerate(selected_sentences):
         color = random.choice(colors)
-        prompt = prompt_template.format(color=color)
+        # Apply correct article for the color
+        color_with_article = with_article(color)
+        # Replace "a {color}" pattern with correct article
+        prompt = prompt_template.replace("a {color}", "{color_with_article}").format(
+            color=color, color_with_article=color_with_article
+        )
 
         tasks.append({
             "id": f"artistic_writing_sentences_{i+1}",
