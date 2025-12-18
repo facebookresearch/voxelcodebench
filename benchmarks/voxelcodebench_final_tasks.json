@@ -88,7 +88,7 @@
     "category": "symbolic_reasoning",
     "subcategory": "discrete_placement",
     "difficulty": "medium",
-    "prompt": "Place a Violet hemisphere at (-160, -360, 320), a Copper column at (200, -520, 200), and a Orange ellipsoid at (-320, -400, 560)."
+    "prompt": "Place a Violet hemisphere at (-160, -360, 320), a Copper column at (200, -520, 200), and an Orange ellipsoid at (-320, -400, 560)."
   },
   {
     "id": "symbolic_discrete_14",
@@ -123,14 +123,14 @@
     "category": "symbolic_reasoning",
     "subcategory": "discrete_placement",
     "difficulty": "medium",
-    "prompt": "Place a Aluminium Foil prism at (600, 320, 320), and a Wall 3 octahedron at (-400, 40, 120)."
+    "prompt": "Place an Aluminium Foil prism at (600, 320, 320), and a Wall 3 octahedron at (-400, 40, 120)."
   },
   {
     "id": "symbolic_discrete_19",
     "category": "symbolic_reasoning",
     "subcategory": "discrete_placement",
     "difficulty": "medium",
-    "prompt": "Place a Aluminium Foil column at (-440, -160, 200), and a Ice dome at (560, 40, 0)."
+    "prompt": "Place an Aluminium Foil column at (-440, -160, 200), and an Ice dome at (560, 40, 0)."
   },
   {
     "id": "symbolic_discrete_20",
@@ -361,14 +361,14 @@
     "category": "symbolic_reasoning",
     "subcategory": "pattern_reconstruction",
     "difficulty": "medium",
-    "prompt": "Create a Orange T-shaped junction at Y=0."
+    "prompt": "Create an Orange T-shaped junction at Y=0."
   },
   {
     "id": "symbolic_pattern_23",
     "category": "symbolic_reasoning",
     "subcategory": "pattern_reconstruction",
     "difficulty": "hard",
-    "prompt": "Create a inverted pyramid with 5 layers using Brick Red at Y=160."
+    "prompt": "Create an inverted pyramid with 5 layers using Brick Red at Y=160."
   },
   {
     "id": "symbolic_pattern_24",
@@ -382,7 +382,7 @@
     "category": "symbolic_reasoning",
     "subcategory": "pattern_reconstruction",
     "difficulty": "hard",
-    "prompt": "Create a Orange sine wave pattern with 4 periods at Y=-120."
+    "prompt": "Create an Orange sine wave pattern with 4 periods at Y=-120."
   },
   {
     "id": "symbolic_pattern_26",
@@ -705,7 +705,7 @@
     "subcategory": "single_3d_object_shape",
     "shape": "pipe",
     "difficulty": "medium",
-    "prompt": "Create a Orange pipe, radius 240, height 520, at position (600, -240, 120)."
+    "prompt": "Create an Orange pipe, radius 240, height 520, at position (600, -240, 120)."
   },
   {
     "id": "symbolic_single_shape_37",
@@ -785,7 +785,7 @@
     "subcategory": "single_3d_object_shape",
     "shape": "arrow",
     "difficulty": "hard",
-    "prompt": "Create a arrow shape with Ice material, size 400, at position (0, 80, 440)."
+    "prompt": "Create an arrow shape with Ice material, size 400, at position (0, 80, 440)."
   },
   {
     "id": "symbolic_single_shape_47",
@@ -824,28 +824,28 @@
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "easy",
-    "prompt": "Create a Copper cone (size 200) at (-680, -80, 600), a Wall 1 beam (size 160) at (200, 200, 80), a Grass slab (size 120) at (-440, -240, 720), and a Aluminium Foil ring (size 160) at (-200, -280, 680)."
+    "prompt": "Create a Copper cone (size 200) at (-680, -80, 600), a Wall 1 beam (size 160) at (200, 200, 80), a Grass slab (size 120) at (-440, -240, 720), and an Aluminium Foil ring (size 160) at (-200, -280, 680)."
   },
   {
     "id": "symbolic_multiple_shapes_2",
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "easy",
-    "prompt": "Create a Orange pyramid (size 400) at (-40, 320, 520), a Violet cuboid (size 120) at (760, -280, 240), and a Chartreuse cone (size 240) at (-160, -320, 200)."
+    "prompt": "Create an Orange pyramid (size 400) at (-40, 320, 520), a Violet cuboid (size 120) at (760, -280, 240), and a Chartreuse cone (size 240) at (-160, -320, 200)."
   },
   {
     "id": "symbolic_multiple_shapes_3",
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "easy",
-    "prompt": "Create a Orange cylinder (size 360) at (320, 360, 600), and a Copper sphere (size 120) at (-240, -40, 360)."
+    "prompt": "Create an Orange cylinder (size 360) at (320, 360, 600), and a Copper sphere (size 120) at (-240, -40, 360)."
   },
   {
     "id": "symbolic_multiple_shapes_4",
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "easy",
-    "prompt": "Create a Chartreuse slab (size 240) at (280, -280, 680), a Blue plane (size 200) at (-120, -240, 80), and a Orange disc (size 200) at (-40, 360, 720)."
+    "prompt": "Create a Chartreuse slab (size 240) at (280, -280, 680), a Blue plane (size 200) at (-120, -240, 80), and an Orange disc (size 200) at (-40, 360, 720)."
   },
   {
     "id": "symbolic_multiple_shapes_5",
@@ -866,14 +866,14 @@
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "easy",
-    "prompt": "Create a Ice cube (size 320) at (0, -280, 200), a Wood cone (size 360) at (440, -40, 480), a Metallic Blue ring (size 120) at (360, -320, 400), and a Wood cuboid (size 320) at (-520, 80, 640)."
+    "prompt": "Create an Ice cube (size 320) at (0, -280, 200), a Wood cone (size 360) at (440, -40, 480), a Metallic Blue ring (size 120) at (360, -320, 400), and a Wood cuboid (size 320) at (-520, 80, 640)."
   },
   {
     "id": "symbolic_multiple_shapes_8",
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "easy",
-    "prompt": "Create a Aluminium Foil cuboid (size 240) at (520, 40, 760), and a Bark sphere (size 400) at (800, 160, 40)."
+    "prompt": "Create an Aluminium Foil cuboid (size 240) at (520, 40, 760), and a Bark sphere (size 400) at (800, 160, 40)."
   },
   {
     "id": "symbolic_multiple_shapes_9",
@@ -922,7 +922,7 @@
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "easy",
-    "prompt": "Create a Green cylinder (size 360) at (760, -120, 600), a Orange beam (size 200) at (-240, 160, 800), and a Orange cube (size 400) at (-160, -400, 560)."
+    "prompt": "Create a Green cylinder (size 360) at (760, -120, 600), an Orange beam (size 200) at (-240, 160, 800), and an Orange cube (size 400) at (-160, -400, 560)."
   },
   {
     "id": "symbolic_multiple_shapes_16",
@@ -1139,7 +1139,7 @@
     "category": "symbolic_reasoning",
     "subcategory": "multiple_3d_object_shapes",
     "difficulty": "hard",
-    "prompt": "Create a Ice pentagonal prism at the origin, then place 2 Sand springs around it with precise spacing."
+    "prompt": "Create an Ice pentagonal prism at the origin, then place 2 Sand springs around it with precise spacing."
   },
   {
     "id": "symbolic_multiple_shapes_47",
@@ -1454,14 +1454,14 @@
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a octagonal prism with side length 280, height 640 using Black color."
+    "prompt": "Create an octagonal prism with side length 280, height 640 using Black color."
   },
   {
     "id": "geometric_parametric_2",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 400, inner radius 280, thickness 40 using Gravel material."
+    "prompt": "Create an arch with outer radius 440, inner radius 160, thickness 80 using Gravel material."
   },
   {
     "id": "geometric_parametric_3",
@@ -1475,392 +1475,392 @@
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "easy",
-    "prompt": "Create a dome (hemisphere) with radius 280 using Violet color."
+    "prompt": "Create a dome (hemisphere) with radius 360 using Violet color."
   },
   {
     "id": "geometric_parametric_5",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "easy",
-    "prompt": "Create a dome (hemisphere) with radius 360 using Glass material."
+    "prompt": "Create a dome (hemisphere) with radius 160 using Glass material."
   },
   {
     "id": "geometric_parametric_6",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spring coil with 7 coils, radius 360, pitch 160 using Stone 2 material."
+    "prompt": "Create a spring coil with 7 coils, radius 440, pitch 160 using Stone 2 material."
   },
   {
     "id": "geometric_parametric_7",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spiral with 4 rotations, radius 240, pitch 80 using Brick material."
+    "prompt": "Create a spiral with 6 rotations, radius 240, pitch 160 using Stone 3 material."
   },
   {
     "id": "geometric_parametric_8",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a hexagonal pyramid with base side 160, height 560 using Wooden Floor 1 material."
+    "difficulty": "hard",
+    "prompt": "Create a gear with 7 teeth, radius 440 using Wall 3 material."
   },
   {
     "id": "geometric_parametric_9",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a octagonal prism with side length 160, height 400 using Muddy Leaves material."
+    "prompt": "Create an arch with outer radius 480, inner radius 160, thickness 120 using Red color."
   },
   {
     "id": "geometric_parametric_10",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spiral with 4 rotations, radius 360, pitch 240 using Black color."
+    "prompt": "Create a spiral with 4 rotations, radius 400, pitch 240 using Black color."
   },
   {
     "id": "geometric_parametric_11",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spiral with 9 rotations, radius 480, pitch 160 using Yellow color."
+    "prompt": "Create a spiral with 9 rotations, radius 400, pitch 160 using Yellow color."
   },
   {
     "id": "geometric_parametric_12",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spiral staircase with 5 steps, each rotated 45 degrees using Red color."
+    "prompt": "Create a spiral staircase with 7 steps, each rotated 45 degrees using Red color."
   },
   {
     "id": "geometric_parametric_13",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spiral with 10 rotations, radius 240, pitch 160 using Concrete material."
+    "prompt": "Create a spiral with 10 rotations, radius 440, pitch 160 using Concrete material."
   },
   {
     "id": "geometric_parametric_14",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a helix with radius 360, pitch 120, making 5 complete rotations using Yellow color."
+    "prompt": "Create a helix with radius 280, pitch 120, making 5 complete rotations using Yellow color."
   },
   {
     "id": "geometric_parametric_15",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a gear with 4 teeth, radius 440 using Stone 2 material."
+    "prompt": "Create a gear with 8 teeth, radius 480 using Stone 2 material."
   },
   {
     "id": "geometric_parametric_16",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a gear with 7 teeth, radius 240 using Yellow color."
+    "prompt": "Create a spiral staircase with 7 steps, each rotated 45 degrees using Red color."
   },
   {
     "id": "geometric_parametric_17",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a octagonal prism with side length 200, height 400 using Rose color."
+    "difficulty": "hard",
+    "prompt": "Create a spiral staircase with 5 steps, each rotated 60 degrees using Orange color."
   },
   {
     "id": "geometric_parametric_18",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a hexagonal pyramid with base side 360, height 640 using Orange color."
+    "difficulty": "hard",
+    "prompt": "Create a spiral with 5 rotations, radius 480, pitch 160 using Wall 1 material."
   },
   {
     "id": "geometric_parametric_19",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a gear with 5 teeth, radius 480 using Green color."
+    "prompt": "Create a helix with radius 360, pitch 80, making 4 complete rotations using Chartreuse color."
   },
   {
     "id": "geometric_parametric_20",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 240, inner radius 280, thickness 120 using Violet color."
+    "difficulty": "hard",
+    "prompt": "Create a gear with 9 teeth, radius 160 using Brick Red material."
   },
   {
     "id": "geometric_parametric_21",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a star shape with 7 points, outer radius 520, inner radius 120 using Stone 2 material."
+    "prompt": "Create an octagonal prism with side length 200, height 560 using Ice material."
   },
   {
     "id": "geometric_parametric_22",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spring coil with 6 coils, radius 280, pitch 160 using Pavement material."
+    "prompt": "Create a gear with 10 teeth, radius 360 using Chartreuse color."
   },
   {
     "id": "geometric_parametric_23",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a star shape with 6 points, outer radius 360, inner radius 200 using Teal color."
+    "difficulty": "hard",
+    "prompt": "Create a spring coil with 4 coils, radius 280, pitch 80 using Red color."
   },
   {
     "id": "geometric_parametric_24",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a gear with 8 teeth, radius 280 using Stone 3 material."
+    "prompt": "Create a twisted cube: 360x360x480, rotating 180 degrees from bottom to top using Stone 1 material."
   },
   {
     "id": "geometric_parametric_25",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spring coil with 8 coils, radius 440, pitch 200 using Gravel material."
+    "difficulty": "medium",
+    "prompt": "Create a star shape with 4 points, outer radius 360, inner radius 120."
   },
   {
     "id": "geometric_parametric_26",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a torus with major radius 400 and minor radius 240 using Stone 1 material."
+    "difficulty": "hard",
+    "prompt": "Create a spiral with 6 rotations, radius 360, pitch 80 using Green Tile material."
   },
   {
     "id": "geometric_parametric_27",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a twisted cube: 400x400x480, rotating 45 degrees from bottom to top using Black color."
+    "difficulty": "medium",
+    "prompt": "Create a torus with major radius 480 and minor radius 240 using Teal color."
   },
   {
     "id": "geometric_parametric_28",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a star shape with 6 points, outer radius 320, inner radius 80 using Red Tile material."
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 360x360x640, rotating 45 degrees from bottom to top using Muddy Leaves material."
   },
   {
     "id": "geometric_parametric_29",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spiral staircase with 6 steps, each rotated 45 degrees using Green color."
+    "difficulty": "medium",
+    "prompt": "Create a hexagonal pyramid with base side 200, height 520 using Stone 1 material."
   },
   {
     "id": "geometric_parametric_30",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a twisted cube: 400x400x640, rotating 270 degrees from bottom to top using Green color."
+    "prompt": "Create a gear with 8 teeth, radius 480."
   },
   {
     "id": "geometric_parametric_31",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a torus with major radius 440 and minor radius 160 using Wall 3 material."
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 400x400x600, rotating 135 degrees from bottom to top using Gravel material."
   },
   {
     "id": "geometric_parametric_32",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a gear with 8 teeth, radius 160 using Green color."
+    "prompt": "Create a gear with 10 teeth, radius 400 using Stone 3 material."
   },
   {
     "id": "geometric_parametric_33",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a hexagonal pyramid with base side 320, height 760 using Green color."
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 360x360x760, rotating 45 degrees from bottom to top using Bark material."
   },
   {
     "id": "geometric_parametric_34",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spring coil with 6 coils, radius 240, pitch 200 using Yellow color."
+    "difficulty": "medium",
+    "prompt": "Create a star shape with 5 points, outer radius 520, inner radius 240 using Aluminium Foil material."
   },
   {
     "id": "geometric_parametric_35",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a twisted cube: 400x400x480, rotating 90 degrees from bottom to top using Grass material."
+    "difficulty": "medium",
+    "prompt": "Create a hexagonal pyramid with base side 360, height 440 using Bark material."
   },
   {
     "id": "geometric_parametric_36",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a hexagonal pyramid with base side 280, height 360 using Rose color."
+    "prompt": "Create a hexagonal pyramid with base side 280, height 360 using Wood material."
   },
   {
     "id": "geometric_parametric_37",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a helix with radius 160, pitch 200, making 6 complete rotations using Wood material."
+    "prompt": "Create a twisted cube: 360x360x720, rotating 135 degrees from bottom to top using Chartreuse color."
   },
   {
     "id": "geometric_parametric_38",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a star shape with 8 points, outer radius 400, inner radius 120 using Black Metal material."
+    "prompt": "Create a star shape with 4 points, outer radius 560, inner radius 280 using Wooden Floor 1 material."
   },
   {
     "id": "geometric_parametric_39",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 440, inner radius 280, thickness 80 using Black color."
+    "prompt": "Create a star shape with 6 points, outer radius 360, inner radius 80 using Red color."
   },
   {
     "id": "geometric_parametric_40",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spring coil with 4 coils, radius 320, pitch 80 using Teal color."
+    "prompt": "Create a spiral staircase with 6 steps, each rotated 45 degrees using Glass material."
   },
   {
     "id": "geometric_parametric_41",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a helix with radius 400, pitch 160, making 10 complete rotations using Orange color."
+    "difficulty": "medium",
+    "prompt": "Create a hexagonal pyramid with base side 160, height 600 using Blue color."
   },
   {
     "id": "geometric_parametric_42",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spring coil with 5 coils, radius 240, pitch 80 using Wooden Floor material."
+    "difficulty": "medium",
+    "prompt": "Create a torus with major radius 440 and minor radius 160 using Chartreuse color."
   },
   {
     "id": "geometric_parametric_43",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 600, inner radius 280, thickness 40 using Ice material."
+    "difficulty": "hard",
+    "prompt": "Create a spiral with 6 rotations, radius 440, pitch 120 using Wooden Floor 1 material."
   },
   {
     "id": "geometric_parametric_44",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spiral with 6 rotations, radius 200, pitch 120 using Aluminium Foil material."
+    "difficulty": "easy",
+    "prompt": "Create a dome (hemisphere) with radius 400 using Black color."
   },
   {
     "id": "geometric_parametric_45",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a torus with major radius 600 and minor radius 280 using Copper material."
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 320x320x480, rotating 270 degrees from bottom to top using Violet color."
   },
   {
     "id": "geometric_parametric_46",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spring coil with 9 coils, radius 240, pitch 160 using Black Metal material."
+    "prompt": "Create a twisted cube: 440x440x640, rotating 135 degrees from bottom to top using Orange color."
   },
   {
     "id": "geometric_parametric_47",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "easy",
-    "prompt": "Create a dome (hemisphere) with radius 440 using Yellow color."
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 320x320x560, rotating 270 degrees from bottom to top using Yellow color."
   },
   {
     "id": "geometric_parametric_48",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a octagonal prism with side length 320, height 760 using White color."
+    "prompt": "Create an octagonal prism with side length 160, height 520 using Yellow color."
   },
   {
     "id": "geometric_parametric_49",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 320, inner radius 120, thickness 80 using Yellow color."
+    "prompt": "Create a star shape with 6 points, outer radius 600, inner radius 240 using Yellow color."
   },
   {
     "id": "geometric_parametric_50",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spring coil with 7 coils, radius 440, pitch 240 using Blue color."
+    "prompt": "Create a spring coil with 7 coils, radius 480, pitch 240 using Blue color."
   },
   {
     "id": "geometric_parametric_51",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spiral staircase with 4 steps, each rotated 30 degrees using Grey Tile material."
+    "prompt": "Create a spiral staircase with 7 steps, each rotated 30 degrees using Grey Tile material."
   },
   {
     "id": "geometric_parametric_52",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 320, inner radius 320, thickness 40 using Gold material."
+    "prompt": "Create an arch with outer radius 480, inner radius 120, thickness 120 using Gold material."
   },
   {
     "id": "geometric_parametric_53",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a octagonal prism with side length 400, height 760 using Blue color."
+    "prompt": "Create an octagonal prism with side length 400, height 760 using Blue color."
   },
   {
     "id": "geometric_parametric_54",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a torus with major radius 480 and minor radius 240 using Bark material."
+    "prompt": "Create a torus with major radius 560 and minor radius 200 using Bark material."
   },
   {
     "id": "geometric_parametric_55",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a hexagonal pyramid with base side 280, height 360 using Green color."
+    "prompt": "Create a hexagonal pyramid with base side 320, height 440 using Blue color."
   },
   {
     "id": "geometric_parametric_56",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a octagonal prism with side length 320, height 800 using Orange color."
+    "difficulty": "hard",
+    "prompt": "Create a spring coil with 7 coils, radius 160, pitch 120 using Orange color."
   },
   {
     "id": "geometric_parametric_57",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "easy",
-    "prompt": "Create a dome (hemisphere) with radius 360 using Green Tile material."
+    "prompt": "Create a dome (hemisphere) with radius 360 using Metallic Blue material."
   },
   {
     "id": "geometric_parametric_58",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a gear with 6 teeth, radius 400 using Red color."
+    "difficulty": "medium",
+    "prompt": "Create an arch with outer radius 480, inner radius 240, thickness 40 using Red color."
   },
   {
     "id": "geometric_parametric_59",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a torus with major radius 560 and minor radius 200 using Green Tile material."
+    "prompt": "Create a torus with major radius 440 and minor radius 320 using Green Tile material."
   },
   {
     "id": "geometric_parametric_60",
@@ -1874,7 +1874,7 @@
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spiral with 8 rotations, radius 160, pitch 240 using Chartreuse color."
+    "prompt": "Create a spiral with 8 rotations, radius 400, pitch 240 using Chartreuse color."
   },
   {
     "id": "geometric_parametric_62",
@@ -1888,7 +1888,7 @@
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a star shape with 9 points, outer radius 480, inner radius 200 using Copper material."
+    "prompt": "Create a star shape with 9 points, outer radius 400, inner radius 200 using Copper material."
   },
   {
     "id": "geometric_parametric_64",
@@ -1902,101 +1902,101 @@
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a gear with 5 teeth, radius 320 using Aluminium Foil material."
+    "prompt": "Create a gear with 5 teeth, radius 280 using Aluminium Foil material."
   },
   {
     "id": "geometric_parametric_66",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a spring coil with 5 coils, radius 440, pitch 120 using Wall 3 material."
+    "prompt": "Create a spring coil with 5 coils, radius 360, pitch 240 using Gravel material."
   },
   {
     "id": "geometric_parametric_67",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 240, inner radius 320, thickness 40 using Red color."
+    "difficulty": "hard",
+    "prompt": "Create a spiral with 5 rotations, radius 240, pitch 80 using Black color."
   },
   {
     "id": "geometric_parametric_68",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 520, inner radius 160, thickness 40 using Yellow color."
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 240x240x640, rotating 270 degrees from bottom to top using Blue color."
   },
   {
     "id": "geometric_parametric_69",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a star shape with 6 points, outer radius 240, inner radius 240 using Wooden Floor material."
+    "prompt": "Create a star shape with 10 points, outer radius 560, inner radius 160 using Muddy Leaves material."
   },
   {
     "id": "geometric_parametric_70",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spiral with 8 rotations, radius 480, pitch 240 using Rose color."
+    "difficulty": "easy",
+    "prompt": "Create a dome (hemisphere) with radius 320 using Chartreuse color."
   },
   {
     "id": "geometric_parametric_71",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spiral staircase with 10 steps, each rotated 30 degrees using Stone 1 material."
+    "difficulty": "medium",
+    "prompt": "Create a hexagonal pyramid with base side 320, height 560 using Black color."
   },
   {
     "id": "geometric_parametric_72",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "hard",
-    "prompt": "Create a spiral staircase with 4 steps, each rotated 30 degrees using Gravel material."
+    "difficulty": "medium",
+    "prompt": "Create an arch with outer radius 320, inner radius 80, thickness 80 using Chartreuse color."
   },
   {
     "id": "geometric_parametric_73",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
-    "difficulty": "easy",
-    "prompt": "Create a dome (hemisphere) with radius 440 using Rose color."
+    "difficulty": "medium",
+    "prompt": "Create a hexagonal pyramid with base side 400, height 720 using Ice material."
   },
   {
     "id": "geometric_parametric_74",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "medium",
-    "prompt": "Create a arch with outer radius 480, inner radius 80, thickness 80 using Copper color."
+    "prompt": "Create an arch with outer radius 600, inner radius 120, thickness 40 using Yellow color."
   },
   {
     "id": "geometric_parametric_75",
     "category": "geometric_construction",
     "subcategory": "parameterized_primitives",
     "difficulty": "hard",
-    "prompt": "Create a helix with radius 480, pitch 120, making 7 complete rotations using Rose color."
+    "prompt": "Create a twisted cube: 240x240x360, rotating 180 degrees from bottom to top using Gold material."
   },
   {
     "id": "geometric_operations_1",
     "category": "geometric_construction",
     "subcategory": "geometry_operations",
-    "operation": "subtract",
-    "difficulty": "easy",
-    "prompt": "Create a cube (size 680) with a spherical hole (radius 160) carved from center using Brick Red material."
+    "operation": "union",
+    "difficulty": "hard",
+    "prompt": "Create a three overlapping spheres (radius 320) at positions (-160,0,0), (280,0,0), (0,0,280), return their union using Wooden Floor 1 material."
   },
   {
     "id": "geometric_operations_2",
     "category": "geometric_construction",
     "subcategory": "geometry_operations",
-    "operation": "intersect",
+    "operation": "cut_and_place",
     "difficulty": "medium",
-    "prompt": "Create a torus (major 440, minor 320) intersected with a cube (size 360) using Blue color."
+    "prompt": "Create a cylinder (radius 160, height 480) split into two halves placed on opposite sides using Copper material."
   },
   {
     "id": "geometric_operations_3",
     "category": "geometric_construction",
     "subcategory": "geometry_operations",
-    "operation": "intersect",
-    "difficulty": "hard",
-    "prompt": "Create a three overlapping cubes, return their intersection using Copper material."
+    "operation": "subtract",
+    "difficulty": "medium",
+    "prompt": "Create a cube (size 480) with cylindrical hole through it along Y-axis (radius 200) using White color."
   },
   {
     "id": "geometric_operations_4",
@@ -3111,7 +3111,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 320) with 4 random protrusions, smoothed using Bark material."
+    "prompt": "Generate an organic blob: sphere (radius 320) with 4 random protrusions, smoothed using Bark material."
   },
   {
     "id": "geometric_surface_3",
@@ -3209,7 +3209,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "easy",
-    "prompt": "Generate a smooth sphere (radius 440) with 2 smoothing iterations using None material."
+    "prompt": "Generate a smooth sphere (radius 440) with 2 smoothing iterations."
   },
   {
     "id": "geometric_surface_17",
@@ -3286,7 +3286,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 440) with 3 random protrusions, smoothed using Gold material."
+    "prompt": "Generate an organic blob: sphere (radius 440) with 3 random protrusions, smoothed using Gold material."
   },
   {
     "id": "geometric_surface_28",
@@ -3328,7 +3328,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 400) with 2 random protrusions, smoothed using Blue color."
+    "prompt": "Generate an organic blob: sphere (radius 400) with 2 random protrusions, smoothed using Blue color."
   },
   {
     "id": "geometric_surface_34",
@@ -3419,7 +3419,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 320) with 4 random protrusions, smoothed using Stone 3 material."
+    "prompt": "Generate an organic blob: sphere (radius 320) with 4 random protrusions, smoothed using Stone 3 material."
   },
   {
     "id": "geometric_surface_47",
@@ -3454,14 +3454,14 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 200) with 5 random protrusions, smoothed using Black color."
+    "prompt": "Generate an organic blob: sphere (radius 200) with 5 random protrusions, smoothed using Black color."
   },
   {
     "id": "geometric_surface_52",
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 480) with 4 random protrusions, smoothed using Black color."
+    "prompt": "Generate an organic blob: sphere (radius 480) with 4 random protrusions, smoothed using Black color."
   },
   {
     "id": "geometric_surface_53",
@@ -3496,7 +3496,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 360) with 3 random protrusions, smoothed using Grass material."
+    "prompt": "Generate an organic blob: sphere (radius 360) with 3 random protrusions, smoothed using Grass material."
   },
   {
     "id": "geometric_surface_58",
@@ -3517,7 +3517,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 280) with 3 random protrusions, smoothed using Black color."
+    "prompt": "Generate an organic blob: sphere (radius 280) with 3 random protrusions, smoothed using Black color."
   },
   {
     "id": "geometric_surface_61",
@@ -3552,7 +3552,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 200) with 3 random protrusions, smoothed using Wooden Floor material."
+    "prompt": "Generate an organic blob: sphere (radius 200) with 3 random protrusions, smoothed using Wooden Floor material."
   },
   {
     "id": "geometric_surface_66",
@@ -3566,7 +3566,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 240) with 5 random protrusions, smoothed using Gravel material."
+    "prompt": "Generate an organic blob: sphere (radius 240) with 5 random protrusions, smoothed using Gravel material."
   },
   {
     "id": "geometric_surface_68",
@@ -3622,7 +3622,7 @@
     "category": "geometric_construction",
     "subcategory": "surface_generation",
     "difficulty": "medium",
-    "prompt": "Generate a organic blob: sphere (radius 200) with 4 random protrusions, smoothed using Green color."
+    "prompt": "Generate an organic blob: sphere (radius 200) with 4 random protrusions, smoothed using Green color."
   },
   {
     "id": "artistic_object_1",
@@ -3630,7 +3630,7 @@
     "subcategory": "everyday_objects",
     "object_type": "tall bookshelf",
     "difficulty": "medium",
-    "prompt": "Create a Teal tall bookshelf with five shelves."
+    "prompt": "Create a tall bookshelf with five shelves."
   },
   {
     "id": "artistic_object_2",
@@ -3638,7 +3638,7 @@
     "subcategory": "everyday_objects",
     "object_type": "office chair",
     "difficulty": "hard",
-    "prompt": "Create a office chair with wheels and armrests made of Concrete."
+    "prompt": "Create an office chair with wheels and armrests."
   },
   {
     "id": "artistic_object_3",
@@ -3646,7 +3646,7 @@
     "subcategory": "everyday_objects",
     "object_type": "analog clock",
     "difficulty": "medium",
-    "prompt": "Create a Green analog wall clock with hands."
+    "prompt": "Create an analog wall clock with hands."
   },
   {
     "id": "artistic_object_4",
@@ -3654,7 +3654,7 @@
     "subcategory": "everyday_objects",
     "object_type": "open umbrella",
     "difficulty": "hard",
-    "prompt": "Create a Green open umbrella."
+    "prompt": "Create an open umbrella."
   },
   {
     "id": "artistic_object_5",
@@ -3662,7 +3662,7 @@
     "subcategory": "everyday_objects",
     "object_type": "kitchen cabinet",
     "difficulty": "medium",
-    "prompt": "Create a Teal kitchen cabinet with doors."
+    "prompt": "Create a kitchen cabinet with doors."
   },
   {
     "id": "artistic_object_6",
@@ -3670,7 +3670,7 @@
     "subcategory": "everyday_objects",
     "object_type": "game controller",
     "difficulty": "medium",
-    "prompt": "Create a Rose video game controller with buttons."
+    "prompt": "Create a video game controller with buttons."
   },
   {
     "id": "artistic_object_7",
@@ -3678,7 +3678,7 @@
     "subcategory": "everyday_objects",
     "object_type": "laptop computer",
     "difficulty": "medium",
-    "prompt": "Create a open laptop computer made of Grey Tile."
+    "prompt": "Create an open laptop computer."
   },
   {
     "id": "artistic_object_8",
@@ -3686,7 +3686,7 @@
     "subcategory": "everyday_objects",
     "object_type": "cardboard box",
     "difficulty": "easy",
-    "prompt": "Create a open cardboard box made of Gravel."
+    "prompt": "Create an open cardboard box."
   },
   {
     "id": "artistic_object_9",
@@ -3694,7 +3694,7 @@
     "subcategory": "everyday_objects",
     "object_type": "saw",
     "difficulty": "medium",
-    "prompt": "Create a Orange hand saw with teeth."
+    "prompt": "Create a hand saw with teeth."
   },
   {
     "id": "artistic_object_10",
@@ -3702,7 +3702,7 @@
     "subcategory": "everyday_objects",
     "object_type": "writing desk",
     "difficulty": "medium",
-    "prompt": "Create a Yellow writing desk with drawers."
+    "prompt": "Create a writing desk with drawers."
   },
   {
     "id": "artistic_object_11",
@@ -3710,7 +3710,7 @@
     "subcategory": "everyday_objects",
     "object_type": "salt shaker",
     "difficulty": "easy",
-    "prompt": "Create a Orange salt shaker."
+    "prompt": "Create a salt shaker."
   },
   {
     "id": "artistic_object_12",
@@ -3718,7 +3718,7 @@
     "subcategory": "everyday_objects",
     "object_type": "tape measure",
     "difficulty": "medium",
-    "prompt": "Create a Orange tape measure."
+    "prompt": "Create a tape measure."
   },
   {
     "id": "artistic_object_13",
@@ -3726,7 +3726,7 @@
     "subcategory": "everyday_objects",
     "object_type": "studio microphone",
     "difficulty": "medium",
-    "prompt": "Create a Chartreuse studio microphone on stand."
+    "prompt": "Create a studio microphone on stand."
   },
   {
     "id": "artistic_object_14",
@@ -3734,7 +3734,7 @@
     "subcategory": "everyday_objects",
     "object_type": "dining table",
     "difficulty": "easy",
-    "prompt": "Create a Blue rectangular dining table with legs."
+    "prompt": "Create a rectangular dining table with legs."
   },
   {
     "id": "artistic_object_15",
@@ -3742,7 +3742,7 @@
     "subcategory": "everyday_objects",
     "object_type": "water bottle",
     "difficulty": "easy",
-    "prompt": "Create a Yellow water bottle with cap."
+    "prompt": "Create a water bottle with cap."
   },
   {
     "id": "artistic_object_16",
@@ -3750,7 +3750,7 @@
     "subcategory": "everyday_objects",
     "object_type": "wireless mouse",
     "difficulty": "easy",
-    "prompt": "Create a White wireless computer mouse."
+    "prompt": "Create a wireless computer mouse."
   },
   {
     "id": "artistic_object_17",
@@ -3758,7 +3758,7 @@
     "subcategory": "everyday_objects",
     "object_type": "adjustable wrench",
     "difficulty": "medium",
-    "prompt": "Create a Black adjustable wrench."
+    "prompt": "Create an adjustable wrench."
   },
   {
     "id": "artistic_object_18",
@@ -3766,7 +3766,7 @@
     "subcategory": "everyday_objects",
     "object_type": "cooking pot",
     "difficulty": "medium",
-    "prompt": "Create a Red cooking pot with two handles."
+    "prompt": "Create a cooking pot with two handles."
   },
   {
     "id": "artistic_object_19",
@@ -3774,7 +3774,7 @@
     "subcategory": "everyday_objects",
     "object_type": "ballpoint pen",
     "difficulty": "easy",
-    "prompt": "Create a Orange ballpoint pen with cap."
+    "prompt": "Create a ballpoint pen with cap."
   },
   {
     "id": "artistic_object_20",
@@ -3782,7 +3782,7 @@
     "subcategory": "everyday_objects",
     "object_type": "claw hammer",
     "difficulty": "medium",
-    "prompt": "Create a Green claw hammer with wooden handle."
+    "prompt": "Create a claw hammer with wooden handle."
   },
   {
     "id": "artistic_object_21",
@@ -3790,7 +3790,7 @@
     "subcategory": "everyday_objects",
     "object_type": "hiking backpack",
     "difficulty": "hard",
-    "prompt": "Create a Chartreuse hiking backpack with straps."
+    "prompt": "Create a hiking backpack with straps."
   },
   {
     "id": "artistic_object_22",
@@ -3798,7 +3798,7 @@
     "subcategory": "everyday_objects",
     "object_type": "flat screen TV",
     "difficulty": "medium",
-    "prompt": "Create a Orange flat screen television on stand."
+    "prompt": "Create a flat screen television on stand."
   },
   {
     "id": "artistic_object_23",
@@ -3806,7 +3806,7 @@
     "subcategory": "everyday_objects",
     "object_type": "dinner plate",
     "difficulty": "easy",
-    "prompt": "Create a Green round dinner plate."
+    "prompt": "Create a round dinner plate."
   },
   {
     "id": "artistic_object_24",
@@ -3814,7 +3814,7 @@
     "subcategory": "everyday_objects",
     "object_type": "tablet device",
     "difficulty": "easy",
-    "prompt": "Create a tablet with stand made of Brick."
+    "prompt": "Create a tablet with stand."
   },
   {
     "id": "artistic_object_25",
@@ -3822,7 +3822,7 @@
     "subcategory": "everyday_objects",
     "object_type": "rocking chair",
     "difficulty": "hard",
-    "prompt": "Create a Copper rocking chair with curved base."
+    "prompt": "Create a rocking chair with curved base."
   },
   {
     "id": "artistic_object_26",
@@ -3830,7 +3830,7 @@
     "subcategory": "everyday_objects",
     "object_type": "coffee table",
     "difficulty": "easy",
-    "prompt": "Create a Copper low coffee table."
+    "prompt": "Create a low coffee table."
   },
   {
     "id": "artistic_object_27",
@@ -3838,7 +3838,7 @@
     "subcategory": "everyday_objects",
     "object_type": "dinner fork",
     "difficulty": "medium",
-    "prompt": "Create a Black dinner fork with four prongs."
+    "prompt": "Create a dinner fork with four prongs."
   },
   {
     "id": "artistic_object_28",
@@ -3846,7 +3846,7 @@
     "subcategory": "everyday_objects",
     "object_type": "wireless earbuds case",
     "difficulty": "easy",
-    "prompt": "Create a Black wireless earbuds charging case."
+    "prompt": "Create a wireless earbuds charging case."
   },
   {
     "id": "artistic_object_29",
@@ -3854,7 +3854,7 @@
     "subcategory": "everyday_objects",
     "object_type": "hourglass timer",
     "difficulty": "medium",
-    "prompt": "Create a Green hourglass sand timer."
+    "prompt": "Create an hourglass sand timer."
   },
   {
     "id": "artistic_object_30",
@@ -3862,7 +3862,7 @@
     "subcategory": "everyday_objects",
     "object_type": "door key",
     "difficulty": "medium",
-    "prompt": "Create a Blue metal door key."
+    "prompt": "Create a metal door key."
   },
   {
     "id": "artistic_object_31",
@@ -3870,7 +3870,7 @@
     "subcategory": "everyday_objects",
     "object_type": "three-seat sofa",
     "difficulty": "hard",
-    "prompt": "Create a three-seat sofa with cushions made of Copper."
+    "prompt": "Create a three-seat sofa with cushions."
   },
   {
     "id": "artistic_object_32",
@@ -3878,7 +3878,7 @@
     "subcategory": "everyday_objects",
     "object_type": "mechanical keyboard",
     "difficulty": "medium",
-    "prompt": "Create a Rose mechanical keyboard with keys."
+    "prompt": "Create a mechanical keyboard with keys."
   },
   {
     "id": "artistic_object_33",
@@ -3886,7 +3886,7 @@
     "subcategory": "everyday_objects",
     "object_type": "wardrobe closet",
     "difficulty": "hard",
-    "prompt": "Create a Teal wardrobe with double doors."
+    "prompt": "Create a wardrobe with double doors."
   },
   {
     "id": "artistic_object_34",
@@ -3894,7 +3894,7 @@
     "subcategory": "everyday_objects",
     "object_type": "wine glass",
     "difficulty": "medium",
-    "prompt": "Create a wine glass with stem and base made of Muddy Leaves."
+    "prompt": "Create a wine glass with stem and base."
   },
   {
     "id": "artistic_object_35",
@@ -3902,7 +3902,7 @@
     "subcategory": "everyday_objects",
     "object_type": "wooden pencil",
     "difficulty": "easy",
-    "prompt": "Create a Copper wooden pencil with eraser."
+    "prompt": "Create a wooden pencil with eraser."
   },
   {
     "id": "artistic_object_36",
@@ -3910,7 +3910,7 @@
     "subcategory": "everyday_objects",
     "object_type": "desktop computer",
     "difficulty": "hard",
-    "prompt": "Create a Violet desktop computer with monitor and tower."
+    "prompt": "Create a desktop computer with monitor and tower."
   },
   {
     "id": "artistic_object_37",
@@ -3918,7 +3918,7 @@
     "subcategory": "everyday_objects",
     "object_type": "cereal bowl",
     "difficulty": "easy",
-    "prompt": "Create a cereal bowl made of Gold."
+    "prompt": "Create a cereal bowl."
   },
   {
     "id": "artistic_object_38",
@@ -3926,7 +3926,7 @@
     "subcategory": "everyday_objects",
     "object_type": "chef knife",
     "difficulty": "medium",
-    "prompt": "Create a Yellow chef knife with blade."
+    "prompt": "Create a chef knife with blade."
   },
   {
     "id": "artistic_object_39",
@@ -3934,7 +3934,7 @@
     "subcategory": "everyday_objects",
     "object_type": "single bed",
     "difficulty": "medium",
-    "prompt": "Create a Rose single bed with headboard."
+    "prompt": "Create a single bed with headboard."
   },
   {
     "id": "artistic_object_40",
@@ -3942,7 +3942,7 @@
     "subcategory": "everyday_objects",
     "object_type": "soup spoon",
     "difficulty": "medium",
-    "prompt": "Create a Rose soup spoon."
+    "prompt": "Create a soup spoon."
   },
   {
     "id": "artistic_object_41",
@@ -3950,7 +3950,7 @@
     "subcategory": "everyday_objects",
     "object_type": "butter knife",
     "difficulty": "easy",
-    "prompt": "Create a Red butter knife."
+    "prompt": "Create a butter knife."
   },
   {
     "id": "artistic_object_42",
@@ -3958,7 +3958,7 @@
     "subcategory": "everyday_objects",
     "object_type": "hardcover book",
     "difficulty": "easy",
-    "prompt": "Create a Violet hardcover book."
+    "prompt": "Create a hardcover book."
   },
   {
     "id": "artistic_object_43",
@@ -3966,7 +3966,7 @@
     "subcategory": "everyday_objects",
     "object_type": "smartwatch",
     "difficulty": "easy",
-    "prompt": "Create a smartwatch made of Grey Tile."
+    "prompt": "Create a smartwatch."
   },
   {
     "id": "artistic_object_44",
@@ -3974,7 +3974,7 @@
     "subcategory": "everyday_objects",
     "object_type": "ceramic teapot",
     "difficulty": "hard",
-    "prompt": "Create a Chartreuse ceramic teapot with spout and lid."
+    "prompt": "Create a ceramic teapot with spout and lid."
   },
   {
     "id": "artistic_object_45",
@@ -3982,7 +3982,7 @@
     "subcategory": "everyday_objects",
     "object_type": "over-ear headphones",
     "difficulty": "medium",
-    "prompt": "Create a over-ear headphones made of Ice."
+    "prompt": "Create an over-ear headphones."
   },
   {
     "id": "artistic_object_46",
@@ -3990,7 +3990,7 @@
     "subcategory": "everyday_objects",
     "object_type": "USB flash drive",
     "difficulty": "easy",
-    "prompt": "Create a USB flash drive made of Wooden Floor."
+    "prompt": "Create a USB flash drive."
   },
   {
     "id": "artistic_object_47",
@@ -3998,7 +3998,7 @@
     "subcategory": "everyday_objects",
     "object_type": "champagne flute",
     "difficulty": "medium",
-    "prompt": "Create a Rose tall champagne flute."
+    "prompt": "Create a tall champagne flute."
   },
   {
     "id": "artistic_object_48",
@@ -4006,7 +4006,7 @@
     "subcategory": "everyday_objects",
     "object_type": "floor lamp",
     "difficulty": "medium",
-    "prompt": "Create a Black tall floor lamp."
+    "prompt": "Create a tall floor lamp."
   },
   {
     "id": "artistic_object_49",
@@ -4014,7 +4014,7 @@
     "subcategory": "everyday_objects",
     "object_type": "smartphone",
     "difficulty": "easy",
-    "prompt": "Create a Yellow smartphone with screen."
+    "prompt": "Create a smartphone with screen."
   },
   {
     "id": "artistic_object_50",
@@ -4022,7 +4022,7 @@
     "subcategory": "everyday_objects",
     "object_type": "mechanical gear",
     "difficulty": "hard",
-    "prompt": "Create a mechanical gear with teeth made of Grass."
+    "prompt": "Create a mechanical gear with teeth."
   },
   {
     "id": "artistic_object_51",
@@ -4030,7 +4030,7 @@
     "subcategory": "everyday_objects",
     "object_type": "cutting board",
     "difficulty": "easy",
-    "prompt": "Create a Teal rectangular cutting board."
+    "prompt": "Create a rectangular cutting board."
   },
   {
     "id": "artistic_object_52",
@@ -4038,7 +4038,7 @@
     "subcategory": "everyday_objects",
     "object_type": "padlock",
     "difficulty": "medium",
-    "prompt": "Create a padlock with shackle made of Brick Red."
+    "prompt": "Create a padlock with shackle."
   },
   {
     "id": "artistic_object_53",
@@ -4046,7 +4046,7 @@
     "subcategory": "everyday_objects",
     "object_type": "pliers",
     "difficulty": "medium",
-    "prompt": "Create a Red pliers with handles."
+    "prompt": "Create a pliers with handles."
   },
   {
     "id": "artistic_object_54",
@@ -4054,7 +4054,7 @@
     "subcategory": "everyday_objects",
     "object_type": "bar stool",
     "difficulty": "medium",
-    "prompt": "Create a bar stool with footrest made of Wall 1."
+    "prompt": "Create a bar stool with footrest."
   },
   {
     "id": "artistic_object_55",
@@ -4062,7 +4062,7 @@
     "subcategory": "everyday_objects",
     "object_type": "bunk bed",
     "difficulty": "hard",
-    "prompt": "Create a Black bunk bed with ladder."
+    "prompt": "Create a bunk bed with ladder."
   },
   {
     "id": "artistic_object_56",
@@ -4070,7 +4070,7 @@
     "subcategory": "everyday_objects",
     "object_type": "drill",
     "difficulty": "hard",
-    "prompt": "Create a power drill made of Wooden Floor 1."
+    "prompt": "Create a power drill."
   },
   {
     "id": "artistic_object_57",
@@ -4078,7 +4078,7 @@
     "subcategory": "everyday_objects",
     "object_type": "bedside lamp",
     "difficulty": "medium",
-    "prompt": "Create a Yellow bedside lamp with shade."
+    "prompt": "Create a bedside lamp with shade."
   },
   {
     "id": "artistic_object_58",
@@ -4086,7 +4086,7 @@
     "subcategory": "everyday_objects",
     "object_type": "phillips screwdriver",
     "difficulty": "easy",
-    "prompt": "Create a Chartreuse phillips head screwdriver."
+    "prompt": "Create a phillips head screwdriver."
   },
   {
     "id": "artistic_object_59",
@@ -4094,7 +4094,7 @@
     "subcategory": "everyday_objects",
     "object_type": "pair of scissors",
     "difficulty": "hard",
-    "prompt": "Create a Orange pair of scissors."
+    "prompt": "Create a pair of scissors."
   },
   {
     "id": "artistic_object_60",
@@ -4102,7 +4102,7 @@
     "subcategory": "everyday_objects",
     "object_type": "coffee mug",
     "difficulty": "easy",
-    "prompt": "Create a coffee mug with handle made of Pavement."
+    "prompt": "Create a coffee mug with handle."
   },
   {
     "id": "artistic_object_61",
@@ -4110,7 +4110,7 @@
     "subcategory": "everyday_objects",
     "object_type": "bluetooth speaker",
     "difficulty": "easy",
-    "prompt": "Create a White cylindrical bluetooth speaker."
+    "prompt": "Create a cylindrical bluetooth speaker."
   },
   {
     "id": "artistic_object_62",
@@ -4118,7 +4118,7 @@
     "subcategory": "everyday_objects",
     "object_type": "DSLR camera",
     "difficulty": "hard",
-    "prompt": "Create a DSLR camera with lens made of Stone 3."
+    "prompt": "Create a DSLR camera with lens."
   },
   {
     "id": "artistic_object_63",
@@ -4126,7 +4126,7 @@
     "subcategory": "everyday_objects",
     "object_type": "gold trophy",
     "difficulty": "medium",
-    "prompt": "Create a Rose gold trophy cup with handles."
+    "prompt": "Create a gold trophy cup with handles."
   },
   {
     "id": "artistic_object_64",
@@ -4134,7 +4134,7 @@
     "subcategory": "everyday_objects",
     "object_type": "frying pan",
     "difficulty": "medium",
-    "prompt": "Create a Rose frying pan with handle."
+    "prompt": "Create a frying pan with handle."
   },
   {
     "id": "artistic_object_65",
@@ -4142,231 +4142,231 @@
     "subcategory": "everyday_objects",
     "object_type": "dining chair",
     "difficulty": "medium",
-    "prompt": "Create a Green dining chair with seat, backrest, and four legs."
+    "prompt": "Create a dining chair with seat, backrest, and four legs."
   },
   {
     "id": "artistic_animal_1",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "tabby cat",
-    "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Blue tabby cat with stripes."
+    "animal_type": "octopus",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of an octopus with 8 tentacles."
   },
   {
     "id": "artistic_animal_2",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "kangaroo",
-    "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Teal kangaroo with pouch."
+    "animal_type": "crab",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a crab with claws."
   },
   {
     "id": "artistic_animal_3",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "lion",
-    "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Blue lion with mane."
+    "animal_type": "starfish",
+    "difficulty": "easy",
+    "prompt": "Create a simple geometric representation of a starfish with 5 arms."
   },
   {
     "id": "artistic_animal_4",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "whale",
-    "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Orange blue whale."
+    "animal_type": "dolphin",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a dolphin with fin."
   },
   {
     "id": "artistic_animal_5",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "eagle",
+    "animal_type": "bear",
     "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Red bald eagle with spread wings."
+    "prompt": "Create a simple geometric representation of a grizzly bear."
   },
   {
     "id": "artistic_animal_6",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "rooster",
+    "animal_type": "hummingbird",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Blue rooster with comb."
+    "prompt": "Create a simple geometric representation of a tiny hummingbird."
   },
   {
     "id": "artistic_animal_7",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "butterfly",
-    "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Orange butterfly with colorful wings."
+    "animal_type": "giraffe",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a giraffe with long neck and spots."
   },
   {
     "id": "artistic_animal_8",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "rabbit",
+    "animal_type": "sea turtle",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Chartreuse rabbit with long ears."
+    "prompt": "Create a simple geometric representation of a sea turtle with shell."
   },
   {
     "id": "artistic_animal_9",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "zebra",
-    "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Orange zebra with stripes."
+    "animal_type": "wolf",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a wolf."
   },
   {
     "id": "artistic_animal_10",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "cow",
+    "animal_type": "tiger",
     "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Blue cow with horns."
+    "prompt": "Create a simple geometric representation of a tiger with stripes."
   },
   {
     "id": "artistic_animal_11",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "shark",
-    "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Black great white shark."
+    "animal_type": "zebra",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a zebra with stripes."
   },
   {
     "id": "artistic_animal_12",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "tiger",
-    "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Blue tiger with stripes."
+    "animal_type": "owl",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of an owl with large eyes."
   },
   {
     "id": "artistic_animal_13",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "guinea pig",
-    "difficulty": "easy",
-    "prompt": "Create a simple geometric representation of a White guinea pig."
+    "animal_type": "elephant",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of an elephant with trunk and tusks."
   },
   {
     "id": "artistic_animal_14",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "sea turtle",
+    "animal_type": "golden retriever",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Teal sea turtle with shell."
+    "prompt": "Create a simple geometric representation of a golden retriever dog."
   },
   {
     "id": "artistic_animal_15",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "octopus",
+    "animal_type": "chameleon",
     "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Orange octopus with 8 tentacles."
+    "prompt": "Create a simple geometric representation of a chameleon on branch."
   },
   {
     "id": "artistic_animal_16",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "parrot",
+    "animal_type": "tabby cat",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Rose colorful parrot."
+    "prompt": "Create a simple geometric representation of a tabby cat with stripes."
   },
   {
     "id": "artistic_animal_17",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "hamster",
-    "difficulty": "easy",
-    "prompt": "Create a simple geometric representation of a White hamster."
+    "animal_type": "rooster",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a rooster with comb."
   },
   {
     "id": "artistic_animal_18",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "chameleon",
+    "animal_type": "kangaroo",
     "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Blue chameleon on branch."
+    "prompt": "Create a simple geometric representation of a kangaroo with pouch."
   },
   {
     "id": "artistic_animal_19",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "pig",
+    "animal_type": "frog",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Orange pig with curly tail."
+    "prompt": "Create a simple geometric representation of a tree frog."
   },
   {
     "id": "artistic_animal_20",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "frog",
-    "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Teal tree frog."
+    "animal_type": "flamingo",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a flamingo standing on one leg."
   },
   {
     "id": "artistic_animal_21",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "starfish",
+    "animal_type": "guinea pig",
     "difficulty": "easy",
-    "prompt": "Create a simple geometric representation of a Chartreuse starfish with 5 arms."
+    "prompt": "Create a simple geometric representation of a guinea pig."
   },
   {
     "id": "artistic_animal_22",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "hummingbird",
+    "animal_type": "jellyfish",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Teal tiny hummingbird."
+    "prompt": "Create a simple geometric representation of a jellyfish with tentacles."
   },
   {
     "id": "artistic_animal_23",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "golden retriever",
+    "animal_type": "shark",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a White golden retriever dog."
+    "prompt": "Create a simple geometric representation of a great white shark."
   },
   {
     "id": "artistic_animal_24",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "snake",
-    "difficulty": "easy",
-    "prompt": "Create a simple geometric representation of a Rose coiled snake."
+    "animal_type": "deer",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a deer with antlers."
   },
   {
     "id": "artistic_animal_25",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "jellyfish",
+    "animal_type": "pig",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Black jellyfish with tentacles."
+    "prompt": "Create a simple geometric representation of a pig with curly tail."
   },
   {
     "id": "artistic_animal_26",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "dolphin",
-    "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a White dolphin with fin."
+    "animal_type": "hamster",
+    "difficulty": "easy",
+    "prompt": "Create a simple geometric representation of a hamster."
   },
   {
     "id": "artistic_animal_27",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "owl",
-    "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Red owl with large eyes."
+    "animal_type": "peacock",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a peacock with tail feathers."
   },
   {
     "id": "artistic_animal_28",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "giraffe",
+    "animal_type": "horse",
     "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Chartreuse giraffe with long neck and spots."
+    "prompt": "Create a simple geometric representation of a horse with mane and tail."
   },
   {
     "id": "artistic_animal_29",
@@ -4374,447 +4374,447 @@
     "subcategory": "animals",
     "animal_type": "fox",
     "difficulty": "medium",
-    "prompt": "Create a simple geometric representation of a Black red fox with bushy tail."
+    "prompt": "Create a simple geometric representation of a red fox with bushy tail."
   },
   {
     "id": "artistic_animal_30",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "horse",
+    "animal_type": "whale",
     "difficulty": "hard",
-    "prompt": "Create a simple geometric representation of a Blue horse with mane and tail."
+    "prompt": "Create a simple geometric representation of a blue whale."
   },
   {
     "id": "artistic_animal_31",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "bear",
-    "difficulty": "hard",
-    "prompt": "Create a Blue grizzly bear in a sitting pose using basic geometric shapes."
+    "animal_type": "sheep",
+    "difficulty": "medium",
+    "prompt": "Create a sheep with wool in a lying down pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_32",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "sheep",
+    "animal_type": "dragonfly",
     "difficulty": "medium",
-    "prompt": "Create a Orange sheep with wool in a lying down pose using basic geometric shapes."
+    "prompt": "Create a dragonfly with thin wings in a hovering pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_33",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "deer",
-    "difficulty": "hard",
-    "prompt": "Create a Black deer with antlers in a walking pose using basic geometric shapes."
+    "animal_type": "rabbit",
+    "difficulty": "medium",
+    "prompt": "Create a rabbit with long ears in a sitting pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_34",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "dragonfly",
+    "animal_type": "penguin",
     "difficulty": "medium",
-    "prompt": "Create a Red dragonfly with thin wings in a standing pose using basic geometric shapes."
+    "prompt": "Create a penguin in a standing pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_35",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "flamingo",
+    "animal_type": "cow",
     "difficulty": "hard",
-    "prompt": "Create a Rose flamingo standing on one leg in a jumping pose using basic geometric shapes."
+    "prompt": "Create a cow with horns in a lying down pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_36",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "wolf",
-    "difficulty": "medium",
-    "prompt": "Create a Rose wolf in a lying down pose using basic geometric shapes."
+    "animal_type": "eagle",
+    "difficulty": "hard",
+    "prompt": "Create a bald eagle with spread wings in a flying pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_37",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "crab",
+    "animal_type": "butterfly",
     "difficulty": "medium",
-    "prompt": "Create a Orange crab with claws in a sitting pose using basic geometric shapes."
+    "prompt": "Create a butterfly with colorful wings in a resting pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_38",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "elephant",
-    "difficulty": "hard",
-    "prompt": "Create a Orange elephant with trunk and tusks in a standing pose using basic geometric shapes."
+    "animal_type": "snake",
+    "difficulty": "easy",
+    "prompt": "Create a snake in a slithering pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_39",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "penguin",
-    "difficulty": "medium",
-    "prompt": "Create a Orange penguin in a walking pose using basic geometric shapes."
+    "animal_type": "lion",
+    "difficulty": "hard",
+    "prompt": "Create a lion with mane in a running pose using basic geometric shapes."
   },
   {
     "id": "artistic_animal_40",
     "category": "artistic_composition",
     "subcategory": "animals",
-    "animal_type": "peacock",
-    "difficulty": "hard",
-    "prompt": "Create a Blue peacock with tail feathers in a running pose using basic geometric shapes."
+    "animal_type": "parrot",
+    "difficulty": "medium",
+    "prompt": "Create a colorful parrot in a perching pose using basic geometric shapes."
   },
   {
     "id": "artistic_vehicle_1",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "unicycle",
-    "difficulty": "easy",
-    "prompt": "Create a Copper unicycle."
+    "vehicle_type": "sports car",
+    "difficulty": "hard",
+    "prompt": "Create a sleek sports car."
   },
   {
     "id": "artistic_vehicle_2",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "motorcycle",
+    "vehicle_type": "delivery van",
     "difficulty": "medium",
-    "prompt": "Create a Blue motorcycle with engine."
+    "prompt": "Create a delivery van."
   },
   {
     "id": "artistic_vehicle_3",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "vintage car",
+    "vehicle_type": "fighter jet",
     "difficulty": "hard",
-    "prompt": "Create a Rose vintage 1950s car."
+    "prompt": "Create a fighter jet with weapons."
   },
   {
     "id": "artistic_vehicle_4",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "ambulance",
+    "vehicle_type": "dune buggy",
     "difficulty": "medium",
-    "prompt": "Create a Teal ambulance with cross."
+    "prompt": "Create an open dune buggy."
   },
   {
     "id": "artistic_vehicle_5",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "ice cream truck",
-    "difficulty": "medium",
-    "prompt": "Create a Teal ice cream truck."
+    "vehicle_type": "biplane",
+    "difficulty": "hard",
+    "prompt": "Create a vintage biplane with two wings."
   },
   {
     "id": "artistic_vehicle_6",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "limousine",
-    "difficulty": "hard",
-    "prompt": "Create a Orange long limousine."
+    "vehicle_type": "station wagon",
+    "difficulty": "medium",
+    "prompt": "Create a station wagon with extended back."
   },
   {
     "id": "artistic_vehicle_7",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "minivan",
-    "difficulty": "medium",
-    "prompt": "Create a Black minivan with sliding doors."
+    "vehicle_type": "school bus",
+    "difficulty": "hard",
+    "prompt": "Create a yellow school bus."
   },
   {
     "id": "artistic_vehicle_8",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "garbage truck",
-    "difficulty": "hard",
-    "prompt": "Create a Copper garbage truck."
+    "vehicle_type": "pickup truck",
+    "difficulty": "medium",
+    "prompt": "Create a pickup truck with cargo bed."
   },
   {
     "id": "artistic_vehicle_9",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "cruise ship",
+    "vehicle_type": "garbage truck",
     "difficulty": "hard",
-    "prompt": "Create a Violet cruise ship with decks."
+    "prompt": "Create a garbage truck."
   },
   {
     "id": "artistic_vehicle_10",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "road bike",
+    "vehicle_type": "glider",
     "difficulty": "medium",
-    "prompt": "Create a Copper road bicycle with thin tires."
+    "prompt": "Create a glider aircraft."
   },
   {
     "id": "artistic_vehicle_11",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "jeep",
-    "difficulty": "medium",
-    "prompt": "Create a Orange off-road jeep."
+    "vehicle_type": "sailboat",
+    "difficulty": "hard",
+    "prompt": "Create a sailboat with mast and sail."
   },
   {
     "id": "artistic_vehicle_12",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "city bus",
-    "difficulty": "hard",
-    "prompt": "Create a Red city bus with windows."
+    "vehicle_type": "SUV",
+    "difficulty": "medium",
+    "prompt": "Create a SUV with tall body and 4 wheels."
   },
   {
     "id": "artistic_vehicle_13",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "sports car",
+    "vehicle_type": "helicopter",
     "difficulty": "hard",
-    "prompt": "Create a Chartreuse sleek sports car."
+    "prompt": "Create a helicopter with rotor blades."
   },
   {
     "id": "artistic_vehicle_14",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "fighter jet",
-    "difficulty": "hard",
-    "prompt": "Create a White fighter jet with weapons."
+    "vehicle_type": "electric car",
+    "difficulty": "medium",
+    "prompt": "Create a modern electric car."
   },
   {
     "id": "artistic_vehicle_15",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "submarine",
-    "difficulty": "medium",
-    "prompt": "Create a Red submarine with periscope."
+    "vehicle_type": "yacht",
+    "difficulty": "hard",
+    "prompt": "Create a luxury yacht."
   },
   {
     "id": "artistic_vehicle_16",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "school bus",
-    "difficulty": "hard",
-    "prompt": "Create a Red yellow school bus."
+    "vehicle_type": "road bike",
+    "difficulty": "medium",
+    "prompt": "Create a road bicycle with thin tires."
   },
   {
     "id": "artistic_vehicle_17",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "electric car",
-    "difficulty": "medium",
-    "prompt": "Create a Blue modern electric car."
+    "vehicle_type": "food truck",
+    "difficulty": "hard",
+    "prompt": "Create a food truck with serving window."
   },
   {
     "id": "artistic_vehicle_18",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "biplane",
+    "vehicle_type": "convertible",
     "difficulty": "hard",
-    "prompt": "Create a Green vintage biplane with two wings."
+    "prompt": "Create a convertible car with open top."
   },
   {
     "id": "artistic_vehicle_19",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "kayak",
-    "difficulty": "easy",
-    "prompt": "Create a Green kayak with paddle."
+    "vehicle_type": "jeep",
+    "difficulty": "medium",
+    "prompt": "Create an off-road jeep."
   },
   {
     "id": "artistic_vehicle_20",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "food truck",
+    "vehicle_type": "cruise ship",
     "difficulty": "hard",
-    "prompt": "Create a Orange food truck with serving window."
+    "prompt": "Create a cruise ship with decks."
   },
   {
     "id": "artistic_vehicle_21",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "station wagon",
+    "vehicle_type": "hot air balloon",
     "difficulty": "medium",
-    "prompt": "Create a Green station wagon with extended back."
+    "prompt": "Create a hot air balloon with basket."
   },
   {
     "id": "artistic_vehicle_22",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "delivery van",
+    "vehicle_type": "sedan car",
     "difficulty": "medium",
-    "prompt": "Create a Green delivery van."
+    "prompt": "Create a sedan car with body, 4 wheels, windows."
   },
   {
     "id": "artistic_vehicle_23",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "yacht",
-    "difficulty": "hard",
-    "prompt": "Create a Green luxury yacht."
+    "vehicle_type": "mountain bike",
+    "difficulty": "medium",
+    "prompt": "Create a mountain bicycle with thick tires."
   },
   {
     "id": "artistic_vehicle_24",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "glider",
-    "difficulty": "medium",
-    "prompt": "Create a Chartreuse glider aircraft."
+    "vehicle_type": "commercial airplane",
+    "difficulty": "hard",
+    "prompt": "Create a commercial passenger airplane."
   },
   {
     "id": "artistic_vehicle_25",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "commercial airplane",
+    "vehicle_type": "vintage car",
     "difficulty": "hard",
-    "prompt": "Create a Green commercial passenger airplane."
+    "prompt": "Create a vintage 1950s car."
   },
   {
     "id": "artistic_vehicle_26",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "scooter",
-    "difficulty": "easy",
-    "prompt": "Create a Chartreuse motor scooter."
+    "vehicle_type": "limousine",
+    "difficulty": "hard",
+    "prompt": "Create a long limousine."
   },
   {
     "id": "artistic_vehicle_27",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "dune buggy",
-    "difficulty": "medium",
-    "prompt": "Create a Chartreuse open dune buggy."
+    "vehicle_type": "city bus",
+    "difficulty": "hard",
+    "prompt": "Create a city bus with windows."
   },
   {
     "id": "artistic_vehicle_28",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "taxi cab",
+    "vehicle_type": "minivan",
     "difficulty": "medium",
-    "prompt": "Create a Violet yellow taxi cab."
+    "prompt": "Create a minivan with sliding doors."
   },
   {
     "id": "artistic_vehicle_29",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "speedboat",
+    "vehicle_type": "motorcycle",
     "difficulty": "medium",
-    "prompt": "Create a Blue speedboat."
+    "prompt": "Create a motorcycle with engine."
   },
   {
     "id": "artistic_vehicle_30",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "pickup truck",
-    "difficulty": "medium",
-    "prompt": "Create a Rose pickup truck with cargo bed."
+    "vehicle_type": "scooter",
+    "difficulty": "easy",
+    "prompt": "Create a motor scooter."
   },
   {
     "id": "artistic_vehicle_31",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "tricycle",
-    "difficulty": "easy",
-    "prompt": "Create a White child's tricycle."
+    "vehicle_type": "submarine",
+    "difficulty": "medium",
+    "prompt": "Create a submarine with periscope."
   },
   {
     "id": "artistic_vehicle_32",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "police car",
-    "difficulty": "medium",
-    "prompt": "Create a Copper police car with lights."
+    "vehicle_type": "unicycle",
+    "difficulty": "easy",
+    "prompt": "Create a unicycle."
   },
   {
     "id": "artistic_vehicle_33",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "mountain bike",
-    "difficulty": "medium",
-    "prompt": "Create a Black mountain bicycle with thick tires."
+    "vehicle_type": "fire truck",
+    "difficulty": "hard",
+    "prompt": "Create a fire truck with ladder."
   },
   {
     "id": "artistic_vehicle_34",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "helicopter",
-    "difficulty": "hard",
-    "prompt": "Create a Red helicopter with rotor blades."
+    "vehicle_type": "tricycle",
+    "difficulty": "easy",
+    "prompt": "Create a child's tricycle."
   },
   {
     "id": "artistic_vehicle_35",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "sedan car",
+    "vehicle_type": "police car",
     "difficulty": "medium",
-    "prompt": "Create a Yellow sedan car with body, 4 wheels, windows."
+    "prompt": "Create a police car with lights."
   },
   {
     "id": "artistic_vehicle_36",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "fire truck",
-    "difficulty": "hard",
-    "prompt": "Create a Green fire truck with ladder."
+    "vehicle_type": "ambulance",
+    "difficulty": "medium",
+    "prompt": "Create an ambulance with cross."
   },
   {
     "id": "artistic_vehicle_37",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "hot air balloon",
-    "difficulty": "medium",
-    "prompt": "Create a Black hot air balloon with basket."
+    "vehicle_type": "kayak",
+    "difficulty": "easy",
+    "prompt": "Create a kayak with paddle."
   },
   {
     "id": "artistic_vehicle_38",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "convertible",
-    "difficulty": "hard",
-    "prompt": "Create a Copper convertible car with open top."
+    "vehicle_type": "taxi cab",
+    "difficulty": "medium",
+    "prompt": "Create a yellow taxi cab."
   },
   {
     "id": "artistic_vehicle_39",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "SUV",
+    "vehicle_type": "ice cream truck",
     "difficulty": "medium",
-    "prompt": "Create a Violet SUV with tall body and 4 wheels."
+    "prompt": "Create an ice cream truck."
   },
   {
     "id": "artistic_vehicle_40",
     "category": "artistic_composition",
     "subcategory": "vehicles",
-    "vehicle_type": "sailboat",
-    "difficulty": "hard",
-    "prompt": "Create a Rose sailboat with mast and sail."
+    "vehicle_type": "speedboat",
+    "difficulty": "medium",
+    "prompt": "Create a speedboat."
   },
   {
     "id": "artistic_housing_1",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "houseboat",
+    "structure_type": "museum",
     "difficulty": "hard",
-    "prompt": "Build a Blue houseboat."
+    "prompt": "Build a modern museum building."
   },
   {
     "id": "artistic_housing_2",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "hospital",
-    "difficulty": "hard",
-    "prompt": "Build a Yellow hospital building with H sign."
+    "structure_type": "pyramid",
+    "difficulty": "medium",
+    "prompt": "Build an Egyptian-style pyramid."
   },
   {
     "id": "artistic_housing_3",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "restaurant",
+    "structure_type": "school",
     "difficulty": "medium",
-    "prompt": "Build a restaurant building made of Stone 1."
+    "prompt": "Build a school building with flagpole."
   },
   {
     "id": "artistic_housing_4",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "gas station",
+    "structure_type": "mobile home",
     "difficulty": "medium",
-    "prompt": "Build a gas station with pumps made of Gravel."
+    "prompt": "Build a mobile home trailer."
   },
   {
     "id": "artistic_housing_5",
@@ -4822,615 +4822,615 @@
     "subcategory": "housing_and_buildings",
     "structure_type": "bungalow",
     "difficulty": "easy",
-    "prompt": "Build a single-story bungalow made of Stone 1."
+    "prompt": "Build a single-story bungalow."
   },
   {
     "id": "artistic_housing_6",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "treehouse",
+    "structure_type": "viking longhouse",
     "difficulty": "hard",
-    "prompt": "Build a treehouse with ladder made of Aluminium Foil."
+    "prompt": "Build a Viking longhouse."
   },
   {
     "id": "artistic_housing_7",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "castle",
+    "structure_type": "apartment building",
     "difficulty": "hard",
-    "prompt": "Build a medieval castle with towers and walls made of Gravel."
+    "prompt": "Build a modern apartment building."
   },
   {
     "id": "artistic_housing_8",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "temple",
-    "difficulty": "hard",
-    "prompt": "Build a Orange ancient temple with columns."
+    "structure_type": "gas station",
+    "difficulty": "medium",
+    "prompt": "Build a gas station with pumps."
   },
   {
     "id": "artistic_housing_9",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "cabin",
-    "difficulty": "medium",
-    "prompt": "Build a Teal wooden cabin."
+    "structure_type": "villa",
+    "difficulty": "hard",
+    "prompt": "Build a Mediterranean villa."
   },
   {
     "id": "artistic_housing_10",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "palace",
+    "structure_type": "pagoda",
     "difficulty": "hard",
-    "prompt": "Build a Orange grand palace with columns."
+    "prompt": "Build an Asian pagoda with multiple tiers."
   },
   {
     "id": "artistic_housing_11",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "shed",
-    "difficulty": "easy",
-    "prompt": "Build a Red storage shed."
+    "structure_type": "castle",
+    "difficulty": "hard",
+    "prompt": "Build a medieval castle with towers and walls."
   },
   {
     "id": "artistic_housing_12",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "family house",
+    "structure_type": "water tower",
     "difficulty": "medium",
-    "prompt": "Build a Orange simple house with walls, roof, door, and windows."
+    "prompt": "Build a water tower."
   },
   {
     "id": "artistic_housing_13",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "water tower",
+    "structure_type": "cabin",
     "difficulty": "medium",
-    "prompt": "Build a water tower made of Gravel."
+    "prompt": "Build a wooden cabin."
   },
   {
     "id": "artistic_housing_14",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "grain silo",
-    "difficulty": "medium",
-    "prompt": "Build a grain silo made of Red Tile."
+    "structure_type": "shopping mall",
+    "difficulty": "hard",
+    "prompt": "Build a shopping mall."
   },
   {
     "id": "artistic_housing_15",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "farmhouse",
-    "difficulty": "medium",
-    "prompt": "Build a Black farmhouse with porch."
+    "structure_type": "mosque",
+    "difficulty": "hard",
+    "prompt": "Build a mosque with dome and minaret."
   },
   {
     "id": "artistic_housing_16",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "office building",
+    "structure_type": "palace",
     "difficulty": "hard",
-    "prompt": "Build a office building with glass windows made of Stone 3."
+    "prompt": "Build a grand palace with columns."
   },
   {
     "id": "artistic_housing_17",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "viking longhouse",
+    "structure_type": "skyscraper",
     "difficulty": "hard",
-    "prompt": "Build a Copper Viking longhouse."
+    "prompt": "Build a modern skyscraper."
   },
   {
     "id": "artistic_housing_18",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "townhouse",
-    "difficulty": "medium",
-    "prompt": "Build a row townhouse made of Copper."
+    "structure_type": "mansion",
+    "difficulty": "hard",
+    "prompt": "Build a large mansion with multiple floors."
   },
   {
     "id": "artistic_housing_19",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "skyscraper",
+    "structure_type": "office building",
     "difficulty": "hard",
-    "prompt": "Build a Green modern skyscraper."
+    "prompt": "Build an office building with glass windows."
   },
   {
     "id": "artistic_housing_20",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "greenhouse",
-    "difficulty": "medium",
-    "prompt": "Build a greenhouse with glass panels made of Green Tile."
+    "structure_type": "church",
+    "difficulty": "hard",
+    "prompt": "Build a church with steeple and cross."
   },
   {
     "id": "artistic_housing_21",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "apartment building",
-    "difficulty": "hard",
-    "prompt": "Build a Teal modern apartment building."
+    "structure_type": "barn",
+    "difficulty": "medium",
+    "prompt": "Build a red barn with doors."
   },
   {
     "id": "artistic_housing_22",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "barn",
+    "structure_type": "townhouse",
     "difficulty": "medium",
-    "prompt": "Build a Rose red barn with doors."
+    "prompt": "Build a row townhouse."
   },
   {
     "id": "artistic_housing_23",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "church",
-    "difficulty": "hard",
-    "prompt": "Build a Blue church with steeple and cross."
+    "structure_type": "medieval tower",
+    "difficulty": "medium",
+    "prompt": "Build a medieval stone tower."
   },
   {
     "id": "artistic_housing_24",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "lighthouse",
-    "difficulty": "hard",
-    "prompt": "Build a Black lighthouse with light chamber."
+    "structure_type": "library",
+    "difficulty": "medium",
+    "prompt": "Build a library with columns."
   },
   {
     "id": "artistic_housing_25",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "pyramid",
-    "difficulty": "medium",
-    "prompt": "Build a Egyptian-style pyramid made of Sand."
+    "structure_type": "shed",
+    "difficulty": "easy",
+    "prompt": "Build a storage shed."
   },
   {
     "id": "artistic_housing_26",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "pagoda",
+    "structure_type": "stadium",
     "difficulty": "hard",
-    "prompt": "Build a Black Asian pagoda with multiple tiers."
+    "prompt": "Build a sports stadium."
   },
   {
     "id": "artistic_housing_27",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "villa",
-    "difficulty": "hard",
-    "prompt": "Build a Orange Mediterranean villa."
+    "structure_type": "grain silo",
+    "difficulty": "medium",
+    "prompt": "Build a grain silo."
   },
   {
     "id": "artistic_housing_28",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "shopping mall",
+    "structure_type": "houseboat",
     "difficulty": "hard",
-    "prompt": "Build a Copper shopping mall."
+    "prompt": "Build a houseboat."
   },
   {
     "id": "artistic_housing_29",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "windmill",
+    "structure_type": "temple",
     "difficulty": "hard",
-    "prompt": "Build a windmill with rotating blades made of Sand."
+    "prompt": "Build an ancient temple with columns."
   },
   {
     "id": "artistic_housing_30",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "stadium",
-    "difficulty": "hard",
-    "prompt": "Build a Copper sports stadium."
+    "structure_type": "restaurant",
+    "difficulty": "medium",
+    "prompt": "Build a restaurant building."
   },
   {
     "id": "artistic_housing_31",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "mobile home",
-    "difficulty": "medium",
-    "prompt": "Build a mobile home trailer made of Copper."
+    "structure_type": "treehouse",
+    "difficulty": "hard",
+    "prompt": "Build a treehouse with ladder."
   },
   {
     "id": "artistic_housing_32",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "well",
+    "structure_type": "cottage",
     "difficulty": "medium",
-    "prompt": "Build a White stone well with roof."
+    "prompt": "Build a small cottage with thatched roof."
   },
   {
     "id": "artistic_housing_33",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "roman colosseum",
+    "structure_type": "lighthouse",
     "difficulty": "hard",
-    "prompt": "Build a Roman colosseum ruins made of Stone 3."
+    "prompt": "Build a lighthouse with light chamber."
   },
   {
     "id": "artistic_housing_34",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "library",
-    "difficulty": "medium",
-    "prompt": "Build a library with columns made of Pavement."
+    "structure_type": "roman colosseum",
+    "difficulty": "hard",
+    "prompt": "Build a Roman colosseum ruins."
   },
   {
     "id": "artistic_housing_35",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "mansion",
+    "structure_type": "hospital",
     "difficulty": "hard",
-    "prompt": "Build a Yellow large mansion with multiple floors."
+    "prompt": "Build a hospital building with H sign."
   },
   {
     "id": "artistic_housing_36",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "school",
+    "structure_type": "well",
     "difficulty": "medium",
-    "prompt": "Build a school building with flagpole made of Stone 1."
+    "prompt": "Build a stone well with roof."
   },
   {
     "id": "artistic_housing_37",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "mosque",
-    "difficulty": "hard",
-    "prompt": "Build a mosque with dome and minaret made of Brick Red."
+    "structure_type": "family house",
+    "difficulty": "medium",
+    "prompt": "Build a simple house with walls, roof, door, and windows."
   },
   {
     "id": "artistic_housing_38",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "medieval tower",
-    "difficulty": "medium",
-    "prompt": "Build a medieval stone tower made of Brick."
+    "structure_type": "windmill",
+    "difficulty": "hard",
+    "prompt": "Build a windmill with rotating blades."
   },
   {
     "id": "artistic_housing_39",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "museum",
-    "difficulty": "hard",
-    "prompt": "Build a Teal modern museum building."
+    "structure_type": "greenhouse",
+    "difficulty": "medium",
+    "prompt": "Build a greenhouse with glass panels."
   },
   {
     "id": "artistic_housing_40",
     "category": "artistic_composition",
     "subcategory": "housing_and_buildings",
-    "structure_type": "cottage",
+    "structure_type": "farmhouse",
     "difficulty": "medium",
-    "prompt": "Build a small cottage with thatched roof made of Stone 1."
+    "prompt": "Build a farmhouse with porch."
   },
   {
     "id": "artistic_natural_1",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "palm tree",
+    "form_type": "venus flytrap",
     "difficulty": "hard",
-    "prompt": "Create a green palm tree with fronds."
+    "prompt": "Create a venus flytrap carnivorous plant."
   },
   {
     "id": "artistic_natural_2",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "rose",
-    "difficulty": "hard",
-    "prompt": "Create a red rose flower with petals."
+    "form_type": "toadstool",
+    "difficulty": "medium",
+    "prompt": "Create a red toadstool with spots."
   },
   {
     "id": "artistic_natural_3",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "mushroom",
-    "difficulty": "easy",
-    "prompt": "Create a white mushroom with cap and stem."
+    "form_type": "tulip",
+    "difficulty": "medium",
+    "prompt": "Create a tulip with cup-shaped flower."
   },
   {
     "id": "artistic_natural_4",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "planet",
+    "form_type": "fern",
     "difficulty": "medium",
-    "prompt": "Create a yellow planet with rings (Saturn-like)."
+    "prompt": "Create a fern with fronds."
   },
   {
     "id": "artistic_natural_5",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "bamboo grove",
-    "difficulty": "medium",
-    "prompt": "Create a green cluster of bamboo stalks."
+    "form_type": "snowflake",
+    "difficulty": "hard",
+    "prompt": "Create a snowflake pattern."
   },
   {
     "id": "artistic_natural_6",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "snowflake",
-    "difficulty": "hard",
-    "prompt": "Create a white snowflake pattern."
+    "form_type": "pine tree",
+    "difficulty": "medium",
+    "prompt": "Create a pine/evergreen tree with conical shape."
   },
   {
     "id": "artistic_natural_7",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "crescent moon",
+    "form_type": "succulent",
     "difficulty": "easy",
-    "prompt": "Create a yellow crescent moon."
+    "prompt": "Create a succulent plant."
   },
   {
     "id": "artistic_natural_8",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "sunflower",
-    "difficulty": "medium",
-    "prompt": "Create a yellow sunflower with large head."
+    "form_type": "rose",
+    "difficulty": "hard",
+    "prompt": "Create a rose flower with petals."
   },
   {
     "id": "artistic_natural_9",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "willow tree",
-    "difficulty": "hard",
-    "prompt": "Create a green weeping willow tree."
+    "form_type": "crescent moon",
+    "difficulty": "easy",
+    "prompt": "Create a crescent moon."
   },
   {
     "id": "artistic_natural_10",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "daisy",
+    "form_type": "cloud",
     "difficulty": "easy",
-    "prompt": "Create a yellow daisy with white petals."
+    "prompt": "Create a fluffy cloud."
   },
   {
     "id": "artistic_natural_11",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "cloud",
-    "difficulty": "easy",
-    "prompt": "Create a white fluffy cloud."
+    "form_type": "volcano",
+    "difficulty": "medium",
+    "prompt": "Create a volcano with crater."
   },
   {
     "id": "artistic_natural_12",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "boulder",
-    "difficulty": "easy",
-    "prompt": "Create a gray large boulder."
+    "form_type": "mountain peak",
+    "difficulty": "medium",
+    "prompt": "Create a mountain with snow cap."
   },
   {
     "id": "artistic_natural_13",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "venus flytrap",
-    "difficulty": "hard",
-    "prompt": "Create a green venus flytrap carnivorous plant."
+    "form_type": "lily",
+    "difficulty": "medium",
+    "prompt": "Create a lily flower."
   },
   {
     "id": "artistic_natural_14",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "seaweed",
+    "form_type": "cave entrance",
     "difficulty": "medium",
-    "prompt": "Create a brown underwater seaweed."
+    "prompt": "Create a cave entrance in rock."
   },
   {
     "id": "artistic_natural_15",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "lily",
-    "difficulty": "medium",
-    "prompt": "Create a pink lily flower."
+    "form_type": "cherry blossom tree",
+    "difficulty": "hard",
+    "prompt": "Create a cherry blossom tree with pink flowers."
   },
   {
     "id": "artistic_natural_16",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "cliff face",
-    "difficulty": "medium",
-    "prompt": "Create a gray rocky cliff face."
+    "form_type": "canyon",
+    "difficulty": "hard",
+    "prompt": "Create a deep canyon with layers."
   },
   {
     "id": "artistic_natural_17",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "fern",
-    "difficulty": "medium",
-    "prompt": "Create a green fern with fronds."
+    "form_type": "sun",
+    "difficulty": "easy",
+    "prompt": "Create a sun with rays."
   },
   {
     "id": "artistic_natural_18",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "birch tree",
-    "difficulty": "medium",
-    "prompt": "Create a green birch tree with white bark."
+    "form_type": "bonsai tree",
+    "difficulty": "hard",
+    "prompt": "Create a miniature bonsai tree."
   },
   {
     "id": "artistic_natural_19",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "waterfall",
-    "difficulty": "hard",
-    "prompt": "Create a white cascading waterfall."
+    "form_type": "maple tree",
+    "difficulty": "medium",
+    "prompt": "Create a maple tree with distinctive leaves."
   },
   {
     "id": "artistic_natural_20",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "cherry blossom tree",
-    "difficulty": "hard",
-    "prompt": "Create a pink cherry blossom tree with pink flowers."
+    "form_type": "sunflower",
+    "difficulty": "medium",
+    "prompt": "Create a sunflower with large head."
   },
   {
     "id": "artistic_natural_21",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "maple tree",
+    "form_type": "cliff face",
     "difficulty": "medium",
-    "prompt": "Create a red maple tree with distinctive leaves."
+    "prompt": "Create a rocky cliff face."
   },
   {
     "id": "artistic_natural_22",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "oak tree",
-    "difficulty": "medium",
-    "prompt": "Create a brown oak tree with broad canopy."
+    "form_type": "palm tree",
+    "difficulty": "hard",
+    "prompt": "Create a palm tree with fronds."
   },
   {
     "id": "artistic_natural_23",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "baobab tree",
+    "form_type": "willow tree",
     "difficulty": "hard",
-    "prompt": "Create a green baobab tree with thick trunk."
+    "prompt": "Create a weeping willow tree."
   },
   {
     "id": "artistic_natural_24",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "cactus",
+    "form_type": "rainbow",
     "difficulty": "medium",
-    "prompt": "Create a green cactus with spines."
+    "prompt": "Create a rainbow arc."
   },
   {
     "id": "artistic_natural_25",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "mountain peak",
-    "difficulty": "medium",
-    "prompt": "Create a white mountain with snow cap."
+    "form_type": "waterfall",
+    "difficulty": "hard",
+    "prompt": "Create a cascading waterfall."
   },
   {
     "id": "artistic_natural_26",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "bonsai tree",
-    "difficulty": "hard",
-    "prompt": "Create a green miniature bonsai tree."
+    "form_type": "bamboo grove",
+    "difficulty": "medium",
+    "prompt": "Create a cluster of bamboo stalks."
   },
   {
     "id": "artistic_natural_27",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "cave entrance",
+    "form_type": "cactus",
     "difficulty": "medium",
-    "prompt": "Create a gray cave entrance in rock."
+    "prompt": "Create a cactus with spines."
   },
   {
     "id": "artistic_natural_28",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "orchid",
-    "difficulty": "hard",
-    "prompt": "Create a pink exotic orchid."
+    "form_type": "boulder",
+    "difficulty": "easy",
+    "prompt": "Create a large boulder."
   },
   {
     "id": "artistic_natural_29",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "dandelion",
+    "form_type": "oak tree",
     "difficulty": "medium",
-    "prompt": "Create a white dandelion with seed head."
+    "prompt": "Create an oak tree with broad canopy."
   },
   {
     "id": "artistic_natural_30",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "lotus",
-    "difficulty": "hard",
-    "prompt": "Create a white lotus flower on water."
+    "form_type": "birch tree",
+    "difficulty": "medium",
+    "prompt": "Create a birch tree with white bark."
   },
   {
     "id": "artistic_natural_31",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "volcano",
-    "difficulty": "medium",
-    "prompt": "Create a red volcano with crater."
+    "form_type": "lotus",
+    "difficulty": "hard",
+    "prompt": "Create a lotus flower on water."
   },
   {
     "id": "artistic_natural_32",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "tulip",
+    "form_type": "comet",
     "difficulty": "medium",
-    "prompt": "Create a red tulip with cup-shaped flower."
+    "prompt": "Create a comet with tail."
   },
   {
     "id": "artistic_natural_33",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "comet",
-    "difficulty": "medium",
-    "prompt": "Create a blue comet with tail."
+    "form_type": "orchid",
+    "difficulty": "hard",
+    "prompt": "Create an exotic orchid."
   },
   {
     "id": "artistic_natural_34",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "pine tree",
+    "form_type": "dandelion",
     "difficulty": "medium",
-    "prompt": "Create a green pine/evergreen tree with conical shape."
+    "prompt": "Create a dandelion with seed head."
   },
   {
     "id": "artistic_natural_35",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "canyon",
-    "difficulty": "hard",
-    "prompt": "Create a orange deep canyon with layers."
+    "form_type": "planet",
+    "difficulty": "medium",
+    "prompt": "Create a planet with rings (Saturn-like)."
   },
   {
     "id": "artistic_natural_36",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "geyser",
-    "difficulty": "hard",
-    "prompt": "Create a blue erupting geyser."
+    "form_type": "daisy",
+    "difficulty": "easy",
+    "prompt": "Create a daisy with white petals."
   },
   {
     "id": "artistic_natural_37",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "toadstool",
+    "form_type": "seaweed",
     "difficulty": "medium",
-    "prompt": "Create a red red toadstool with spots."
+    "prompt": "Create an underwater seaweed."
   },
   {
     "id": "artistic_natural_38",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "succulent",
-    "difficulty": "easy",
-    "prompt": "Create a green succulent plant."
+    "form_type": "baobab tree",
+    "difficulty": "hard",
+    "prompt": "Create a baobab tree with thick trunk."
   },
   {
     "id": "artistic_natural_39",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "rainbow",
-    "difficulty": "medium",
-    "prompt": "Create a purple rainbow arc."
+    "form_type": "geyser",
+    "difficulty": "hard",
+    "prompt": "Create an erupting geyser."
   },
   {
     "id": "artistic_natural_40",
     "category": "artistic_composition",
     "subcategory": "natural_forms",
-    "form_type": "sun",
+    "form_type": "mushroom",
     "difficulty": "easy",
-    "prompt": "Create a orange sun with rays."
+    "prompt": "Create a mushroom with cap and stem."
   },
   {
     "id": "artistic_fruit_1",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "strawberry",
+    "fruit_type": "mango",
     "difficulty": "medium",
-    "prompt": "Create a red strawberry with seeds."
+    "prompt": "Create a mango."
   },
   {
     "id": "artistic_fruit_2",
@@ -5438,441 +5438,333 @@
     "subcategory": "fruits",
     "fruit_type": "pineapple",
     "difficulty": "hard",
-    "prompt": "Create a yellow pineapple with spiky crown."
+    "prompt": "Create a pineapple with spiky crown."
   },
   {
     "id": "artistic_fruit_3",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "blackberry",
+    "fruit_type": "watermelon slice",
     "difficulty": "medium",
-    "prompt": "Create a purple blackberry."
+    "prompt": "Create a watermelon wedge."
   },
   {
     "id": "artistic_fruit_4",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "pomegranate",
-    "difficulty": "hard",
-    "prompt": "Create a red pomegranate with seeds."
+    "fruit_type": "apricot",
+    "difficulty": "easy",
+    "prompt": "Create an apricot."
   },
   {
     "id": "artistic_fruit_5",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "peach",
+    "fruit_type": "fig",
     "difficulty": "medium",
-    "prompt": "Create a orange fuzzy peach."
+    "prompt": "Create a fig with teardrop shape."
   },
   {
     "id": "artistic_fruit_6",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "dragonfruit",
+    "fruit_type": "grape bunch",
     "difficulty": "hard",
-    "prompt": "Create a pink dragonfruit with scales."
+    "prompt": "Create a bunch of grapes."
   },
   {
     "id": "artistic_fruit_7",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "cantaloupe",
+    "fruit_type": "coconut",
     "difficulty": "medium",
-    "prompt": "Create a orange cantaloupe with netted skin."
+    "prompt": "Create a brown hairy coconut."
   },
   {
     "id": "artistic_fruit_8",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "coconut",
-    "difficulty": "medium",
-    "prompt": "Create a brown brown hairy coconut."
+    "fruit_type": "lime",
+    "difficulty": "easy",
+    "prompt": "Create a small lime."
   },
   {
     "id": "artistic_fruit_9",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "banana",
-    "difficulty": "easy",
-    "prompt": "Create a yellow curved banana."
+    "fruit_type": "passion fruit",
+    "difficulty": "medium",
+    "prompt": "Create a passion fruit."
   },
   {
     "id": "artistic_fruit_10",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "lemon",
+    "fruit_type": "apple",
     "difficulty": "easy",
-    "prompt": "Create a yellow oval lemon."
+    "prompt": "Create a round apple."
   },
   {
     "id": "artistic_fruit_11",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "papaya",
+    "fruit_type": "raspberry",
     "difficulty": "medium",
-    "prompt": "Create a orange papaya."
+    "prompt": "Create a raspberry with bumpy texture."
   },
   {
     "id": "artistic_fruit_12",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "honeydew",
+    "fruit_type": "papaya",
     "difficulty": "medium",
-    "prompt": "Create a green honeydew melon."
+    "prompt": "Create a papaya."
   },
   {
     "id": "artistic_fruit_13",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "orange",
-    "difficulty": "easy",
-    "prompt": "Create a orange round orange."
+    "fruit_type": "pomegranate",
+    "difficulty": "hard",
+    "prompt": "Create a pomegranate with seeds."
   },
   {
     "id": "artistic_fruit_14",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "grape bunch",
-    "difficulty": "hard",
-    "prompt": "Create a purple bunch of grapes."
+    "fruit_type": "banana",
+    "difficulty": "easy",
+    "prompt": "Create a curved banana."
   },
   {
     "id": "artistic_fruit_15",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "nectarine",
+    "fruit_type": "honeydew",
     "difficulty": "medium",
-    "prompt": "Create a orange nectarine."
+    "prompt": "Create a honeydew melon."
   },
   {
     "id": "artistic_fruit_16",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "starfruit",
-    "difficulty": "medium",
-    "prompt": "Create a realistic yellow star-shaped starfruit."
+    "fruit_type": "orange",
+    "difficulty": "easy",
+    "prompt": "Create a realistic round orange."
   },
   {
     "id": "artistic_fruit_17",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "watermelon slice",
-    "difficulty": "medium",
-    "prompt": "Create a realistic red watermelon wedge."
+    "fruit_type": "kiwi",
+    "difficulty": "easy",
+    "prompt": "Create a realistic fuzzy kiwi."
   },
   {
     "id": "artistic_fruit_18",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "pear",
-    "difficulty": "easy",
-    "prompt": "Create a realistic yellow pear with narrow top."
+    "fruit_type": "dragonfruit",
+    "difficulty": "hard",
+    "prompt": "Create a realistic dragonfruit with scales."
   },
   {
     "id": "artistic_fruit_19",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "lime",
+    "fruit_type": "lemon",
     "difficulty": "easy",
-    "prompt": "Create a realistic green small lime."
+    "prompt": "Create a realistic oval lemon."
   },
   {
     "id": "artistic_fruit_20",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "apricot",
-    "difficulty": "easy",
-    "prompt": "Create a realistic orange apricot."
+    "fruit_type": "nectarine",
+    "difficulty": "medium",
+    "prompt": "Create a realistic nectarine."
   },
   {
     "id": "artistic_fruit_21",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "avocado",
+    "fruit_type": "starfruit",
     "difficulty": "medium",
-    "prompt": "Create a realistic green avocado with pit."
+    "prompt": "Create a realistic star-shaped starfruit."
   },
   {
     "id": "artistic_fruit_22",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "raspberry",
+    "fruit_type": "blackberry",
     "difficulty": "medium",
-    "prompt": "Create a realistic pink raspberry with bumpy texture."
+    "prompt": "Create a realistic blackberry."
   },
   {
     "id": "artistic_fruit_23",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "mango",
-    "difficulty": "medium",
-    "prompt": "Create a realistic orange mango."
+    "fruit_type": "plum",
+    "difficulty": "easy",
+    "prompt": "Create a realistic small plum."
   },
   {
     "id": "artistic_fruit_24",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "blueberry",
+    "fruit_type": "pear",
     "difficulty": "easy",
-    "prompt": "Create a realistic blue tiny blueberry."
+    "prompt": "Create a realistic pear with narrow top."
   },
   {
     "id": "artistic_fruit_25",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "cherry",
-    "difficulty": "easy",
-    "prompt": "Create a realistic red cherry pair with stems."
+    "fruit_type": "avocado",
+    "difficulty": "medium",
+    "prompt": "Create a realistic avocado with pit."
   },
   {
     "id": "artistic_fruit_26",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "kiwi",
-    "difficulty": "easy",
-    "prompt": "Create a realistic green fuzzy kiwi."
+    "fruit_type": "peach",
+    "difficulty": "medium",
+    "prompt": "Create a realistic fuzzy peach."
   },
   {
     "id": "artistic_fruit_27",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "fig",
-    "difficulty": "medium",
-    "prompt": "Create a realistic brown fig with teardrop shape."
+    "fruit_type": "blueberry",
+    "difficulty": "easy",
+    "prompt": "Create a realistic tiny blueberry."
   },
   {
     "id": "artistic_fruit_28",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "passion fruit",
-    "difficulty": "medium",
-    "prompt": "Create a realistic purple passion fruit."
+    "fruit_type": "cherry",
+    "difficulty": "easy",
+    "prompt": "Create a realistic cherry pair with stems."
   },
   {
     "id": "artistic_fruit_29",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "apple",
-    "difficulty": "easy",
-    "prompt": "Create a realistic red round apple."
+    "fruit_type": "cantaloupe",
+    "difficulty": "medium",
+    "prompt": "Create a realistic cantaloupe with netted skin."
   },
   {
     "id": "artistic_fruit_30",
     "category": "artistic_composition",
     "subcategory": "fruits",
-    "fruit_type": "plum",
-    "difficulty": "easy",
-    "prompt": "Create a realistic purple small plum."
+    "fruit_type": "strawberry",
+    "difficulty": "medium",
+    "prompt": "Create a realistic strawberry with seeds."
   },
   {
     "id": "artistic_writing_words_1",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Greek",
-    "word": "\u0393\u0395\u0399\u0391",
+    "script": "Latin",
+    "word": "DREAM",
     "difficulty": "medium",
-    "prompt": "Create the word '\u0393\u0395\u0399\u0391' (Hello) in Greek script using Orange color."
+    "prompt": "Create the word 'DREAM' in Latin script using Chartreuse color."
   },
   {
     "id": "artistic_writing_words_2",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Greek",
-    "word": "\u039a\u039f\u03a3\u039c\u039f\u03a3",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u039a\u039f\u03a3\u039c\u039f\u03a3' (World) in Greek script using Red color."
+    "script": "Latin",
+    "word": "CODE",
+    "difficulty": "easy",
+    "prompt": "Create the word 'CODE' in Latin script using Green color."
   },
   {
     "id": "artistic_writing_words_3",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Thai",
-    "word": "\u0e23\u0e31\u0e01",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0e23\u0e31\u0e01' (Love) in Thai script using White color."
+    "script": "Cyrillic",
+    "word": "\u041c\u0418\u0420",
+    "difficulty": "medium",
+    "prompt": "Create the word '\u041c\u0418\u0420' (World/Peace) in Cyrillic script using Red color."
   },
   {
     "id": "artistic_writing_words_4",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Thai",
-    "word": "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35' (Hello) in Thai script using Rose color."
+    "script": "Arabic",
+    "word": "\u062d\u0628",
+    "difficulty": "medium",
+    "prompt": "Create the word '\u062d\u0628' (Love) in Arabic script using Teal color."
   },
   {
     "id": "artistic_writing_words_5",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "BLOCK",
+    "script": "Japanese",
+    "word": "\u307b\u3057",
     "difficulty": "medium",
-    "prompt": "Create the word 'BLOCK' in Latin script using Blue color."
+    "prompt": "Create the Japanese Hiragana '\u307b\u3057' (Star) using Orange color."
   },
   {
     "id": "artistic_writing_words_6",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Cyrillic",
-    "word": "\u0417\u0412\u0415\u0417\u0414\u0410",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0417\u0412\u0415\u0417\u0414\u0410' (Star) in Cyrillic script using Chartreuse color."
+    "script": "Thai",
+    "word": "\u0e14\u0e32\u0e27",
+    "difficulty": "medium",
+    "prompt": "Create the word '\u0e14\u0e32\u0e27' (Star) in Thai script using Green color."
   },
   {
     "id": "artistic_writing_words_7",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "GAME",
-    "difficulty": "easy",
-    "prompt": "Create the word 'GAME' in Latin script using White color."
+    "script": "Chinese",
+    "word": "\u5149",
+    "difficulty": "medium",
+    "prompt": "Create the Chinese character '\u5149' (Light) using Rose color."
   },
   {
     "id": "artistic_writing_words_8",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Japanese",
-    "word": "\u305d\u3089",
-    "difficulty": "medium",
-    "prompt": "Create the Japanese Hiragana '\u305d\u3089' (Sky) using Black color."
+    "script": "Korean",
+    "word": "\uc0ac\ub791",
+    "difficulty": "hard",
+    "prompt": "Create the Korean Hangul '\uc0ac\ub791' (Love) using Black color."
   },
   {
     "id": "artistic_writing_words_9",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "LOVE",
-    "difficulty": "easy",
-    "prompt": "Create the word 'LOVE' in Latin script using Yellow color."
+    "script": "Greek",
+    "word": "\u039f\u039d\u0395\u0399\u03a1\u039f",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u039f\u039d\u0395\u0399\u03a1\u039f' (Dream) in Greek script using Yellow color."
   },
   {
     "id": "artistic_writing_words_10",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Cyrillic",
-    "word": "\u041b\u042e\u0411\u041e\u0412\u042c",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u041b\u042e\u0411\u041e\u0412\u042c' (Love) in Cyrillic script using Blue color."
+    "script": "Latin",
+    "word": "CUBE",
+    "difficulty": "easy",
+    "prompt": "Create the word 'CUBE' in Latin script using Red color."
   },
   {
     "id": "artistic_writing_words_11",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Japanese",
-    "word": "\u307b\u3057",
-    "difficulty": "medium",
-    "prompt": "Create the Japanese Hiragana '\u307b\u3057' (Star) using Black color."
-  },
-  {
-    "id": "artistic_writing_words_12",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Hebrew",
-    "word": "\u05db\u05d5\u05db\u05d1",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u05db\u05d5\u05db\u05d1' (Star) in Hebrew script using Yellow color."
-  },
-  {
-    "id": "artistic_writing_words_13",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Korean",
-    "word": "\ubcc4",
-    "difficulty": "medium",
-    "prompt": "Create the Korean Hangul '\ubcc4' (Star) using Red color."
-  },
-  {
-    "id": "artistic_writing_words_14",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Chinese",
-    "word": "\u672a\u6765",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese characters '\u672a\u6765' (Future) using Chartreuse color."
-  },
-  {
-    "id": "artistic_writing_words_15",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
     "script": "Devanagari",
     "word": "\u0915\u0932\u093e",
     "difficulty": "medium",
-    "prompt": "Create the word '\u0915\u0932\u093e' (Art) in Devanagari script using Rose color."
+    "prompt": "Create the word '\u0915\u0932\u093e' (Art) in Devanagari script using Chartreuse color."
   },
   {
-    "id": "artistic_writing_words_16",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Arabic",
-    "word": "\u0633\u0644\u0627\u0645",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0633\u0644\u0627\u0645' (Peace) in Arabic script using Black color."
-  },
-  {
-    "id": "artistic_writing_words_17",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Japanese",
-    "word": "\u3055\u304f\u3089",
-    "difficulty": "hard",
-    "prompt": "Create the Japanese Hiragana '\u3055\u304f\u3089' (Cherry Blossom) using Copper color."
-  },
-  {
-    "id": "artistic_writing_words_18",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Arabic",
-    "word": "\u0645\u0631\u062d\u0628\u0627",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0645\u0631\u062d\u0628\u0627' (Hello) in Arabic script using Yellow color."
-  },
-  {
-    "id": "artistic_writing_words_19",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "VOXEL",
-    "difficulty": "medium",
-    "prompt": "Create the word 'VOXEL' in Latin script using Orange color."
-  },
-  {
-    "id": "artistic_writing_words_20",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Korean",
-    "word": "\uafc8",
-    "difficulty": "medium",
-    "prompt": "Create the Korean Hangul '\uafc8' (Dream) using Rose color."
-  },
-  {
-    "id": "artistic_writing_words_21",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Chinese",
-    "word": "\u548c\u5e73",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese characters '\u548c\u5e73' (Peace) using Red color."
-  },
-  {
-    "id": "artistic_writing_words_22",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Cyrillic",
-    "word": "\u041f\u0420\u0418\u0412\u0415\u0422",
-    "difficulty": "medium",
-    "prompt": "Create the word '\u041f\u0420\u0418\u0412\u0415\u0422' (Hello) in Cyrillic script using White color."
-  },
-  {
-    "id": "artistic_writing_words_23",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Emoji",
-    "word": "\ud83c\udf1f",
-    "difficulty": "easy",
-    "prompt": "Create the emoji '\ud83c\udf1f' (Glowing Star) using Yellow color."
-  },
-  {
-    "id": "artistic_writing_words_24",
+    "id": "artistic_writing_words_12",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Chinese",
@@ -5881,61 +5773,187 @@
     "prompt": "Create the Chinese characters '\u68a6\u60f3' (Dream) using Violet color."
   },
   {
-    "id": "artistic_writing_words_25",
+    "id": "artistic_writing_words_13",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Korean",
+    "word": "\uc548\ub155",
+    "difficulty": "hard",
+    "prompt": "Create the Korean Hangul '\uc548\ub155' (Hello) using Red color."
+  },
+  {
+    "id": "artistic_writing_words_14",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Cyrillic",
+    "word": "\u041a\u041e\u0414",
+    "difficulty": "easy",
+    "prompt": "Create the word '\u041a\u041e\u0414' (Code) in Cyrillic script using Green color."
+  },
+  {
+    "id": "artistic_writing_words_15",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Korean",
+    "word": "\ubcc4",
+    "difficulty": "medium",
+    "prompt": "Create the Korean Hangul '\ubcc4' (Star) using Yellow color."
+  },
+  {
+    "id": "artistic_writing_words_16",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Latin",
+    "word": "PIXEL",
+    "difficulty": "medium",
+    "prompt": "Create the word 'PIXEL' in Latin script using Violet color."
+  },
+  {
+    "id": "artistic_writing_words_17",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Latin",
+    "word": "META",
+    "difficulty": "easy",
+    "prompt": "Create the word 'META' in Latin script using Chartreuse color."
+  },
+  {
+    "id": "artistic_writing_words_18",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Latin",
+    "word": "FUTURE",
+    "difficulty": "medium",
+    "prompt": "Create the word 'FUTURE' in Latin script using Red color."
+  },
+  {
+    "id": "artistic_writing_words_19",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Thai",
+    "word": "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35' (Hello) in Thai script using Orange color."
+  },
+  {
+    "id": "artistic_writing_words_20",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Emoji",
+    "word": "\ud83d\ude00\ud83c\udf0d",
+    "difficulty": "medium",
+    "prompt": "Create the emoji sequence '\ud83d\ude00\ud83c\udf0d' (Happy Face + Earth)."
+  },
+  {
+    "id": "artistic_writing_words_21",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Korean",
     "word": "\ud3c9\ud654",
     "difficulty": "hard",
-    "prompt": "Create the Korean Hangul '\ud3c9\ud654' (Peace) using Red color."
+    "prompt": "Create the Korean Hangul '\ud3c9\ud654' (Peace) using Copper color."
   },
   {
-    "id": "artistic_writing_words_26",
+    "id": "artistic_writing_words_22",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Devanagari",
-    "word": "\u0928\u092e\u0938\u094d\u0924\u0947",
+    "word": "\u0936\u093e\u0902\u0924\u093f",
     "difficulty": "hard",
-    "prompt": "Create the word '\u0928\u092e\u0938\u094d\u0924\u0947' (Namaste) in Devanagari script using Chartreuse color."
+    "prompt": "Create the word '\u0936\u093e\u0902\u0924\u093f' (Peace) in Devanagari script using Yellow color."
   },
   {
-    "id": "artistic_writing_words_27",
+    "id": "artistic_writing_words_23",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Latin",
     "word": "WORLD",
     "difficulty": "medium",
-    "prompt": "Create the word 'WORLD' in Latin script using Copper color."
+    "prompt": "Create the word 'WORLD' in Latin script using Red color."
+  },
+  {
+    "id": "artistic_writing_words_24",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Emoji",
+    "word": "\ud83c\udf1f",
+    "difficulty": "easy",
+    "prompt": "Create the emoji '\ud83c\udf1f' (Glowing Star)."
+  },
+  {
+    "id": "artistic_writing_words_25",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Chinese",
+    "word": "\u4f60\u597d",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese characters '\u4f60\u597d' (Hello) using Red color."
+  },
+  {
+    "id": "artistic_writing_words_26",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Korean",
+    "word": "\uafc8",
+    "difficulty": "medium",
+    "prompt": "Create the Korean Hangul '\uafc8' (Dream) using Violet color."
+  },
+  {
+    "id": "artistic_writing_words_27",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Chinese",
+    "word": "\u548c\u5e73",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese characters '\u548c\u5e73' (Peace) using Green color."
   },
   {
     "id": "artistic_writing_words_28",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "DREAM",
-    "difficulty": "medium",
-    "prompt": "Create the word 'DREAM' in Latin script using Blue color."
+    "script": "Chinese",
+    "word": "\u672a\u6765",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese characters '\u672a\u6765' (Future) using Red color."
   },
   {
     "id": "artistic_writing_words_29",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Greek",
-    "word": "\u0391\u03a3\u03a4\u0395\u03a1\u0399",
+    "script": "Hebrew",
+    "word": "\u05db\u05d5\u05db\u05d1",
     "difficulty": "hard",
-    "prompt": "Create the word '\u0391\u03a3\u03a4\u0395\u03a1\u0399' (Star) in Greek script using Black color."
+    "prompt": "Create the word '\u05db\u05d5\u05db\u05d1' (Star) in Hebrew script using Rose color."
   },
   {
     "id": "artistic_writing_words_30",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Hebrew",
-    "word": "\u05d7\u05dc\u05d5\u05dd",
+    "script": "Japanese",
+    "word": "\u3053\u3093\u306b\u3061\u306f",
     "difficulty": "hard",
-    "prompt": "Create the word '\u05d7\u05dc\u05d5\u05dd' (Dream) in Hebrew script using Teal color."
+    "prompt": "Create the Japanese Hiragana '\u3053\u3093\u306b\u3061\u306f' (Hello) using White color."
   },
   {
     "id": "artistic_writing_words_31",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Latin",
+    "word": "PEACE",
+    "difficulty": "medium",
+    "prompt": "Create the word 'PEACE' in Latin script using Yellow color."
+  },
+  {
+    "id": "artistic_writing_words_32",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Greek",
+    "word": "\u0391\u03a3\u03a4\u0395\u03a1\u0399",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u0391\u03a3\u03a4\u0395\u03a1\u0399' (Star) in Greek script using Yellow color."
+  },
+  {
+    "id": "artistic_writing_words_33",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Chinese",
@@ -5944,169 +5962,88 @@
     "prompt": "Create the Chinese characters '\u661f\u661f' (Star) using Copper color."
   },
   {
-    "id": "artistic_writing_words_32",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Emoji",
-    "word": "\ud83d\ude00\ud83c\udf0d",
-    "difficulty": "medium",
-    "prompt": "Create the emoji sequence '\ud83d\ude00\ud83c\udf0d' (Happy Face + Earth) using Yellow color."
-  },
-  {
-    "id": "artistic_writing_words_33",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Devanagari",
-    "word": "\u0936\u093e\u0902\u0924\u093f",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0936\u093e\u0902\u0924\u093f' (Peace) in Devanagari script using White color."
-  },
-  {
     "id": "artistic_writing_words_34",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Chinese",
-    "word": "\u4ee3\u7801",
+    "script": "Arabic",
+    "word": "\u0645\u0631\u062d\u0628\u0627",
     "difficulty": "hard",
-    "prompt": "Create the Chinese characters '\u4ee3\u7801' (Code) using Blue color."
+    "prompt": "Create the word '\u0645\u0631\u062d\u0628\u0627' (Hello) in Arabic script using White color."
   },
   {
     "id": "artistic_writing_words_35",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Thai",
-    "word": "\u0e14\u0e32\u0e27",
-    "difficulty": "medium",
-    "prompt": "Create the word '\u0e14\u0e32\u0e27' (Star) in Thai script using Orange color."
+    "script": "Hebrew",
+    "word": "\u05d0\u05d4\u05d1\u05d4",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u05d0\u05d4\u05d1\u05d4' (Love) in Hebrew script using Red color."
   },
   {
     "id": "artistic_writing_words_36",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Cyrillic",
-    "word": "\u041a\u041e\u0414",
-    "difficulty": "easy",
-    "prompt": "Create the word '\u041a\u041e\u0414' (Code) in Cyrillic script using Blue color."
+    "word": "\u0417\u0412\u0415\u0417\u0414\u0410",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u0417\u0412\u0415\u0417\u0414\u0410' (Star) in Cyrillic script using Rose color."
   },
   {
     "id": "artistic_writing_words_37",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Chinese",
-    "word": "\u5149",
-    "difficulty": "medium",
-    "prompt": "Create the Chinese character '\u5149' (Light) using Violet color."
+    "script": "Greek",
+    "word": "\u039a\u039f\u03a3\u039c\u039f\u03a3",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u039a\u039f\u03a3\u039c\u039f\u03a3' (World) in Greek script using Red color."
   },
   {
     "id": "artistic_writing_words_38",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Greek",
-    "word": "\u0391\u0393\u0391\u03a0\u0397",
+    "script": "Chinese",
+    "word": "\u4e16\u754c",
     "difficulty": "hard",
-    "prompt": "Create the word '\u0391\u0393\u0391\u03a0\u0397' (Love) in Greek script using Green color."
+    "prompt": "Create the Chinese characters '\u4e16\u754c' (World) using Copper color."
   },
   {
     "id": "artistic_writing_words_39",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Emoji",
-    "word": "\ud83c\udfae",
-    "difficulty": "medium",
-    "prompt": "Create the emoji '\ud83c\udfae' (Game Controller) using White color."
+    "script": "Latin",
+    "word": "GAME",
+    "difficulty": "easy",
+    "prompt": "Create the word 'GAME' in Latin script using Blue color."
   },
   {
     "id": "artistic_writing_words_40",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Arabic",
-    "word": "\u0646\u062c\u0645",
-    "difficulty": "medium",
-    "prompt": "Create the word '\u0646\u062c\u0645' (Star) in Arabic script using Rose color."
+    "script": "Hebrew",
+    "word": "\u05d7\u05dc\u05d5\u05dd",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u05d7\u05dc\u05d5\u05dd' (Dream) in Hebrew script using Rose color."
   },
   {
     "id": "artistic_writing_words_41",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "PIXEL",
+    "script": "Cyrillic",
+    "word": "\u041f\u0420\u0418\u0412\u0415\u0422",
     "difficulty": "medium",
-    "prompt": "Create the word 'PIXEL' in Latin script using Black color."
+    "prompt": "Create the word '\u041f\u0420\u0418\u0412\u0415\u0422' (Hello) in Cyrillic script using Teal color."
   },
   {
     "id": "artistic_writing_words_42",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Chinese",
-    "word": "\u827a\u672f",
+    "script": "Devanagari",
+    "word": "\u0928\u092e\u0938\u094d\u0924\u0947",
     "difficulty": "hard",
-    "prompt": "Create the Chinese characters '\u827a\u672f' (Art) using Blue color."
+    "prompt": "Create the word '\u0928\u092e\u0938\u094d\u0924\u0947' (Namaste) in Devanagari script using Teal color."
   },
   {
     "id": "artistic_writing_words_43",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Hebrew",
-    "word": "\u05e9\u05dc\u05d5\u05dd",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u05e9\u05dc\u05d5\u05dd' (Hello/Peace) in Hebrew script using White color."
-  },
-  {
-    "id": "artistic_writing_words_44",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "FUTURE",
-    "difficulty": "medium",
-    "prompt": "Create the word 'FUTURE' in Latin script using Yellow color."
-  },
-  {
-    "id": "artistic_writing_words_45",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Japanese",
-    "word": "\u3086\u3081",
-    "difficulty": "medium",
-    "prompt": "Create the Japanese Hiragana '\u3086\u3081' (Dream) using Violet color."
-  },
-  {
-    "id": "artistic_writing_words_46",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Japanese",
-    "word": "\u3053\u3093\u306b\u3061\u306f",
-    "difficulty": "hard",
-    "prompt": "Create the Japanese Hiragana '\u3053\u3093\u306b\u3061\u306f' (Hello) using Copper color."
-  },
-  {
-    "id": "artistic_writing_words_47",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Arabic",
-    "word": "\u062d\u0628",
-    "difficulty": "medium",
-    "prompt": "Create the word '\u062d\u0628' (Love) in Arabic script using Orange color."
-  },
-  {
-    "id": "artistic_writing_words_48",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Greek",
-    "word": "\u039f\u039d\u0395\u0399\u03a1\u039f",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u039f\u039d\u0395\u0399\u03a1\u039f' (Dream) in Greek script using Blue color."
-  },
-  {
-    "id": "artistic_writing_words_49",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "PEACE",
-    "difficulty": "medium",
-    "prompt": "Create the word 'PEACE' in Latin script using Green color."
-  },
-  {
-    "id": "artistic_writing_words_50",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Arabic",
@@ -6115,574 +6052,196 @@
     "prompt": "Create the word '\u0639\u0627\u0644\u0645' (World) in Arabic script using Orange color."
   },
   {
-    "id": "artistic_writing_words_51",
+    "id": "artistic_writing_words_44",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Emoji",
-    "word": "\u2764\ufe0f",
-    "difficulty": "easy",
-    "prompt": "Create the emoji '\u2764\ufe0f' (Heart) using Violet color."
-  },
-  {
-    "id": "artistic_writing_words_52",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_words",
-    "script": "Devanagari",
-    "word": "\u092a\u094d\u0930\u0947\u092e",
+    "script": "Arabic",
+    "word": "\u0633\u0644\u0627\u0645",
     "difficulty": "hard",
-    "prompt": "Create the word '\u092a\u094d\u0930\u0947\u092e' (Love) in Devanagari script using Chartreuse color."
+    "prompt": "Create the word '\u0633\u0644\u0627\u0645' (Peace) in Arabic script using Black color."
   },
   {
-    "id": "artistic_writing_words_53",
+    "id": "artistic_writing_words_45",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Latin",
-    "word": "CODE",
-    "difficulty": "easy",
-    "prompt": "Create the word 'CODE' in Latin script using Rose color."
+    "word": "HELLO",
+    "difficulty": "medium",
+    "prompt": "Create the word 'HELLO' in Latin script using Copper color."
   },
   {
-    "id": "artistic_writing_words_54",
+    "id": "artistic_writing_words_46",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Chinese",
+    "word": "\u4ee3\u7801",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese characters '\u4ee3\u7801' (Code) using Violet color."
+  },
+  {
+    "id": "artistic_writing_words_47",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Japanese",
+    "word": "\u3042\u3044",
+    "difficulty": "medium",
+    "prompt": "Create the Japanese Hiragana '\u3042\u3044' (Love) using Copper color."
+  },
+  {
+    "id": "artistic_writing_words_48",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
     "script": "Latin",
     "word": "SPACE",
     "difficulty": "medium",
-    "prompt": "Create the word 'SPACE' in Latin script using Chartreuse color."
+    "prompt": "Create the word 'SPACE' in Latin script using Orange color."
+  },
+  {
+    "id": "artistic_writing_words_49",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Latin",
+    "word": "BLOCK",
+    "difficulty": "medium",
+    "prompt": "Create the word 'BLOCK' in Latin script using Red color."
+  },
+  {
+    "id": "artistic_writing_words_50",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Emoji",
+    "word": "\u2764\ufe0f",
+    "difficulty": "easy",
+    "prompt": "Create the emoji '\u2764\ufe0f' (Heart)."
+  },
+  {
+    "id": "artistic_writing_words_51",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Thai",
+    "word": "\u0e23\u0e31\u0e01",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u0e23\u0e31\u0e01' (Love) in Thai script using White color."
+  },
+  {
+    "id": "artistic_writing_words_52",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Emoji",
+    "word": "\ud83d\ude80\u2b50",
+    "difficulty": "medium",
+    "prompt": "Create the emoji sequence '\ud83d\ude80\u2b50' (Rocket + Star)."
+  },
+  {
+    "id": "artistic_writing_words_53",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Greek",
+    "word": "\u0391\u0393\u0391\u03a0\u0397",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u0391\u0393\u0391\u03a0\u0397' (Love) in Greek script using Red color."
+  },
+  {
+    "id": "artistic_writing_words_54",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_words",
+    "script": "Arabic",
+    "word": "\u0646\u062c\u0645",
+    "difficulty": "medium",
+    "prompt": "Create the word '\u0646\u062c\u0645' (Star) in Arabic script using Blue color."
   },
   {
     "id": "artistic_writing_words_55",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Korean",
-    "word": "\uc0ac\ub791",
+    "script": "Devanagari",
+    "word": "\u092a\u094d\u0930\u0947\u092e",
     "difficulty": "hard",
-    "prompt": "Create the Korean Hangul '\uc0ac\ub791' (Love) using Chartreuse color."
+    "prompt": "Create the word '\u092a\u094d\u0930\u0947\u092e' (Love) in Devanagari script using Green color."
   },
   {
     "id": "artistic_writing_words_56",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Chinese",
-    "word": "\u7231",
+    "script": "Cyrillic",
+    "word": "\u041b\u042e\u0411\u041e\u0412\u042c",
     "difficulty": "hard",
-    "prompt": "Create the Chinese character '\u7231' (Love) using Orange color."
+    "prompt": "Create the word '\u041b\u042e\u0411\u041e\u0412\u042c' (Love) in Cyrillic script using Green color."
   },
   {
     "id": "artistic_writing_words_57",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Latin",
-    "word": "STAR",
-    "difficulty": "easy",
-    "prompt": "Create the word 'STAR' in Latin script using Orange color."
+    "script": "Chinese",
+    "word": "\u827a\u672f",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese characters '\u827a\u672f' (Art) using Orange color."
   },
   {
     "id": "artistic_writing_words_58",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Cyrillic",
-    "word": "\u041c\u0415\u0427\u0422\u0410",
-    "difficulty": "medium",
-    "prompt": "Create the word '\u041c\u0415\u0427\u0422\u0410' (Dream) in Cyrillic script using Yellow color."
+    "script": "Latin",
+    "word": "LOVE",
+    "difficulty": "easy",
+    "prompt": "Create the word 'LOVE' in Latin script using Green color."
   },
   {
     "id": "artistic_writing_words_59",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Chinese",
-    "word": "\u4e16\u754c",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese characters '\u4e16\u754c' (World) using Rose color."
+    "script": "Latin",
+    "word": "VOXEL",
+    "difficulty": "medium",
+    "prompt": "Create the word 'VOXEL' in Latin script using Green color."
   },
   {
     "id": "artistic_writing_words_60",
     "category": "artistic_composition",
     "subcategory": "writing_systems_words",
-    "script": "Hebrew",
-    "word": "\u05d0\u05d4\u05d1\u05d4",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u05d0\u05d4\u05d1\u05d4' (Love) in Hebrew script using Black color."
+    "script": "Emoji",
+    "word": "\ud83c\udfae",
+    "difficulty": "medium",
+    "prompt": "Create the emoji '\ud83c\udfae' (Game Controller)."
   },
   {
     "id": "artistic_writing_sentences_1",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u4f60\u597d\u4e16\u754c",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u4f60\u597d\u4e16\u754c' (Hello World) using a White color."
+    "script": "Japanese",
+    "sentence": "\u307e\u305f\u306d",
+    "difficulty": "medium",
+    "prompt": "Create the Japanese Hiragana '\u307e\u305f\u306d' (See You) using a Black color."
   },
   {
     "id": "artistic_writing_sentences_2",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u4e09\u7ef4\u827a\u672f",
+    "script": "Cyrillic",
+    "sentence": "\u0414\u041e\u0411\u0420\u042b\u0419 \u0414\u0415\u041d\u042c",
     "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u4e09\u7ef4\u827a\u672f' (3D Art) using a Black color."
+    "prompt": "Create the sentence '\u0414\u041e\u0411\u0420\u042b\u0419 \u0414\u0415\u041d\u042c' (Good Day) in Cyrillic script using a Blue color."
   },
   {
     "id": "artistic_writing_sentences_3",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
     "script": "Latin",
-    "sentence": "THINK FAST",
+    "sentence": "NEW WORLD",
     "difficulty": "hard",
-    "prompt": "Create the sentence 'THINK FAST' in Latin script using a Orange color with proper spacing."
+    "prompt": "Create the sentence 'NEW WORLD' in Latin script using a Chartreuse color with proper spacing."
   },
   {
     "id": "artistic_writing_sentences_4",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "BE BRAVE",
-    "difficulty": "medium",
-    "prompt": "Create the sentence 'BE BRAVE' in Latin script using a Violet color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_5",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Emoji",
-    "sentence": "\ud83c\udfb5\ud83c\udfb6\ud83c\udfb9",
-    "difficulty": "hard",
-    "prompt": "Create the emoji sequence '\ud83c\udfb5\ud83c\udfb6\ud83c\udfb9' (Music Notes + Piano) using a Violet color."
-  },
-  {
-    "id": "artistic_writing_sentences_6",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "DREAM BIG",
-    "difficulty": "medium",
-    "prompt": "Create the sentence 'DREAM BIG' in Latin script using a Copper color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_7",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "HELLO WORLD",
-    "difficulty": "hard",
-    "prompt": "Create the sentence 'HELLO WORLD' in Latin script using a Black color with proper spacing between words."
-  },
-  {
-    "id": "artistic_writing_sentences_8",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Cyrillic",
-    "sentence": "\u0411\u041b\u041e\u041a \u0410\u0420\u0422",
-    "difficulty": "medium",
-    "prompt": "Create the sentence '\u0411\u041b\u041e\u041a \u0410\u0420\u0422' (Block Art) in Cyrillic script using a Black color."
-  },
-  {
-    "id": "artistic_writing_sentences_9",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Korean",
-    "sentence": "\ud589\ubcf5\ud574",
-    "difficulty": "hard",
-    "prompt": "Create the Korean Hangul '\ud589\ubcf5\ud574' (I'm Happy) using a Chartreuse color."
-  },
-  {
-    "id": "artistic_writing_sentences_10",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Korean",
-    "sentence": "\uac10\uc0ac\ud569\ub2c8\ub2e4",
-    "difficulty": "hard",
-    "prompt": "Create the Korean Hangul '\uac10\uc0ac\ud569\ub2c8\ub2e4' (Thank You) using a Chartreuse color."
-  },
-  {
-    "id": "artistic_writing_sentences_11",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "LOVE PEACE",
-    "difficulty": "hard",
-    "prompt": "Create the sentence 'LOVE PEACE' in Latin script using a Red color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_12",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "GO BEYOND",
-    "difficulty": "hard",
-    "prompt": "Create the sentence 'GO BEYOND' in Latin script using a Green color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_13",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Korean",
-    "sentence": "\ud654\uc774\ud305",
-    "difficulty": "hard",
-    "prompt": "Create the Korean Hangul '\ud654\uc774\ud305' (Fighting/You Can Do It) using a Orange color."
-  },
-  {
-    "id": "artistic_writing_sentences_14",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u5fc3\u60f3\u4e8b\u6210",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u5fc3\u60f3\u4e8b\u6210' (May All Wishes Come True) using a Rose color."
-  },
-  {
-    "id": "artistic_writing_sentences_15",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Devanagari",
-    "sentence": "\u091c\u092f \u0939\u093f\u0902\u0926",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u091c\u092f \u0939\u093f\u0902\u0926' (Victory to India) in Devanagari script using a Teal color."
-  },
-  {
-    "id": "artistic_writing_sentences_16",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u68a6\u60f3\u6210\u771f",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u68a6\u60f3\u6210\u771f' (Dreams Come True) using a Red color."
-  },
-  {
-    "id": "artistic_writing_sentences_17",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Emoji",
-    "sentence": "\ud83c\udfe0\ud83c\udf33\u2600\ufe0f",
-    "difficulty": "hard",
-    "prompt": "Create the emoji sequence '\ud83c\udfe0\ud83c\udf33\u2600\ufe0f' (House + Tree + Sun) using a Copper color."
-  },
-  {
-    "id": "artistic_writing_sentences_18",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
     "script": "Emoji",
     "sentence": "\ud83c\udf08\u2b50\ud83d\udcab",
     "difficulty": "hard",
-    "prompt": "Create the emoji sequence '\ud83c\udf08\u2b50\ud83d\udcab' (Rainbow + Star + Sparkles) using a Violet color."
+    "prompt": "Create the emoji sequence '\ud83c\udf08\u2b50\ud83d\udcab' (Rainbow + Star + Sparkles) using a Yellow color."
   },
   {
-    "id": "artistic_writing_sentences_19",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Greek",
-    "sentence": "\u03a6\u0399\u039b\u0399\u0391",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u03a6\u0399\u039b\u0399\u0391' (Friendship) in Greek script using a Rose color."
-  },
-  {
-    "id": "artistic_writing_sentences_20",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u4ee3\u7801\u4e16\u754c",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u4ee3\u7801\u4e16\u754c' (Code World) using a Rose color."
-  },
-  {
-    "id": "artistic_writing_sentences_21",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Cyrillic",
-    "sentence": "\u041f\u0420\u0418\u0412\u0415\u0422 \u041c\u0418\u0420",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u041f\u0420\u0418\u0412\u0415\u0422 \u041c\u0418\u0420' (Hello World) in Cyrillic script using a Black color."
-  },
-  {
-    "id": "artistic_writing_sentences_22",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Emoji",
-    "sentence": "\ud83c\udf38\ud83e\udd8b\ud83c\udf3a",
-    "difficulty": "hard",
-    "prompt": "Create the emoji sequence '\ud83c\udf38\ud83e\udd8b\ud83c\udf3a' (Flowers + Butterfly) using a Black color."
-  },
-  {
-    "id": "artistic_writing_sentences_23",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Emoji",
-    "sentence": "\ud83c\udfae\ud83c\udfaf\ud83c\udfc6",
-    "difficulty": "hard",
-    "prompt": "Create the emoji sequence '\ud83c\udfae\ud83c\udfaf\ud83c\udfc6' (Game + Target + Trophy) using a Blue color."
-  },
-  {
-    "id": "artistic_writing_sentences_24",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "BLOCK WORLD",
-    "difficulty": "hard",
-    "prompt": "Create the sentence 'BLOCK WORLD' in Latin script using a White color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_25",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u548c\u5e73\u4e07\u5c81",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u548c\u5e73\u4e07\u5c81' (Long Live Peace) using a Black color."
-  },
-  {
-    "id": "artistic_writing_sentences_26",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u52c7\u5f80\u76f4\u524d",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u52c7\u5f80\u76f4\u524d' (Go Forward Bravely) using a White color."
-  },
-  {
-    "id": "artistic_writing_sentences_27",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Hebrew",
-    "sentence": "\u05de\u05d6\u05dc \u05d8\u05d5\u05d1",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u05de\u05d6\u05dc \u05d8\u05d5\u05d1' (Congratulations) in Hebrew script using a Rose color."
-  },
-  {
-    "id": "artistic_writing_sentences_28",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Japanese",
-    "sentence": "\u3060\u3044\u3059\u304d",
-    "difficulty": "hard",
-    "prompt": "Create the Japanese Hiragana '\u3060\u3044\u3059\u304d' (I Love You) using a Black color."
-  },
-  {
-    "id": "artistic_writing_sentences_29",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "GOOD DAY",
-    "difficulty": "medium",
-    "prompt": "Create the sentence 'GOOD DAY' in Latin script using a Black color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_30",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "STAY STRONG",
-    "difficulty": "hard",
-    "prompt": "Create the sentence 'STAY STRONG' in Latin script using a Red color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_31",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "GAME ON",
-    "difficulty": "medium",
-    "prompt": "Create the sentence 'GAME ON' in Latin script using a Orange color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_32",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Japanese",
-    "sentence": "\u3044\u3044\u306d",
-    "difficulty": "medium",
-    "prompt": "Create the Japanese Hiragana '\u3044\u3044\u306d' (Nice/Good) using a Rose color."
-  },
-  {
-    "id": "artistic_writing_sentences_33",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Arabic",
-    "sentence": "\u0643\u0646 \u0642\u0648\u064a\u0627",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u0643\u0646 \u0642\u0648\u064a\u0627' (Be Strong) in Arabic script using a Green color."
-  },
-  {
-    "id": "artistic_writing_sentences_34",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Korean",
-    "sentence": "\uc548\ub155\ud558\uc138\uc694",
-    "difficulty": "hard",
-    "prompt": "Create the Korean Hangul '\uc548\ub155\ud558\uc138\uc694' (Hello - formal) using a Green color."
-  },
-  {
-    "id": "artistic_writing_sentences_35",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "FLY HIGH",
-    "difficulty": "medium",
-    "prompt": "Create the sentence 'FLY HIGH' in Latin script using a Red color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_36",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Korean",
-    "sentence": "\uc0ac\ub791\ud574\uc694",
-    "difficulty": "hard",
-    "prompt": "Create the Korean Hangul '\uc0ac\ub791\ud574\uc694' (I Love You) using a Yellow color."
-  },
-  {
-    "id": "artistic_writing_sentences_37",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "CODE ART",
-    "difficulty": "medium",
-    "prompt": "Create the sentence 'CODE ART' in Latin script using a White color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_38",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Hebrew",
-    "sentence": "\u05ea\u05d5\u05d3\u05d4 \u05e8\u05d1\u05d4",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u05ea\u05d5\u05d3\u05d4 \u05e8\u05d1\u05d4' (Thank You Very Much) in Hebrew script using a Teal color."
-  },
-  {
-    "id": "artistic_writing_sentences_39",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Japanese",
-    "sentence": "\u307e\u305f\u306d",
-    "difficulty": "medium",
-    "prompt": "Create the Japanese Hiragana '\u307e\u305f\u306d' (See You) using a Copper color."
-  },
-  {
-    "id": "artistic_writing_sentences_40",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "HELLO FRIEND",
-    "difficulty": "hard",
-    "prompt": "Create the sentence 'HELLO FRIEND' in Latin script using a White color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_41",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Hebrew",
-    "sentence": "\u05d1\u05d5\u05e7\u05e8 \u05d8\u05d5\u05d1",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u05d1\u05d5\u05e7\u05e8 \u05d8\u05d5\u05d1' (Good Morning) in Hebrew script using a Rose color."
-  },
-  {
-    "id": "artistic_writing_sentences_42",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Emoji",
-    "sentence": "\ud83d\ude00\ud83c\udf0d\ud83d\ude80",
-    "difficulty": "hard",
-    "prompt": "Create the emoji sequence '\ud83d\ude00\ud83c\udf0d\ud83d\ude80' (Happy + Earth + Rocket) using a Yellow color."
-  },
-  {
-    "id": "artistic_writing_sentences_43",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Greek",
-    "sentence": "\u0395\u0399\u03a1\u0397\u039d\u0397",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0395\u0399\u03a1\u0397\u039d\u0397' (Peace) in Greek script using a Violet color."
-  },
-  {
-    "id": "artistic_writing_sentences_44",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Arabic",
-    "sentence": "\u0627\u062d\u0644\u0645 \u0643\u0628\u064a\u0631",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u0627\u062d\u0644\u0645 \u0643\u0628\u064a\u0631' (Dream Big) in Arabic script using a White color."
-  },
-  {
-    "id": "artistic_writing_sentences_45",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "NEW WORLD",
-    "difficulty": "hard",
-    "prompt": "Create the sentence 'NEW WORLD' in Latin script using a Orange color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_46",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Latin",
-    "sentence": "PLAY HARD",
-    "difficulty": "medium",
-    "prompt": "Create the sentence 'PLAY HARD' in Latin script using a Yellow color with proper spacing."
-  },
-  {
-    "id": "artistic_writing_sentences_47",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Arabic",
-    "sentence": "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645' (Peace Be Upon You) in Arabic script using a Black color."
-  },
-  {
-    "id": "artistic_writing_sentences_48",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Cyrillic",
-    "sentence": "\u0411\u0423\u0414\u042c \u0421\u041c\u0415\u041b\u042b\u041c",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u0411\u0423\u0414\u042c \u0421\u041c\u0415\u041b\u042b\u041c' (Be Brave) in Cyrillic script using a Teal color."
-  },
-  {
-    "id": "artistic_writing_sentences_49",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Devanagari",
-    "sentence": "\u0936\u0941\u092d \u092a\u094d\u0930\u092d\u093e\u0924",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u0936\u0941\u092d \u092a\u094d\u0930\u092d\u093e\u0924' (Good Morning) in Devanagari script using a Green color."
-  },
-  {
-    "id": "artistic_writing_sentences_50",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Cyrillic",
-    "sentence": "\u0414\u041e\u0411\u0420\u042b\u0419 \u0414\u0415\u041d\u042c",
-    "difficulty": "hard",
-    "prompt": "Create the sentence '\u0414\u041e\u0411\u0420\u042b\u0419 \u0414\u0415\u041d\u042c' (Good Day) in Cyrillic script using a Teal color."
-  },
-  {
-    "id": "artistic_writing_sentences_51",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Japanese",
-    "sentence": "\u304a\u306f\u3088\u3046",
-    "difficulty": "hard",
-    "prompt": "Create the Japanese Hiragana '\u304a\u306f\u3088\u3046' (Good Morning) using a Chartreuse color."
-  },
-  {
-    "id": "artistic_writing_sentences_52",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Chinese",
-    "sentence": "\u4eba\u5de5\u667a\u80fd",
-    "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u4eba\u5de5\u667a\u80fd' (Artificial Intelligence) using a Green color."
-  },
-  {
-    "id": "artistic_writing_sentences_53",
-    "category": "artistic_composition",
-    "subcategory": "writing_systems_sentences",
-    "script": "Cyrillic",
-    "sentence": "\u041a\u041e\u0414 \u0418\u0418",
-    "difficulty": "medium",
-    "prompt": "Create the sentence '\u041a\u041e\u0414 \u0418\u0418' (Code AI) in Cyrillic script using a Chartreuse color."
-  },
-  {
-    "id": "artistic_writing_sentences_54",
+    "id": "artistic_writing_sentences_5",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
     "script": "Greek",
@@ -6691,57 +6250,498 @@
     "prompt": "Create the word '\u039a\u0391\u039b\u0397\u039c\u0395\u03a1\u0391' (Good Morning) in Greek script using a Yellow color."
   },
   {
-    "id": "artistic_writing_sentences_55",
+    "id": "artistic_writing_sentences_6",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
-    "script": "Emoji",
-    "sentence": "\ud83e\udd16\ud83c\udfad\ud83c\udf1f",
-    "difficulty": "hard",
-    "prompt": "Create the emoji sequence '\ud83e\udd16\ud83c\udfad\ud83c\udf1f' (Robot + Theater + Star) using a Red color."
+    "script": "Latin",
+    "sentence": "GAME ON",
+    "difficulty": "medium",
+    "prompt": "Create the sentence 'GAME ON' in Latin script using a Teal color with proper spacing."
   },
   {
-    "id": "artistic_writing_sentences_56",
+    "id": "artistic_writing_sentences_7",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u5fc3\u60f3\u4e8b\u6210",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u5fc3\u60f3\u4e8b\u6210' (May All Wishes Come True) using a Copper color."
+  },
+  {
+    "id": "artistic_writing_sentences_8",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "HELLO FRIEND",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'HELLO FRIEND' in Latin script using a Blue color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_9",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Greek",
+    "sentence": "\u0395\u0399\u03a1\u0397\u039d\u0397",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u0395\u0399\u03a1\u0397\u039d\u0397' (Peace) in Greek script using a Yellow color."
+  },
+  {
+    "id": "artistic_writing_sentences_10",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Arabic",
+    "sentence": "\u0643\u0646 \u0642\u0648\u064a\u0627",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u0643\u0646 \u0642\u0648\u064a\u0627' (Be Strong) in Arabic script using a Teal color."
+  },
+  {
+    "id": "artistic_writing_sentences_11",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
     "script": "Japanese",
-    "sentence": "\u304c\u3093\u3070\u3063\u3066",
-    "difficulty": "hard",
-    "prompt": "Create the Japanese Hiragana '\u304c\u3093\u3070\u3063\u3066' (Do Your Best) using a Black color."
+    "sentence": "\u3044\u3044\u306d",
+    "difficulty": "medium",
+    "prompt": "Create the Japanese Hiragana '\u3044\u3044\u306d' (Nice/Good) using a Yellow color."
   },
   {
-    "id": "artistic_writing_sentences_57",
+    "id": "artistic_writing_sentences_12",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "STAY STRONG",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'STAY STRONG' in Latin script using a Violet color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_13",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Korean",
+    "sentence": "\uac10\uc0ac\ud569\ub2c8\ub2e4",
+    "difficulty": "hard",
+    "prompt": "Create the Korean Hangul '\uac10\uc0ac\ud569\ub2c8\ub2e4' (Thank You) using a Blue color."
+  },
+  {
+    "id": "artistic_writing_sentences_14",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Emoji",
+    "sentence": "\ud83c\udfb5\ud83c\udfb6\ud83c\udfb9",
+    "difficulty": "hard",
+    "prompt": "Create the emoji sequence '\ud83c\udfb5\ud83c\udfb6\ud83c\udfb9' (Music Notes + Piano) using a Chartreuse color."
+  },
+  {
+    "id": "artistic_writing_sentences_15",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Devanagari",
+    "sentence": "\u0936\u0941\u092d \u092a\u094d\u0930\u092d\u093e\u0924",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u0936\u0941\u092d \u092a\u094d\u0930\u092d\u093e\u0924' (Good Morning) in Devanagari script using an Orange color."
+  },
+  {
+    "id": "artistic_writing_sentences_16",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Greek",
+    "sentence": "\u03a6\u0399\u039b\u0399\u0391",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u03a6\u0399\u039b\u0399\u0391' (Friendship) in Greek script using a Black color."
+  },
+  {
+    "id": "artistic_writing_sentences_17",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Cyrillic",
+    "sentence": "\u0411\u0423\u0414\u042c \u0421\u041c\u0415\u041b\u042b\u041c",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u0411\u0423\u0414\u042c \u0421\u041c\u0415\u041b\u042b\u041c' (Be Brave) in Cyrillic script using a Teal color."
+  },
+  {
+    "id": "artistic_writing_sentences_18",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u672a\u6765\u53ef\u671f",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u672a\u6765\u53ef\u671f' (Future is Promising) using an Orange color."
+  },
+  {
+    "id": "artistic_writing_sentences_19",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "PLAY HARD",
+    "difficulty": "medium",
+    "prompt": "Create the sentence 'PLAY HARD' in Latin script using an Orange color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_20",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u751f\u751f\u4e0d\u606f",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u751f\u751f\u4e0d\u606f' (Life Goes On) using a Black color."
+  },
+  {
+    "id": "artistic_writing_sentences_21",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Korean",
+    "sentence": "\uc548\ub155\ud558\uc138\uc694",
+    "difficulty": "hard",
+    "prompt": "Create the Korean Hangul '\uc548\ub155\ud558\uc138\uc694' (Hello - formal) using a Red color."
+  },
+  {
+    "id": "artistic_writing_sentences_22",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Devanagari",
+    "sentence": "\u0927\u0928\u094d\u092f\u0935\u093e\u0926",
+    "difficulty": "hard",
+    "prompt": "Create the word '\u0927\u0928\u094d\u092f\u0935\u093e\u0926' (Thank You) in Devanagari script using a Teal color."
+  },
+  {
+    "id": "artistic_writing_sentences_23",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Hebrew",
+    "sentence": "\u05ea\u05d5\u05d3\u05d4 \u05e8\u05d1\u05d4",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u05ea\u05d5\u05d3\u05d4 \u05e8\u05d1\u05d4' (Thank You Very Much) in Hebrew script using an Orange color."
+  },
+  {
+    "id": "artistic_writing_sentences_24",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "BE BRAVE",
+    "difficulty": "medium",
+    "prompt": "Create the sentence 'BE BRAVE' in Latin script using a Green color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_25",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "FLY HIGH",
+    "difficulty": "medium",
+    "prompt": "Create the sentence 'FLY HIGH' in Latin script using a Blue color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_26",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Emoji",
+    "sentence": "\ud83c\udfae\ud83c\udfaf\ud83c\udfc6",
+    "difficulty": "hard",
+    "prompt": "Create the emoji sequence '\ud83c\udfae\ud83c\udfaf\ud83c\udfc6' (Game + Target + Trophy) using a Copper color."
+  },
+  {
+    "id": "artistic_writing_sentences_27",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "CODE ART",
+    "difficulty": "medium",
+    "prompt": "Create the sentence 'CODE ART' in Latin script using a Yellow color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_28",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
     "script": "Japanese",
     "sentence": "\u3042\u308a\u304c\u3068\u3046",
     "difficulty": "hard",
-    "prompt": "Create the Japanese Hiragana '\u3042\u308a\u304c\u3068\u3046' (Thank You) using a Teal color."
+    "prompt": "Create the Japanese Hiragana '\u3042\u308a\u304c\u3068\u3046' (Thank You) using a Red color."
   },
   {
-    "id": "artistic_writing_sentences_58",
+    "id": "artistic_writing_sentences_29",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "HELLO WORLD",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'HELLO WORLD' in Latin script using a Black color with proper spacing between words."
+  },
+  {
+    "id": "artistic_writing_sentences_30",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u4e09\u7ef4\u827a\u672f",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u4e09\u7ef4\u827a\u672f' (3D Art) using a Violet color."
+  },
+  {
+    "id": "artistic_writing_sentences_31",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Cyrillic",
+    "sentence": "\u041f\u0420\u0418\u0412\u0415\u0422 \u041c\u0418\u0420",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u041f\u0420\u0418\u0412\u0415\u0422 \u041c\u0418\u0420' (Hello World) in Cyrillic script using a Black color."
+  },
+  {
+    "id": "artistic_writing_sentences_32",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Hebrew",
+    "sentence": "\u05d1\u05d5\u05e7\u05e8 \u05d8\u05d5\u05d1",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u05d1\u05d5\u05e7\u05e8 \u05d8\u05d5\u05d1' (Good Morning) in Hebrew script using a White color."
+  },
+  {
+    "id": "artistic_writing_sentences_33",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Cyrillic",
+    "sentence": "\u0411\u041b\u041e\u041a \u0410\u0420\u0422",
+    "difficulty": "medium",
+    "prompt": "Create the sentence '\u0411\u041b\u041e\u041a \u0410\u0420\u0422' (Block Art) in Cyrillic script using a Copper color."
+  },
+  {
+    "id": "artistic_writing_sentences_34",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Devanagari",
+    "sentence": "\u091c\u092f \u0939\u093f\u0902\u0926",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u091c\u092f \u0939\u093f\u0902\u0926' (Victory to India) in Devanagari script using a Yellow color."
+  },
+  {
+    "id": "artistic_writing_sentences_35",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "LOVE PEACE",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'LOVE PEACE' in Latin script using a White color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_36",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Cyrillic",
+    "sentence": "\u041a\u041e\u0414 \u0418\u0418",
+    "difficulty": "medium",
+    "prompt": "Create the sentence '\u041a\u041e\u0414 \u0418\u0418' (Code AI) in Cyrillic script using a Red color."
+  },
+  {
+    "id": "artistic_writing_sentences_37",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Emoji",
+    "sentence": "\ud83d\ude00\ud83c\udf0d\ud83d\ude80",
+    "difficulty": "hard",
+    "prompt": "Create the emoji sequence '\ud83d\ude00\ud83c\udf0d\ud83d\ude80' (Happy + Earth + Rocket) using a Green color."
+  },
+  {
+    "id": "artistic_writing_sentences_38",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Hebrew",
+    "sentence": "\u05de\u05d6\u05dc \u05d8\u05d5\u05d1",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u05de\u05d6\u05dc \u05d8\u05d5\u05d1' (Congratulations) in Hebrew script using a Copper color."
+  },
+  {
+    "id": "artistic_writing_sentences_39",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u548c\u5e73\u4e07\u5c81",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u548c\u5e73\u4e07\u5c81' (Long Live Peace) using a Yellow color."
+  },
+  {
+    "id": "artistic_writing_sentences_40",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u4f60\u597d\u4e16\u754c",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u4f60\u597d\u4e16\u754c' (Hello World) using a Red color."
+  },
+  {
+    "id": "artistic_writing_sentences_41",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Emoji",
+    "sentence": "\ud83c\udfa8\ud83d\udcbb\u2b50",
+    "difficulty": "hard",
+    "prompt": "Create the emoji sequence '\ud83c\udfa8\ud83d\udcbb\u2b50' (Art + Computer + Star) using a Teal color."
+  },
+  {
+    "id": "artistic_writing_sentences_42",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Cyrillic",
+    "sentence": "\u041c\u0415\u0427\u0422\u0410 \u0416\u0418\u0412\u0410",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u041c\u0415\u0427\u0422\u0410 \u0416\u0418\u0412\u0410' (Dream is Alive) in Cyrillic script using a Teal color."
+  },
+  {
+    "id": "artistic_writing_sentences_43",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Korean",
+    "sentence": "\uc0ac\ub791\ud574\uc694",
+    "difficulty": "hard",
+    "prompt": "Create the Korean Hangul '\uc0ac\ub791\ud574\uc694' (I Love You) using a Rose color."
+  },
+  {
+    "id": "artistic_writing_sentences_44",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "DREAM BIG",
+    "difficulty": "medium",
+    "prompt": "Create the sentence 'DREAM BIG' in Latin script using a Black color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_45",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "GO BEYOND",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'GO BEYOND' in Latin script using a Blue color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_46",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Emoji",
+    "sentence": "\ud83c\udfe0\ud83c\udf33\u2600\ufe0f",
+    "difficulty": "hard",
+    "prompt": "Create the emoji sequence '\ud83c\udfe0\ud83c\udf33\u2600\ufe0f' (House + Tree + Sun) using a Red color."
+  },
+  {
+    "id": "artistic_writing_sentences_47",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Emoji",
+    "sentence": "\ud83e\udd16\ud83c\udfad\ud83c\udf1f",
+    "difficulty": "hard",
+    "prompt": "Create the emoji sequence '\ud83e\udd16\ud83c\udfad\ud83c\udf1f' (Robot + Theater + Star) using a Black color."
+  },
+  {
+    "id": "artistic_writing_sentences_48",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u4ee3\u7801\u4e16\u754c",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u4ee3\u7801\u4e16\u754c' (Code World) using a Green color."
+  },
+  {
+    "id": "artistic_writing_sentences_49",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Arabic",
+    "sentence": "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645' (Peace Be Upon You) in Arabic script using a Copper color."
+  },
+  {
+    "id": "artistic_writing_sentences_50",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Emoji",
+    "sentence": "\ud83c\udf38\ud83e\udd8b\ud83c\udf3a",
+    "difficulty": "hard",
+    "prompt": "Create the emoji sequence '\ud83c\udf38\ud83e\udd8b\ud83c\udf3a' (Flowers + Butterfly) using a Chartreuse color."
+  },
+  {
+    "id": "artistic_writing_sentences_51",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "THINK FAST",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'THINK FAST' in Latin script using a Black color with proper spacing."
+  },
+  {
+    "id": "artistic_writing_sentences_52",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Arabic",
+    "sentence": "\u0627\u062d\u0644\u0645 \u0643\u0628\u064a\u0631",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u0627\u062d\u0644\u0645 \u0643\u0628\u064a\u0631' (Dream Big) in Arabic script using a White color."
+  },
+  {
+    "id": "artistic_writing_sentences_53",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Japanese",
+    "sentence": "\u304a\u306f\u3088\u3046",
+    "difficulty": "hard",
+    "prompt": "Create the Japanese Hiragana '\u304a\u306f\u3088\u3046' (Good Morning) using an Orange color."
+  },
+  {
+    "id": "artistic_writing_sentences_54",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Chinese",
+    "sentence": "\u4eba\u5de5\u667a\u80fd",
+    "difficulty": "hard",
+    "prompt": "Create the Chinese sentence '\u4eba\u5de5\u667a\u80fd' (Artificial Intelligence) using a Rose color."
+  },
+  {
+    "id": "artistic_writing_sentences_55",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Arabic",
+    "sentence": "\u0635\u0628\u0627\u062d \u0627\u0644\u062e\u064a\u0631",
+    "difficulty": "hard",
+    "prompt": "Create the sentence '\u0635\u0628\u0627\u062d \u0627\u0644\u062e\u064a\u0631' (Good Morning) in Arabic script using a Copper color."
+  },
+  {
+    "id": "artistic_writing_sentences_56",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
     "script": "Greek",
     "sentence": "\u0393\u0395\u0399\u0391 \u03a3\u039f\u03a5",
     "difficulty": "hard",
-    "prompt": "Create the sentence '\u0393\u0395\u0399\u0391 \u03a3\u039f\u03a5' (Hello You) in Greek script using a White color."
+    "prompt": "Create the sentence '\u0393\u0395\u0399\u0391 \u03a3\u039f\u03a5' (Hello You) in Greek script using a Violet color."
+  },
+  {
+    "id": "artistic_writing_sentences_57",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Korean",
+    "sentence": "\ud589\ubcf5\ud574",
+    "difficulty": "hard",
+    "prompt": "Create the Korean Hangul '\ud589\ubcf5\ud574' (I'm Happy) using a Copper color."
+  },
+  {
+    "id": "artistic_writing_sentences_58",
+    "category": "artistic_composition",
+    "subcategory": "writing_systems_sentences",
+    "script": "Latin",
+    "sentence": "BLOCK WORLD",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'BLOCK WORLD' in Latin script using a Red color with proper spacing."
   },
   {
     "id": "artistic_writing_sentences_59",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
     "script": "Chinese",
-    "sentence": "\u751f\u751f\u4e0d\u606f",
+    "sentence": "\u68a6\u60f3\u6210\u771f",
     "difficulty": "hard",
-    "prompt": "Create the Chinese sentence '\u751f\u751f\u4e0d\u606f' (Life Goes On) using a Rose color."
+    "prompt": "Create the Chinese sentence '\u68a6\u60f3\u6210\u771f' (Dreams Come True) using a Copper color."
   },
   {
     "id": "artistic_writing_sentences_60",
     "category": "artistic_composition",
     "subcategory": "writing_systems_sentences",
-    "script": "Devanagari",
-    "sentence": "\u0927\u0928\u094d\u092f\u0935\u093e\u0926",
-    "difficulty": "hard",
-    "prompt": "Create the word '\u0927\u0928\u094d\u092f\u0935\u093e\u0926' (Thank You) in Devanagari script using a Chartreuse color."
+    "script": "Latin",
+    "sentence": "GOOD DAY",
+    "difficulty": "medium",
+    "prompt": "Create the sentence 'GOOD DAY' in Latin script using a Copper color with proper spacing."
   }
 ]
