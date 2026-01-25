@@ -6,7 +6,7 @@
     "target_z": 800,
     "orbit_distance": 3000,
     "orbit_angle": 0,
-    "elevation_angle": 0,
+    "elevation_angle": 200,
     "screenshot_name": "horizontal_000deg.png"
   },
   {
@@ -16,7 +16,7 @@
     "target_z": 800,
     "orbit_distance": 3000,
     "orbit_angle": 90,
-    "elevation_angle": 0,
+    "elevation_angle": 210,
     "screenshot_name": "horizontal_090deg.png"
   },
   {
@@ -26,7 +26,7 @@
     "target_z": 800,
     "orbit_distance": 3000,
     "orbit_angle": 180,
-    "elevation_angle": 0,
+    "elevation_angle": 220,
     "screenshot_name": "horizontal_180deg.png"
   },
   {
@@ -36,7 +36,7 @@
     "target_z": 800,
     "orbit_distance": 3000,
     "orbit_angle": 270,
-    "elevation_angle": 0,
+    "elevation_angle": 230,
     "screenshot_name": "horizontal_270deg.png"
   }
 ]
