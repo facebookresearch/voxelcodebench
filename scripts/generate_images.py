@@ -5,6 +5,8 @@ import asyncio
 import json
 import argparse
 import glob
+import subprocess
+import signal
 from pathlib import Path
 
 # Add scripts directory to path for imports
@@ -49,6 +51,128 @@ POST_EXECUTION_WAIT = config.get('execution.post_execution_wait', 3)
 POST_SCREENSHOT_WAIT = config.get('execution.post_screenshot_wait', 3)
 POST_CLEAN_WAIT = config.get('execution.post_clean_wait', 3)
 WEBSOCKET_PORT = args.port
+
+# Sila process management configuration
+MAX_WEBSOCKET_RETRIES = 20
+SILA_DIR = os.environ.get('SILA_DIR', '/home/ubuntu/Linux')
+PIXELSTREAMING_BASE_PORT = 8555
+SILA_INIT_WAIT = 120  # seconds to wait for Sila to initialize
+
+# Global variable to track Sila process
+sila_process = None
+
+
+def kill_sila_process():
+    """Kill any existing Sila process on the current WebSocket port."""
+    global sila_process
+
+    print(f"[Sila] Attempting to kill Sila process...")
+
+    # Kill tracked process if exists
+    if sila_process is not None:
+        try:
+            os.kill(sila_process.pid, signal.SIGKILL)
+            sila_process.wait(timeout=10)
+            print(f"[Sila] Killed tracked Sila process (PID: {sila_process.pid})")
+        except Exception as e:
+            print(f"[Sila] Error killing tracked process: {e}")
+        sila_process = None
+
+    # Also kill any process using the WebSocket port
+    try:
+        result = subprocess.run(
+            f"lsof -ti :{WEBSOCKET_PORT} | xargs -r kill -9",
+            shell=True,
+            capture_output=True,
+            text=True
+        )
+        if result.returncode == 0:
+            print(f"[Sila] Killed processes on port {WEBSOCKET_PORT}")
+    except Exception as e:
+        print(f"[Sila] Error killing processes on port: {e}")
+
+    # Give system time to release resources
+    time.sleep(5)
+
+
+def start_sila_process():
+    """Start a new Sila process for the current GPU."""
+    global sila_process
+
+    pixelstreaming_port = PIXELSTREAMING_BASE_PORT + GPU_ID
+
+    print(f"[Sila] Starting new Sila process...")
+    print(f"[Sila] GPU: {GPU_ID}, WebSocket port: {WEBSOCKET_PORT}, PixelStreaming port: {pixelstreaming_port}")
+
+    sila_cmd = [
+        f"{SILA_DIR}/Sila.sh",
+        "-AudioMixer",
+        f"-PixelStreamingIP=127.0.0.1",
+        f"-PixelStreamingPort={pixelstreaming_port}",
+        f"-graphicsadapter={GPU_ID}",
+        "-NoScreenMessages",
+        "-RenderOffScreen",
+        "-nosound",
+        f"-WebSocketPort={WEBSOCKET_PORT}"
+    ]
+
+    try:
+        sila_process = subprocess.Popen(
+            sila_cmd,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL
+        )
+        print(f"[Sila] Started Sila process (PID: {sila_process.pid})")
+        print(f"[Sila] Waiting {SILA_INIT_WAIT} seconds for initialization...")
+        time.sleep(SILA_INIT_WAIT)
+        print(f"[Sila] Initialization wait complete")
+        return True
+    except Exception as e:
+        print(f"[Sila] Failed to start Sila: {e}")
+        return False
+
+
+def restart_sila():
+    """Kill and restart the Sila process."""
+    print(f"\n{'='*60}")
+    print(f"[Sila] RESTARTING SILA PROCESS")
+    print(f"{'='*60}")
+    kill_sila_process()
+    return start_sila_process()
+
+
+def needs_sila_restart(test_result) -> bool:
+    """Check if the test result indicates Sila needs to be restarted."""
+    if not hasattr(test_result, 'data') or not test_result.data:
+        return False
+
+    exception_type = test_result.data.get("exception_type", "")
+    # Only restart on connection closed or no websocket - timeout doesn't require restart
+    return exception_type in ("connection_closed", "no_websocket", "no_response")
+
+
+def should_skip_file(test_result) -> bool:
+    """Check if the test result indicates we should skip to the next file."""
+    if not hasattr(test_result, 'data') or not test_result.data:
+        return False
+
+    exception_type = test_result.data.get("exception_type", "")
+    # Skip file on timeout or connection issues
+    return exception_type in ("timeout", "connection_closed", "no_websocket", "no_response")
+
+
+class SilaRestartNeeded(Exception):
+    """Exception raised when Sila needs to be restarted due to connection issues."""
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__(f"Sila restart needed: {reason}")
+
+
+class SkipToNextFile(Exception):
+    """Exception raised when we should skip to the next file (e.g., timeout)."""
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__(f"Skipping file: {reason}")
 
 MODEL_ID = os.path.basename(os.path.normpath(GENERATED_CODE_DIR))
 
@@ -134,16 +258,59 @@ async def process_files():
             # Create WebSocket client for exception detection
             uri = f"ws://localhost:{WEBSOCKET_PORT}"
             ws_client = AsyncWebSocketClient(uri=uri, timeout=60)
-            while(not await ws_client.connect()):
-                # Connect to WebSocket
-                # if not await ws_client.connect():
-                 print(f"⚠️  Failed to connect to WebSocket on port {WEBSOCKET_PORT}")
-                 print("Retyring...")
-                 time.sleep(5)
+
+            # Try to connect with limited retries
+            retry_count = 0
+            connected = False
+            while not connected:
+                if await ws_client.connect():
+                    connected = True
+                    break
+
+                retry_count += 1
+                print(f"⚠️  Failed to connect to WebSocket on port {WEBSOCKET_PORT} (attempt {retry_count}/{MAX_WEBSOCKET_RETRIES})")
+
+                if retry_count >= MAX_WEBSOCKET_RETRIES:
+                    print(f"❌ Max retries ({MAX_WEBSOCKET_RETRIES}) exceeded. Sila appears stuck.")
+                    print(f"⏭️  Skipping file {filename} and restarting Sila...")
+
+                    # Mark this file as failed due to Sila timeout
+                    result_entry["has_exception"] = True
+                    result_entry["exception_type"] = "sila_timeout"
+                    result_entry["exception_info"] = f"WebSocket connection failed after {MAX_WEBSOCKET_RETRIES} retries. Sila process restarted."
+                    result_entry["status"] = "failed"
+                    failed += 1
+                    results_database.append(result_entry)
+
+                    # Restart Sila process
+                    restart_sila()
+
+                    # Reset retry counter for next file
+                    retry_count = 0
+
+                    # Skip to next file using continue on the outer loop
+                    break
+
+                print("Retrying...")
+                time.sleep(5)
+
+            # If we broke out due to max retries, skip to next file
+            if not connected:
+                continue
 
             # Execute using execute_test_code to get exception information
             test_result = await execute_test_code(code_content, ws_client, is_save=False)
             # test_result = await execute_with_subprocess(code_content)
+
+            # Check if Sila needs restart due to connection issues
+            if needs_sila_restart(test_result):
+                exception_type = test_result.data.get("exception_type", "unknown")
+                raise SilaRestartNeeded(f"Code execution {exception_type}")
+
+            # Check if we should skip this file due to timeout
+            elif should_skip_file(test_result):
+                exception_type = test_result.data.get("exception_type", "unknown")
+                raise SkipToNextFile(f"Code execution {exception_type}")
 
             # Extract exception information from result
             if hasattr(test_result, 'data') and test_result.data:
@@ -189,6 +356,14 @@ async def process_files():
                 #await execute_with_subprocess(code_camera, WEBSOCKET_PORT)
                 test_result = await execute_test_code(code_camera, ws_client, is_save=False)
 
+                # Check if Sila needs restart due to connection issues
+                if needs_sila_restart(test_result):
+                    exception_type = test_result.data.get("exception_type", "unknown")
+                    raise SilaRestartNeeded(f"Camera move {exception_type}")
+                elif should_skip_file(test_result):
+                    exception_type = test_result.data.get("exception_type", "unknown")
+                    raise SkipToNextFile(f"Camera move {exception_type}")
+
                 # Wait between executions
                 time.sleep(POST_SCREENSHOT_WAIT)
 
@@ -199,6 +374,14 @@ async def process_files():
                 # await execute_with_subprocess(screenshot_code, WEBSOCKET_PORT)
                 test_result = await execute_test_code(screenshot_code, ws_client, is_save=False)
 
+                # Check if Sila needs restart due to connection issues
+                if needs_sila_restart(test_result):
+                    exception_type = test_result.data.get("exception_type", "unknown")
+                    raise SilaRestartNeeded(f"Screenshot {exception_type}")
+                elif should_skip_file(test_result):
+                    exception_type = test_result.data.get("exception_type", "unknown")
+                    raise SkipToNextFile(f"Screenshot {exception_type}")
+
                 # Wait between executions
                 time.sleep(POST_SCREENSHOT_WAIT)
 
@@ -206,6 +389,15 @@ async def process_files():
             print(f"Cleaning level...")
             # await clean_level(WEBSOCKET_PORT)
             test_result = await execute_test_code(reload_code_content, ws_client, is_save=False)
+
+            # Check if Sila needs restart due to connection issues
+            if needs_sila_restart(test_result):
+                exception_type = test_result.data.get("exception_type", "unknown")
+                raise SilaRestartNeeded(f"Level reload {exception_type}")
+            elif should_skip_file(test_result):
+                exception_type = test_result.data.get("exception_type", "unknown")
+                raise SkipToNextFile(f"Level reload {exception_type}")
+
             time.sleep(POST_CLEAN_WAIT)
 
             # Update status
@@ -218,6 +410,42 @@ async def process_files():
                 successful += 1
                 print(f"[✅] Task {task_id} completed successfully")
 
+        except SilaRestartNeeded as e:
+            # Sila connection issue - restart and skip to next file
+            print(f"[❌] Task {task_id} failed: {e.reason}")
+            result_entry["has_exception"] = True
+            result_entry["exception_type"] = "sila_connection_lost"
+            result_entry["exception_info"] = str(e)
+            result_entry["status"] = "failed"
+            failed += 1
+            results_database.append(result_entry)
+
+            # Close WebSocket before restart
+            if 'ws_client' in locals() and ws_client is not None:
+                try:
+                    await ws_client.close()
+                except Exception:
+                    pass
+
+            # Restart Sila process
+            restart_sila()
+
+            # Continue to next file (skip the finally block's normal flow)
+            continue
+
+        except SkipToNextFile as e:
+            # Timeout - just skip to next file without restarting Sila
+            print(f"[⏭️] Task {task_id} skipped: {e.reason}")
+            result_entry["has_exception"] = True
+            result_entry["exception_type"] = "timeout"
+            result_entry["exception_info"] = str(e)
+            result_entry["status"] = "skipped"
+            failed += 1
+            results_database.append(result_entry)
+
+            # Continue to next file
+            continue
+
         except Exception as e:
             result_entry["has_exception"] = True
             result_entry["exception_type"] = "processing_error"
@@ -227,13 +455,16 @@ async def process_files():
             print(f"[❌] Task {task_id} failed with error: {e}")
 
         finally:
-            # Close WebSocket connection
-            await ws_client.close()
+            # Close WebSocket connection if it was created
+            if 'ws_client' in locals() and ws_client is not None:
+                try:
+                    await ws_client.close()
+                except Exception:
+                    pass
 
-        # Add to database
-        results_database.append(result_entry)
-
-    await ws_client.close()
+        # Add to database (only if not already added by exception handlers)
+        if result_entry not in results_database:
+            results_database.append(result_entry)
 
 # Run the async processing
 asyncio.run(process_files())
@@ -265,3 +496,8 @@ print(f"Successful: {successful}/{len(py_files)}")
 print(f"Failed (with exceptions): {failed}/{len(py_files)}")
 print(f"Results database: {CSB_DB_PATH}")
 print(f"{'='*60}\n")
+
+# Cleanup: Kill any Sila process we may have started
+if sila_process is not None:
+    print("[Sila] Cleaning up Sila process started by this script...")
+    kill_sila_process()
