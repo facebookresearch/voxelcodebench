@@ -424,8 +424,8 @@ async def execute_test_code(code: str, client, is_save: bool = False, data: str 
     """
     try:
         print(f"🔧 DEBUG: Executing code via WebSocket (length: {len(code)} chars)")
-        print(f"🔧 DEBUG: First 200 chars of code: {code[:200]}")
-        print(f"🔧 DEBUG: Last 200 chars of code: {code[-200:]}")
+        #print(f"🔧 DEBUG: First 200 chars of code: {code[:200]}")
+        print(f"🔧 DEBUG: Last 200 chars of code: {code[-50:]}")
 
         # Check if WebSocket client exists
         if not client.websocket:

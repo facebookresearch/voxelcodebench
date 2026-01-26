@@ -7,12 +7,12 @@ import asyncio
 from runner import run_single_test_async
 
 
-async def clean_level():
+async def clean_level(port=9003):
     """Clean the level by reloading it"""
-    await run_single_test_async("scripts/test_reload_current_level.py")
+    await run_single_test_async("scripts/test_reload_current_level.py", port=port)
 
 
-async def save_and_execute_code(code):
+async def save_and_execute_code(code, port):
     """Save code to a temporary file and execute it"""
     # Create a temporary Python file
     with tempfile.NamedTemporaryFile(
@@ -26,10 +26,10 @@ async def save_and_execute_code(code):
 
     # Execute the script
     print(tmp_file_path)
-    await run_single_test_async(tmp_file_path)
+    await run_single_test_async(tmp_file_path, port=port)
     return None
 
 
-async def execute_with_subprocess(code):
+async def execute_with_subprocess(code, port):
     """Execute code and format output"""
-    await save_and_execute_code(code)
+    await save_and_execute_code(code, port)

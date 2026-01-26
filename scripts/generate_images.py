@@ -26,6 +26,7 @@ def parse_args():
     parser.add_argument('--generated-code-dir', required=True, help='Path to generated code directory')
     parser.add_argument('--file-list-path', required=False, default='', help='Path to file list (optional, if empty reads all .py files from generated-code-dir)')
     parser.add_argument('--gpu-id', type=int, required=True, help='GPU ID')
+    parser.add_argument('--port', type=int, required=True, help='GPU ID')
     parser.add_argument('--screenshot-dir', required=True, help='Path to screenshot directory')
     return parser.parse_args()
 
@@ -33,7 +34,7 @@ def parse_args():
 args = parse_args()
 
 # Use config values with command-line overrides
-MODEL_ID = args.model_id or config.get('model.model_id')
+# MODEL_ID = args.model_id or config.get('model.model_id')
 SCRIPTS_DIR = args.scripts_dir or str(scripts_dir)
 
 # Configuration from arguments
@@ -47,7 +48,9 @@ CSB_DB_PATH = f"{SCREENSHOT_DIR}/sampling_results_gpu_{GPU_ID:02d}.json"
 POST_EXECUTION_WAIT = config.get('execution.post_execution_wait', 3)
 POST_SCREENSHOT_WAIT = config.get('execution.post_screenshot_wait', 3)
 POST_CLEAN_WAIT = config.get('execution.post_clean_wait', 3)
-WEBSOCKET_PORT = config.get('unreal_engine.websocket_port', 9002)
+WEBSOCKET_PORT = args.port
+
+MODEL_ID = os.path.basename(os.path.normpath(GENERATED_CODE_DIR))
 
 # Read file list or discover Python files from directory
 if FILE_LIST_PATH and os.path.exists(FILE_LIST_PATH):
@@ -81,10 +84,17 @@ successful = 0
 failed = 0
 start_time = time.time()
 
+# Read the code to execute
+with open("scripts/test_reload_current_level.py", 'r') as f:
+    reload_code_content = f.read()
+
 async def process_files():
     global successful, failed
+    # Create WebSocket client for exception detection
+    # uri = f"ws://localhost:{WEBSOCKET_PORT}"
+    # ws_client = AsyncWebSocketClient(uri=uri, timeout=None)
 
-    for i, filename in enumerate(py_files):
+    for i, filename in enumerate(py_files[720:]):
         print(i, filename)
         task_id = filename.replace(".py", "")
         py_file_path = GENERATED_CODE_DIR / filename
@@ -92,9 +102,6 @@ async def process_files():
 
         print(f"\n[{i+1}/{len(py_files)}] Processing: {filename}")
         print(f"Task ID: {task_id}")
-
-        # Screenshot path should be model_id/task_id format for Unreal Engine
-        screenshot_relative_path = f"{MODEL_ID}/{task_id}"
 
         # Initialize result entry
         result_entry = {
@@ -107,6 +114,13 @@ async def process_files():
             "status": "pending"
         }
 
+        # Create WebSocket client for exception detection
+        # uri = f"ws://localhost:{WEBSOCKET_PORT}"
+        # ws_client = AsyncWebSocketClient(uri=uri, timeout=None)
+        # Connect to WebSocket
+        # if not await ws_client.connect():
+        #    print(f"⚠️  Failed to connect to WebSocket on port {WEBSOCKET_PORT}")
+
         try:
             # Execute the code file and capture result
             print(f"Executing: {py_file_path}")
@@ -115,13 +129,17 @@ async def process_files():
             # Read the code to execute
             with open(py_file_resolved, 'r') as f:
                 code_content = f.read()
+            time.sleep(2)
 
             # Create WebSocket client for exception detection
             uri = f"ws://localhost:{WEBSOCKET_PORT}"
-            ws_client = AsyncWebSocketClient(uri=uri, timeout=None)
-            # Connect to WebSocket
-            if not await ws_client.connect():
-                print(f"⚠️  Failed to connect to WebSocket on port {WEBSOCKET_PORT}")
+            ws_client = AsyncWebSocketClient(uri=uri, timeout=60)
+            while(not await ws_client.connect()):
+                # Connect to WebSocket
+                # if not await ws_client.connect():
+                 print(f"⚠️  Failed to connect to WebSocket on port {WEBSOCKET_PORT}")
+                 print("Retyring...")
+                 time.sleep(5)
 
             # Execute using execute_test_code to get exception information
             test_result = await execute_test_code(code_content, ws_client, is_save=False)
@@ -167,21 +185,27 @@ async def process_files():
                 code_camera = code_camera.replace("{elevation_angle}",str(params["elevation_angle"]))
 
                 # Move camera
-                print(f"Moving camera for {task_id} and {code_camera}...")
-                await execute_with_subprocess(code_camera)
+                # print(f"Moving camera for {task_id} and {code_camera}...")
+                #await execute_with_subprocess(code_camera, WEBSOCKET_PORT)
+                test_result = await execute_test_code(code_camera, ws_client, is_save=False)
+
+                # Wait between executions
+                time.sleep(POST_SCREENSHOT_WAIT)
 
                 # Take screenshot
                 print(f"Taking screenshot for {task_id}...")
                 tmp_path = screenshot_path + "_" + params["name"] + ".png"
                 screenshot_code = f'''import time;import unreal_runtime as ur;path = ur.TakeScreenshot("{tmp_path}");print(f"Screenshot saved at: {{path}}")'''
-                await execute_with_subprocess(screenshot_code)
+                # await execute_with_subprocess(screenshot_code, WEBSOCKET_PORT)
+                test_result = await execute_test_code(screenshot_code, ws_client, is_save=False)
 
-            # Wait between executions
-            time.sleep(POST_SCREENSHOT_WAIT)
+                # Wait between executions
+                time.sleep(POST_SCREENSHOT_WAIT)
 
             # Clean the level
             print(f"Cleaning level...")
-            await clean_level()
+            # await clean_level(WEBSOCKET_PORT)
+            test_result = await execute_test_code(reload_code_content, ws_client, is_save=False)
             time.sleep(POST_CLEAN_WAIT)
 
             # Update status
@@ -208,6 +232,8 @@ async def process_files():
 
         # Add to database
         results_database.append(result_entry)
+
+    await ws_client.close()
 
 # Run the async processing
 asyncio.run(process_files())
