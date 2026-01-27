@@ -10,11 +10,13 @@ import os
 import json
 from pathlib import Path
 import glob
+from datetime import datetime
 
 app = Flask(__name__, static_folder='.')
 CORS(app)
 
 RANKINGS_FILE = 'rankings.json'
+LLM_FLAGGED_QUEUE_FILE = 'llm_flagged_queue.json'
 
 def load_metadata(metadata_file):
     """Load task metadata from JSON file"""
@@ -165,6 +167,128 @@ def save_rankings():
     with open(RANKINGS_FILE, 'w') as f:
         json.dump(rankings, f, indent=2)
     return jsonify({'status': 'success', 'message': 'Rankings saved'})
+
+
+# ============================================================
+# LLM Flagged Queue Endpoints
+# ============================================================
+
+def load_llm_flagged_queue():
+    """Load the LLM flagged task queue"""
+    queue_file = app.config.get('LLM_QUEUE_FILE', LLM_FLAGGED_QUEUE_FILE)
+    if os.path.exists(queue_file):
+        with open(queue_file, 'r') as f:
+            return json.load(f)
+    return {"metadata": {}, "tasks": []}
+
+
+def save_llm_flagged_queue(data):
+    """Save the LLM flagged task queue"""
+    queue_file = app.config.get('LLM_QUEUE_FILE', LLM_FLAGGED_QUEUE_FILE)
+    data["metadata"]["updated_at"] = datetime.utcnow().isoformat()
+    with open(queue_file, 'w') as f:
+        json.dump(data, f, indent=2)
+
+
+@app.route('/api/llm-flagged', methods=['GET'])
+def get_llm_flagged():
+    """Get all LLM-flagged tasks for human review"""
+    queue = load_llm_flagged_queue()
+
+    # Filter options
+    status = request.args.get('status', None)  # 'pending' or 'resolved'
+
+    tasks = queue.get("tasks", [])
+
+    if status == 'pending':
+        tasks = [t for t in tasks if not t.get("resolved", False)]
+    elif status == 'resolved':
+        tasks = [t for t in tasks if t.get("resolved", False)]
+
+    return jsonify({
+        "metadata": queue.get("metadata", {}),
+        "tasks": tasks,
+        "total": len(tasks),
+    })
+
+
+@app.route('/api/llm-flagged/<task_id>', methods=['GET'])
+def get_llm_flagged_task(task_id):
+    """Get a specific LLM-flagged task"""
+    queue = load_llm_flagged_queue()
+
+    for task in queue.get("tasks", []):
+        if task.get("task_id") == task_id:
+            return jsonify(task)
+
+    return jsonify({"error": "Task not found"}), 404
+
+
+@app.route('/api/llm-flagged/<task_id>/resolve', methods=['POST'])
+def resolve_llm_flagged_task(task_id):
+    """Resolve an LLM-flagged task with human decision"""
+    queue = load_llm_flagged_queue()
+    resolution_data = request.json
+
+    for task in queue.get("tasks", []):
+        if task.get("task_id") == task_id:
+            task["resolved"] = True
+            task["resolution"] = {
+                "human_ranking": resolution_data.get("human_ranking", []),
+                "best_model": resolution_data.get("best_model", ""),
+                "notes": resolution_data.get("notes", ""),
+                "resolved_at": datetime.utcnow().isoformat(),
+            }
+            save_llm_flagged_queue(queue)
+            return jsonify({"status": "success", "task": task})
+
+    return jsonify({"error": "Task not found"}), 404
+
+
+@app.route('/api/llm-flagged/stats', methods=['GET'])
+def get_llm_flagged_stats():
+    """Get statistics for the LLM-flagged queue"""
+    queue = load_llm_flagged_queue()
+    tasks = queue.get("tasks", [])
+
+    pending = [t for t in tasks if not t.get("resolved", False)]
+    resolved = [t for t in tasks if t.get("resolved", False)]
+
+    # Count flag reasons
+    reason_counts = {}
+    for task in pending:
+        for reason in task.get("flag_reasons", []):
+            reason_counts[reason] = reason_counts.get(reason, 0) + 1
+
+    # Average agreement score
+    agreement_scores = [t.get("agreement_score", 0) for t in pending]
+    avg_agreement = sum(agreement_scores) / len(agreement_scores) if agreement_scores else 0
+
+    return jsonify({
+        "total": len(tasks),
+        "pending": len(pending),
+        "resolved": len(resolved),
+        "avg_agreement_score": avg_agreement,
+        "flag_reasons": reason_counts,
+    })
+
+
+@app.route('/api/llm-flagged/set-queue-file', methods=['POST'])
+def set_llm_queue_file():
+    """Set the path to the LLM flagged queue file"""
+    data = request.json
+    queue_file = data.get("queue_file", LLM_FLAGGED_QUEUE_FILE)
+    app.config['LLM_QUEUE_FILE'] = queue_file
+
+    if not os.path.exists(queue_file):
+        return jsonify({"error": f"Queue file not found: {queue_file}"}), 404
+
+    queue = load_llm_flagged_queue()
+    return jsonify({
+        "status": "success",
+        "queue_file": queue_file,
+        "total_tasks": len(queue.get("tasks", [])),
+    })
 
 
 if __name__ == '__main__':

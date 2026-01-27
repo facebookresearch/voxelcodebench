@@ -932,6 +932,9 @@
             <button class="tab-btn" onclick="switchTab('comparison')">
                 🏆 Tab 2: Best Model Selection (Compare All)
             </button>
+            <button class="tab-btn" onclick="switchTab('llm-review')">
+                🤖 Tab 3: LLM Disagreement Review
+            </button>
         </div>
 
         <!-- Tab 1: Single Model Quality Assessment -->
@@ -985,6 +988,61 @@
             <div id="comparisonContent"></div>
         </div>
 
+        <!-- Tab 3: LLM Disagreement Review -->
+        <div id="llmReviewTab" class="tab-content">
+            <div class="keyboard-hints">
+                <h4>🤖 LLM Disagreement Review</h4>
+                <p>Review tasks where LLM judges disagreed on rankings. Your input helps resolve conflicts.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px;">
+                    <div><code>←</code> / <code>→</code> Previous/Next Flagged Task</div>
+                    <div><code>1-9</code> Select model #1-9 as best</div>
+                </div>
+            </div>
+
+            <div class="llm-queue-controls" style="margin-bottom: 20px; padding: 15px; background: #f8f9ff; border-radius: 8px;">
+                <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                    <input type="text" id="llmQueueFile" placeholder="LLM flagged queue file"
+                           value="llm_flagged_queue.json" style="flex: 1; min-width: 300px; padding: 10px; border: 2px solid #667eea; border-radius: 6px;">
+                    <button onclick="loadLLMQueue()" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                        📂 Load LLM Queue
+                    </button>
+                </div>
+            </div>
+
+            <div class="llm-stats" id="llmStats" style="display: none; padding: 20px; background: #fff3cd; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                <h4 style="margin-bottom: 10px; color: #856404;">📊 LLM Review Queue Statistics</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                    <div>
+                        <span style="font-size: 1.5em; font-weight: bold; color: #667eea;" id="llmTotalTasks">0</span>
+                        <div style="font-size: 0.9em; color: #666;">Total Flagged</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 1.5em; font-weight: bold; color: #f44336;" id="llmPendingTasks">0</span>
+                        <div style="font-size: 0.9em; color: #666;">Pending Review</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 1.5em; font-weight: bold; color: #4CAF50;" id="llmResolvedTasks">0</span>
+                        <div style="font-size: 0.9em; color: #666;">Resolved</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 1.5em; font-weight: bold; color: #ff9800;" id="llmAvgAgreement">0.00</span>
+                        <div style="font-size: 0.9em; color: #666;">Avg Agreement</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-indicator" id="llmProgressIndicator" style="display: none;">
+                <div>LLM Review Progress: <span id="llmReviewProgress">0</span>/<span id="llmReviewTotal">0</span> tasks resolved</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="llmReviewProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="llmReviewContent">
+                <div class="no-data">Load an LLM flagged queue file to start reviewing disagreements</div>
+            </div>
+        </div>
+
         <div class="save-status" id="saveStatus" style="display: none;"></div>
     </div>
 
@@ -1011,6 +1069,10 @@
         let categoryToSubcategories = {}; // Mapping of categories to their subcategories
         let currentTab = 'quality'; // Track active tab
         let allModels = []; // List of all available models
+
+        // LLM Review state
+        let llmFlaggedTasks = [];
+        let llmCurrentIndex = 0;
 
         // Helper function to render screenshots (handles both single and 2x2 grid format)
         function renderScreenshots(screenshotData, cssClass = 'screenshot-grid-2x2', fallbackClass = 'large-screenshot') {
@@ -1056,6 +1118,9 @@
             } else if (tabName === 'comparison') {
                 document.getElementById('comparisonTab').classList.add('active');
                 renderComparisonTab();
+            } else if (tabName === 'llm-review') {
+                document.getElementById('llmReviewTab').classList.add('active');
+                renderLLMReviewTab();
             }
         }
 
@@ -1947,6 +2012,277 @@
                 loadData();
             }
         });
+
+        // ============================================================
+        // LLM Review Tab Functions
+        // ============================================================
+
+        async function loadLLMQueue() {
+            const queueFile = document.getElementById('llmQueueFile').value;
+
+            try {
+                // Set the queue file on the server
+                await fetch('/api/llm-flagged/set-queue-file', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ queue_file: queueFile })
+                });
+
+                // Fetch the tasks
+                const response = await fetch('/api/llm-flagged?status=pending');
+                if (!response.ok) {
+                    throw new Error('Failed to load LLM queue');
+                }
+
+                const data = await response.json();
+                llmFlaggedTasks = data.tasks || [];
+                llmCurrentIndex = 0;
+
+                // Update stats
+                const statsResp = await fetch('/api/llm-flagged/stats');
+                const stats = await statsResp.json();
+
+                document.getElementById('llmTotalTasks').textContent = stats.total;
+                document.getElementById('llmPendingTasks').textContent = stats.pending;
+                document.getElementById('llmResolvedTasks').textContent = stats.resolved;
+                document.getElementById('llmAvgAgreement').textContent = stats.avg_agreement_score.toFixed(2);
+
+                document.getElementById('llmStats').style.display = 'block';
+                document.getElementById('llmProgressIndicator').style.display = 'block';
+
+                updateLLMProgress();
+                renderLLMReviewTab();
+
+                showStatus(`Loaded ${llmFlaggedTasks.length} pending tasks for review`, 'success');
+
+            } catch (error) {
+                console.error('Load LLM queue error:', error);
+                showStatus('Error loading LLM queue: ' + error.message, 'error');
+            }
+        }
+
+        function updateLLMProgress() {
+            const resolved = llmFlaggedTasks.filter(t => t.resolved).length;
+            const total = llmFlaggedTasks.length;
+            const percentage = total > 0 ? (resolved / total * 100) : 0;
+
+            document.getElementById('llmReviewProgress').textContent = resolved;
+            document.getElementById('llmReviewTotal').textContent = total;
+            document.getElementById('llmReviewProgressBar').style.width = percentage + '%';
+        }
+
+        function renderLLMReviewTab() {
+            const content = document.getElementById('llmReviewContent');
+
+            if (llmFlaggedTasks.length === 0) {
+                content.innerHTML = '<div class="no-data">No pending LLM disagreements to review. Load a queue file to get started.</div>';
+                return;
+            }
+
+            const task = llmFlaggedTasks[llmCurrentIndex];
+            if (!task) {
+                content.innerHTML = '<div class="no-data">All tasks reviewed!</div>';
+                return;
+            }
+
+            // Build judge rankings comparison
+            let judgeRankingsHTML = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 20px;">';
+
+            (task.judge_rankings || []).forEach((jr, idx) => {
+                const hasError = jr.error ? 'border-color: #f44336; background: #ffebee;' : '';
+                judgeRankingsHTML += `
+                    <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 4px solid #667eea; ${hasError}">
+                        <h4 style="margin-bottom: 10px; color: #667eea;">${jr.judge_name}</h4>
+                        <div style="margin-bottom: 10px;">
+                            <strong>Ranking:</strong>
+                            <ol style="margin: 5px 0; padding-left: 20px;">
+                                ${jr.ranking.map((m, i) => `<li>${m}</li>`).join('')}
+                            </ol>
+                        </div>
+                        <div style="font-size: 0.9em; color: #666;">
+                            <strong>Confidence:</strong> ${(jr.confidence * 100).toFixed(0)}%
+                        </div>
+                        ${jr.error ? `<div style="color: #f44336; margin-top: 10px;"><strong>Error:</strong> ${jr.error}</div>` : ''}
+                        <div style="font-size: 0.85em; color: #888; margin-top: 10px; max-height: 100px; overflow-y: auto;">
+                            ${jr.reasoning || ''}
+                        </div>
+                    </div>
+                `;
+            });
+            judgeRankingsHTML += '</div>';
+
+            // Flag reasons badges
+            let flagReasonsHTML = '';
+            if (task.flag_reasons && task.flag_reasons.length > 0) {
+                flagReasonsHTML = '<div style="margin-bottom: 15px;">';
+                task.flag_reasons.forEach(reason => {
+                    const colors = {
+                        'low_kendall_tau': '#f44336',
+                        'low_majority_vote': '#ff9800',
+                        'high_rank_variance': '#9c27b0',
+                        'judge_error': '#607d8b',
+                    };
+                    const color = colors[reason] || '#667eea';
+                    flagReasonsHTML += `<span style="display: inline-block; padding: 5px 12px; margin-right: 8px; background: ${color}; color: white; border-radius: 20px; font-size: 0.85em;">${reason}</span>`;
+                });
+                flagReasonsHTML += '</div>';
+            }
+
+            // Metrics display
+            const metrics = task.agreement_metrics || {};
+            let metricsHTML = `
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; padding: 15px; background: #f0f4ff; border-radius: 8px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #667eea;">${(metrics.kendall_tau_avg || 0).toFixed(2)}</div>
+                        <div style="font-size: 0.85em; color: #666;">Kendall's Tau</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #667eea;">${(metrics.majority_vote_percent || 0).toFixed(0)}%</div>
+                        <div style="font-size: 0.85em; color: #666;">Majority Vote</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #667eea;">${(metrics.rank_variance || 0).toFixed(2)}</div>
+                        <div style="font-size: 0.85em; color: #666;">Rank Variance</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #667eea;">${(task.agreement_score || 0).toFixed(2)}</div>
+                        <div style="font-size: 0.85em; color: #666;">Agreement Score</div>
+                    </div>
+                </div>
+            `;
+
+            // Model selection for human decision
+            const models = task.models || task.final_ranking || [];
+            let modelSelectionHTML = `
+                <div style="margin-top: 20px; padding: 20px; background: #e8f5e9; border-radius: 8px;">
+                    <h4 style="margin-bottom: 15px; color: #2e7d32;">🧑‍⚖️ Your Decision</h4>
+                    <p style="margin-bottom: 15px; color: #555;">Based on the screenshots (load them in Tab 2), select the best model:</p>
+                    <div class="comparison-grid">
+            `;
+
+            models.forEach((model, index) => {
+                const bordaScore = (metrics.borda_scores && metrics.borda_scores[model]) || 0;
+                modelSelectionHTML += `
+                    <div class="comparison-card llm-model-card" data-model="${model}" data-index="${index + 1}"
+                         onclick="selectLLMBestModel('${task.task_id}', '${model}')"
+                         style="cursor: pointer;">
+                        <div class="model-name">${model}</div>
+                        <div style="text-align: center; color: #666; font-size: 0.9em;">
+                            Borda Score: ${bordaScore.toFixed(2)}
+                        </div>
+                        <div style="text-align: center; margin-top: 10px; font-size: 0.85em; color: #888;">
+                            LLM Aggregated Rank: ${task.final_ranking.indexOf(model) + 1}
+                        </div>
+                    </div>
+                `;
+            });
+
+            modelSelectionHTML += `
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 500;">Notes (optional):</label>
+                        <textarea id="llmReviewNotes" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 6px; min-height: 60px;"
+                                  placeholder="Add notes about your decision..."></textarea>
+                    </div>
+                </div>
+            `;
+
+            // Navigation for LLM tasks
+            let navHTML = `
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+                    <button onclick="llmPreviousTask()" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                        ⬅️ Previous
+                    </button>
+                    <div style="font-weight: bold; color: #667eea;">
+                        ${llmCurrentIndex + 1} / ${llmFlaggedTasks.length}
+                    </div>
+                    <button onclick="llmNextTask()" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                        Next ➡️
+                    </button>
+                </div>
+            `;
+
+            content.innerHTML = `
+                ${navHTML}
+
+                <div class="prompt-section">
+                    <h3>Task: ${task.task_id}</h3>
+                    ${flagReasonsHTML}
+                    <div class="prompt-text">${task.prompt || 'No prompt available'}</div>
+                </div>
+
+                ${metricsHTML}
+
+                <h4 style="margin-bottom: 15px; color: #667eea;">📊 Judge Rankings Comparison</h4>
+                ${judgeRankingsHTML}
+
+                ${modelSelectionHTML}
+            `;
+        }
+
+        function llmNextTask() {
+            if (llmCurrentIndex < llmFlaggedTasks.length - 1) {
+                llmCurrentIndex++;
+                renderLLMReviewTab();
+            }
+        }
+
+        function llmPreviousTask() {
+            if (llmCurrentIndex > 0) {
+                llmCurrentIndex--;
+                renderLLMReviewTab();
+            }
+        }
+
+        async function selectLLMBestModel(taskId, bestModel) {
+            const notes = document.getElementById('llmReviewNotes')?.value || '';
+            const task = llmFlaggedTasks[llmCurrentIndex];
+            const models = task.models || task.final_ranking || [];
+
+            // Create human ranking with selected model first
+            const humanRanking = [bestModel, ...models.filter(m => m !== bestModel)];
+
+            try {
+                const response = await fetch(`/api/llm-flagged/${taskId}/resolve`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        human_ranking: humanRanking,
+                        best_model: bestModel,
+                        notes: notes,
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to save resolution');
+                }
+
+                // Mark task as resolved locally
+                task.resolved = true;
+                task.resolution = { best_model: bestModel, human_ranking: humanRanking, notes: notes };
+
+                // Update progress
+                updateLLMProgress();
+
+                // Show feedback
+                showAutoSaveIndicator('saved', `Resolved: ${bestModel}`);
+
+                // Auto-advance to next unresolved task
+                setTimeout(() => {
+                    const nextUnresolved = llmFlaggedTasks.findIndex((t, i) => i > llmCurrentIndex && !t.resolved);
+                    if (nextUnresolved >= 0) {
+                        llmCurrentIndex = nextUnresolved;
+                        renderLLMReviewTab();
+                    } else {
+                        renderLLMReviewTab();
+                    }
+                }, 500);
+
+            } catch (error) {
+                console.error('Resolution error:', error);
+                showStatus('Error saving resolution: ' + error.message, 'error');
+            }
+        }
     </script>
 </body>
 
