@@ -32,31 +32,12 @@ process_folder() {
     echo "[GPU $gpu_id] Starting processing for: $folder_name"
     echo "[GPU $gpu_id] WebSocket port: $websocket_port, PixelStreaming port: $pixelstreaming_port"
     
-    # Start Sila.sh in background (from the Linux directory)
-    ${SILA_DIR}/Sila.sh -AudioMixer \
-        -PixelStreamingIP=127.0.0.1 \
-        -PixelStreamingPort=$pixelstreaming_port \
-        -graphicsadapter=$gpu_id \
-        -NoScreenMessages \
-        -RenderOffScreen \
-        -nosound \
-        -WebSocketPort=$websocket_port &>/dev/null &
-    
-    local sila_pid=$!
-    
-    # Wait a bit for Sila to initialize
-    sleep 120
-    
     # Run the python script (from the VoxelCodeBench directory)
     python ${VOXEL_DIR}/scripts/generate_images.py \
         --generated-code-dir "$folder_path" \
         --gpu-id $gpu_id \
         --screenshot-dir "$model_screenshot_dir" \
         --port $websocket_port
-    
-    # Kill Sila process when python script is done
-    kill -9 $sila_pid 2>/dev/null
-    wait $sila_pid 2>/dev/null
     
     echo "[GPU $gpu_id] Completed: $folder_name"
 }

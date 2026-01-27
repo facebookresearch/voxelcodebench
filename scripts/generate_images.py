@@ -53,7 +53,7 @@ POST_CLEAN_WAIT = config.get('execution.post_clean_wait', 3)
 WEBSOCKET_PORT = args.port
 
 # Sila process management configuration
-MAX_WEBSOCKET_RETRIES = 20
+MAX_WEBSOCKET_RETRIES = 10
 SILA_DIR = os.environ.get('SILA_DIR', '/home/ubuntu/Linux')
 PIXELSTREAMING_BASE_PORT = 8555
 SILA_INIT_WAIT = 120  # seconds to wait for Sila to initialize
@@ -218,7 +218,7 @@ async def process_files():
     # uri = f"ws://localhost:{WEBSOCKET_PORT}"
     # ws_client = AsyncWebSocketClient(uri=uri, timeout=None)
 
-    for i, filename in enumerate(py_files[720:]):
+    for i, filename in enumerate(py_files):
         print(i, filename)
         task_id = filename.replace(".py", "")
         py_file_path = GENERATED_CODE_DIR / filename
