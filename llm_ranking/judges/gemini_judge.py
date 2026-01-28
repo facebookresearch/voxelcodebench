@@ -1,4 +1,4 @@
-"""Google Gemini vision judge."""
+"""Google Gemini vision judge using the new google.genai package."""
 
 import asyncio
 import os
@@ -8,11 +8,21 @@ from typing import Dict, List, Any, Optional
 import base64
 
 try:
-    import google.generativeai as genai
-    from google.generativeai.types import HarmCategory, HarmBlockThreshold
+    from google import genai
+    from google.genai import types
     GEMINI_AVAILABLE = True
 except ImportError:
-    GEMINI_AVAILABLE = False
+    try:
+        # Fallback to old package for backwards compatibility
+        import google.generativeai as genai_old
+        from google.generativeai.types import HarmCategory, HarmBlockThreshold
+        GEMINI_AVAILABLE = True
+        USE_OLD_PACKAGE = True
+    except ImportError:
+        GEMINI_AVAILABLE = False
+        USE_OLD_PACKAGE = False
+else:
+    USE_OLD_PACKAGE = False
 
 from .base import BaseJudge
 
@@ -26,7 +36,7 @@ class GeminiJudge(BaseJudge):
         "gemini-3-flash": "gemini-2.5-flash",
         "gemini-2-pro": "gemini-2.0-pro-exp",
         "gemini-pro": "gemini-pro-vision",
-        "gemini-pro-latest": "gemini-pro-latest",
+        "gemini-pro-latest": "gemini-2.5-pro-preview-05-06",
     }
 
     def __init__(
@@ -45,7 +55,7 @@ class GeminiJudge(BaseJudge):
             max_retries: Maximum retry attempts
         """
         if not GEMINI_AVAILABLE:
-            raise ImportError("google-generativeai is required for GeminiJudge. Install with: pip install google-generativeai")
+            raise ImportError("google-genai is required for GeminiJudge. Install with: pip install google-genai")
 
         # Map friendly name to full model ID if needed
         full_model_id = self.MODEL_MAP.get(model_id, model_id)
@@ -59,12 +69,15 @@ class GeminiJudge(BaseJudge):
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY environment variable or api_key parameter required")
 
-        genai.configure(api_key=self.api_key)
-
-        # Create the model
-        self._model = genai.GenerativeModel(
-            model_name=self.model_id,
-        )
+        if USE_OLD_PACKAGE:
+            # Use old google.generativeai package
+            genai_old.configure(api_key=self.api_key)
+            self._model = genai_old.GenerativeModel(model_name=self.model_id)
+            self._client = None
+        else:
+            # Use new google.genai package
+            self._client = genai.Client(api_key=self.api_key)
+            self._model = None
 
         # Thread pool for async execution
         self._executor = ThreadPoolExecutor(max_workers=5)
@@ -74,8 +87,33 @@ class GeminiJudge(BaseJudge):
         """Return judge identifier."""
         return self._friendly_name
 
-    def _create_image_parts(self, images: List[Dict[str, Any]]) -> List[Any]:
-        """Convert image content blocks to Gemini format.
+    def _create_image_parts_new(self, images: List[Dict[str, Any]]) -> List[Any]:
+        """Convert image content blocks to new Gemini format.
+
+        Args:
+            images: List of image content blocks
+
+        Returns:
+            List of Gemini-compatible content parts
+        """
+        parts = []
+
+        for img_block in images:
+            if img_block.get("type") == "image":
+                source = img_block["source"]
+                if source.get("type") == "base64":
+                    # Create Part with inline data for new API
+                    parts.append(types.Part.from_bytes(
+                        data=base64.b64decode(source["data"]),
+                        mime_type=source["media_type"]
+                    ))
+            elif img_block.get("type") == "text":
+                parts.append(types.Part.from_text(img_block["text"]))
+
+        return parts
+
+    def _create_image_parts_old(self, images: List[Dict[str, Any]]) -> List[Any]:
+        """Convert image content blocks to old Gemini format.
 
         Args:
             images: List of image content blocks
@@ -89,7 +127,6 @@ class GeminiJudge(BaseJudge):
             if img_block.get("type") == "image":
                 source = img_block["source"]
                 if source.get("type") == "base64":
-                    # Create inline data for Gemini
                     parts.append({
                         "inline_data": {
                             "mime_type": source["media_type"],
@@ -101,26 +138,68 @@ class GeminiJudge(BaseJudge):
 
         return parts
 
-    def _invoke_sync(
+    def _invoke_sync_new(
         self,
         system_prompt: str,
         user_prompt: str,
         image_parts: List[Any],
     ) -> str:
-        """Synchronous invoke for use in thread pool."""
+        """Synchronous invoke using new google.genai package."""
         import re
 
-        # Combine system prompt with user prompt for Gemini
-        full_prompt = f"{system_prompt}\n\n{user_prompt}"
+        # Build contents with text and images
+        contents = [types.Part.from_text(f"{system_prompt}\n\n{user_prompt}")] + image_parts
 
-        # Build content: prompt text + images
+        for attempt in range(self.max_retries):
+            try:
+                response = self._client.models.generate_content(
+                    model=self.model_id,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        max_output_tokens=self.max_tokens,
+                        temperature=0.3,
+                    ),
+                )
+
+                return response.text
+
+            except Exception as e:
+                error_str = str(e).lower()
+
+                # Check for rate limiting
+                if '429' in error_str or 'quota' in error_str or 'rate' in error_str or 'resource_exhausted' in error_str:
+                    if attempt < self.max_retries - 1:
+                        wait_time = self._parse_retry_delay(str(e))
+                        if wait_time is None:
+                            wait_time = (2 ** attempt) * 10
+                        wait_time = min(wait_time + 2, 120)
+                        print(f"[Gemini] Rate limited. Waiting {wait_time:.1f}s before retry {attempt + 2}/{self.max_retries}...")
+                        time.sleep(wait_time)
+                    else:
+                        raise
+                else:
+                    raise
+
+        raise Exception(f"Failed after {self.max_retries} retries")
+
+    def _invoke_sync_old(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        image_parts: List[Any],
+    ) -> str:
+        """Synchronous invoke using old google.generativeai package."""
+        import re
+
+        # Combine system prompt with user prompt
+        full_prompt = f"{system_prompt}\n\n{user_prompt}"
         content = [full_prompt] + image_parts
 
         for attempt in range(self.max_retries):
             try:
                 response = self._model.generate_content(
                     content,
-                    generation_config=genai.types.GenerationConfig(
+                    generation_config=genai_old.types.GenerationConfig(
                         max_output_tokens=self.max_tokens,
                         temperature=0.3,
                     ),
@@ -137,15 +216,11 @@ class GeminiJudge(BaseJudge):
             except Exception as e:
                 error_str = str(e).lower()
 
-                # Check for rate limiting
                 if '429' in error_str or 'quota' in error_str or 'rate' in error_str or 'resource_exhausted' in error_str:
                     if attempt < self.max_retries - 1:
-                        # Try to parse retry delay from error message
                         wait_time = self._parse_retry_delay(str(e))
                         if wait_time is None:
-                            # Default: exponential backoff starting at 10 seconds
                             wait_time = (2 ** attempt) * 10
-                        # Add a small buffer
                         wait_time = min(wait_time + 2, 120)
                         print(f"[Gemini] Rate limited. Waiting {wait_time:.1f}s before retry {attempt + 2}/{self.max_retries}...")
                         time.sleep(wait_time)
@@ -195,16 +270,26 @@ class GeminiJudge(BaseJudge):
         Returns:
             Response text
         """
-        image_parts = self._create_image_parts(images)
-
         loop = asyncio.get_event_loop()
-        return await loop.run_in_executor(
-            self._executor,
-            self._invoke_sync,
-            system_prompt,
-            user_prompt,
-            image_parts,
-        )
+
+        if USE_OLD_PACKAGE:
+            image_parts = self._create_image_parts_old(images)
+            return await loop.run_in_executor(
+                self._executor,
+                self._invoke_sync_old,
+                system_prompt,
+                user_prompt,
+                image_parts,
+            )
+        else:
+            image_parts = self._create_image_parts_new(images)
+            return await loop.run_in_executor(
+                self._executor,
+                self._invoke_sync_new,
+                system_prompt,
+                user_prompt,
+                image_parts,
+            )
 
     def close(self):
         """Cleanup resources."""

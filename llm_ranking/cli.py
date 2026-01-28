@@ -104,6 +104,11 @@ def cli():
     is_flag=True,
     help="Verbose output",
 )
+@click.option(
+    "--sequential",
+    is_flag=True,
+    help="Run judges sequentially (one at a time) to avoid rate limits",
+)
 def rank(
     screenshots_dir: str,
     tasks: str,
@@ -117,6 +122,7 @@ def rank(
     min_kendall_tau: float,
     min_majority_vote: float,
     verbose: bool,
+    sequential: bool,
 ):
     """Run full ranking on screenshots using multiple LLM judges.
 
@@ -182,7 +188,11 @@ def rank(
         screenshots_dir=screenshots_dir,
         flagging_config=flagging_config,
         max_concurrent_judges=3,
+        sequential_judges=sequential,
     )
+
+    if sequential:
+        click.echo("Running judges sequentially (one at a time) to avoid rate limits")
 
     # Progress callback
     def progress(task_id: str, current: int, total: int):
