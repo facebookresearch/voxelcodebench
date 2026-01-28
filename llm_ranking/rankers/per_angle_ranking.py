@@ -195,22 +195,50 @@ class PerAngleRankingStrategy:
 
             # Build combined reasoning from per-angle reasoning
             reasoning_parts = []
+            angle_winners = {}
+
             for ar in per_angle_list:
-                # Extract first sentence or up to 200 chars of reasoning
-                short_reasoning = ar.reasoning[:200].split('.')[0] if ar.reasoning else "No reasoning"
-                reasoning_parts.append(f"[{ar.angle}] #{1}: {ar.ranking[0] if ar.ranking else 'N/A'} - {short_reasoning}")
+                if ar.ranking:
+                    winner = ar.ranking[0]
+                    angle_winners[winner] = angle_winners.get(winner, 0) + 1
+
+                    # Extract key insight from reasoning (first sentence or main point)
+                    if ar.reasoning and not ar.reasoning.startswith("Error"):
+                        # Take first sentence up to 150 chars
+                        short_reasoning = ar.reasoning[:150]
+                        if '.' in short_reasoning:
+                            short_reasoning = short_reasoning.split('.')[0]
+                        reasoning_parts.append(f"• {ar.angle}: {winner} wins - {short_reasoning}")
+                    else:
+                        reasoning_parts.append(f"• {ar.angle}: {winner} wins")
+
+            # Count how many angles each model won
+            winner_summary = []
+            for model, count in sorted(angle_winners.items(), key=lambda x: -x[1]):
+                if count > 1:
+                    winner_summary.append(f"{model} ({count} angles)")
+                else:
+                    winner_summary.append(f"{model} (1 angle)")
+
+            # Calculate average confidence
+            avg_confidence = sum(ar.confidence for ar in per_angle_list) / len(per_angle_list) if per_angle_list else 0.5
 
             # Build overall reasoning
-            overall_reasoning = (
-                f"FINAL RANKING (aggregated via Borda count across {len(per_angle_list)} angles):\n"
-                f"Winner: {ranking[0] if ranking else 'N/A'}\n\n"
-                f"PER-ANGLE SUMMARIES:\n" + "\n".join(reasoning_parts)
-            )
+            if ranking:
+                overall_reasoning = (
+                    f"OVERALL WINNER: {ranking[0]}\n"
+                    f"Method: Borda count aggregation across {len(per_angle_list)} angles\n"
+                    f"Confidence: {avg_confidence:.2f}\n\n"
+                    f"ANGLE WINNERS: {', '.join(winner_summary)}\n\n"
+                    f"DETAILS BY ANGLE:\n" + "\n".join(reasoning_parts) if reasoning_parts else "No angle details available"
+                )
+            else:
+                overall_reasoning = "No valid rankings to aggregate"
 
             combined_judge_rankings.append(JudgeRanking(
                 judge_name=judge_name,
                 ranking=ranking,
-                confidence=sum(ar.confidence for ar in per_angle_list) / len(per_angle_list) if per_angle_list else 0.5,
+                confidence=avg_confidence,
                 reasoning=overall_reasoning,
                 quality_scores={},
                 faithfulness_scores={},
