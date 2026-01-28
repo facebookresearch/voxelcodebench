@@ -26,6 +26,7 @@ class GeminiJudge(BaseJudge):
         "gemini-3-flash": "gemini-2.5-flash",
         "gemini-2-pro": "gemini-2.0-pro-exp",
         "gemini-pro": "gemini-pro-vision",
+        "gemini-pro-latest": "gemini-pro-latest",
     }
 
     def __init__(
@@ -107,6 +108,8 @@ class GeminiJudge(BaseJudge):
         image_parts: List[Any],
     ) -> str:
         """Synchronous invoke for use in thread pool."""
+        import re
+
         # Combine system prompt with user prompt for Gemini
         full_prompt = f"{system_prompt}\n\n{user_prompt}"
 
@@ -135,9 +138,16 @@ class GeminiJudge(BaseJudge):
                 error_str = str(e).lower()
 
                 # Check for rate limiting
-                if '429' in error_str or 'quota' in error_str or 'rate' in error_str:
+                if '429' in error_str or 'quota' in error_str or 'rate' in error_str or 'resource_exhausted' in error_str:
                     if attempt < self.max_retries - 1:
-                        wait_time = (2 ** attempt) * 2
+                        # Try to parse retry delay from error message
+                        wait_time = self._parse_retry_delay(str(e))
+                        if wait_time is None:
+                            # Default: exponential backoff starting at 10 seconds
+                            wait_time = (2 ** attempt) * 10
+                        # Add a small buffer
+                        wait_time = min(wait_time + 2, 120)
+                        print(f"[Gemini] Rate limited. Waiting {wait_time:.1f}s before retry {attempt + 2}/{self.max_retries}...")
                         time.sleep(wait_time)
                     else:
                         raise
@@ -145,6 +155,29 @@ class GeminiJudge(BaseJudge):
                     raise
 
         raise Exception(f"Failed after {self.max_retries} retries")
+
+    def _parse_retry_delay(self, error_message: str) -> Optional[float]:
+        """Parse retry delay from Gemini error message.
+
+        Args:
+            error_message: The error message string
+
+        Returns:
+            Retry delay in seconds, or None if not found
+        """
+        import re
+
+        # Try to find "retry in X.XXs" or "retry in Xs" pattern
+        match = re.search(r'retry in (\d+\.?\d*)\s*s', error_message.lower())
+        if match:
+            return float(match.group(1))
+
+        # Try to find "retry_delay { seconds: X }" pattern
+        match = re.search(r'retry_delay\s*\{\s*seconds:\s*(\d+)', error_message)
+        if match:
+            return float(match.group(1))
+
+        return None
 
     async def invoke_with_images(
         self,

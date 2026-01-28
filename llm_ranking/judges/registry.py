@@ -22,6 +22,7 @@ class JudgeRegistry:
         "gemini-3-pro": GeminiJudge,
         "gemini-3-flash": GeminiJudge,
         "gemini-2-pro": GeminiJudge,
+        "gemini-pro-latest": GeminiJudge,
 
         # OpenAI judges
         "gpt-5": OpenAIJudge,
