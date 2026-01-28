@@ -166,17 +166,18 @@ class GeminiJudge(BaseJudge):
             except Exception as e:
                 error_str = str(e).lower()
 
-                # Check for rate limiting
-                if '429' in error_str or 'quota' in error_str or 'rate' in error_str or 'resource_exhausted' in error_str:
-                    if attempt < self.max_retries - 1:
-                        wait_time = self._parse_retry_delay(str(e))
-                        if wait_time is None:
-                            wait_time = (2 ** attempt) * 10
-                        wait_time = min(wait_time + 2, 120)
-                        print(f"[Gemini] Rate limited. Waiting {wait_time:.1f}s before retry {attempt + 2}/{self.max_retries}...")
-                        time.sleep(wait_time)
-                    else:
-                        raise
+                # Check for retryable errors (rate limits and transient auth errors)
+                is_rate_limit = '429' in error_str or 'quota' in error_str or 'rate' in error_str or 'resource_exhausted' in error_str
+                is_transient_auth = '400' in error_str and ('api key' in error_str or 'api_key' in error_str)
+
+                if (is_rate_limit or is_transient_auth) and attempt < self.max_retries - 1:
+                    wait_time = self._parse_retry_delay(str(e))
+                    if wait_time is None:
+                        wait_time = (2 ** attempt) * 10
+                    wait_time = min(wait_time + 2, 120)
+                    error_type = "Rate limited" if is_rate_limit else "Transient API error"
+                    print(f"[Gemini] {error_type}. Waiting {wait_time:.1f}s before retry {attempt + 2}/{self.max_retries}...")
+                    time.sleep(wait_time)
                 else:
                     raise
 
@@ -216,16 +217,18 @@ class GeminiJudge(BaseJudge):
             except Exception as e:
                 error_str = str(e).lower()
 
-                if '429' in error_str or 'quota' in error_str or 'rate' in error_str or 'resource_exhausted' in error_str:
-                    if attempt < self.max_retries - 1:
-                        wait_time = self._parse_retry_delay(str(e))
-                        if wait_time is None:
-                            wait_time = (2 ** attempt) * 10
-                        wait_time = min(wait_time + 2, 120)
-                        print(f"[Gemini] Rate limited. Waiting {wait_time:.1f}s before retry {attempt + 2}/{self.max_retries}...")
-                        time.sleep(wait_time)
-                    else:
-                        raise
+                # Check for retryable errors (rate limits and transient auth errors)
+                is_rate_limit = '429' in error_str or 'quota' in error_str or 'rate' in error_str or 'resource_exhausted' in error_str
+                is_transient_auth = '400' in error_str and ('api key' in error_str or 'api_key' in error_str)
+
+                if (is_rate_limit or is_transient_auth) and attempt < self.max_retries - 1:
+                    wait_time = self._parse_retry_delay(str(e))
+                    if wait_time is None:
+                        wait_time = (2 ** attempt) * 10
+                    wait_time = min(wait_time + 2, 120)
+                    error_type = "Rate limited" if is_rate_limit else "Transient API error"
+                    print(f"[Gemini] {error_type}. Waiting {wait_time:.1f}s before retry {attempt + 2}/{self.max_retries}...")
+                    time.sleep(wait_time)
                 else:
                     raise
 
