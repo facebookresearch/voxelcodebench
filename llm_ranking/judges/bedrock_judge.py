@@ -32,7 +32,7 @@ class BedrockVisionJudge(BaseJudge):
         self,
         model_id: str = "claude-sonnet-4",
         region: Optional[str] = None,
-        max_tokens: int = 4096,
+        max_tokens: int = 8192,
         max_retries: int = 5,
     ):
         """Initialize Bedrock vision judge.

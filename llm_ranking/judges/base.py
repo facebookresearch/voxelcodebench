@@ -157,6 +157,24 @@ class BaseJudge(ABC):
             )
 
         except (json.JSONDecodeError, KeyError, ValueError) as e:
+            # Try to extract ranking from truncated response
+            extracted_ranking = self._extract_ranking_from_truncated(response)
+            if extracted_ranking:
+                # Filter to only expected models
+                ranking = [m for m in extracted_ranking if m in expected_models]
+                # Add missing models
+                for model in expected_models:
+                    if model not in ranking:
+                        ranking.append(model)
+
+                return JudgeRanking(
+                    judge_name=self.judge_name,
+                    ranking=ranking,
+                    confidence=0.3,  # Low confidence due to truncation
+                    reasoning=f"Extracted from truncated response (found {len(extracted_ranking)} models)",
+                    error=f"Parse error (recovered): {str(e)}",
+                )
+
             return JudgeRanking(
                 judge_name=self.judge_name,
                 ranking=expected_models,
@@ -190,7 +208,30 @@ class BaseJudge(ABC):
         if match:
             return match.group(0)
 
+        # If no closing brace found, try to get incomplete JSON
+        match = re.search(r'\{[\s\S]*', text)
+        if match:
+            return match.group(0)
+
         return text
+
+    def _extract_ranking_from_truncated(self, text: str) -> List[str]:
+        """Try to extract ranking list from truncated JSON response.
+
+        Args:
+            text: Possibly truncated JSON text
+
+        Returns:
+            List of model names found in ranking, or empty list
+        """
+        # Try to find the ranking array
+        match = re.search(r'"ranking"\s*:\s*\[([\s\S]*?)(?:\]|$)', text)
+        if match:
+            ranking_content = match.group(1)
+            # Extract quoted strings
+            models = re.findall(r'"([^"]+)"', ranking_content)
+            return models
+        return []
 
     async def __aenter__(self):
         """Async context manager entry."""

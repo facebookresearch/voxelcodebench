@@ -43,7 +43,7 @@ class GeminiJudge(BaseJudge):
         self,
         model_id: str = "gemini-3-pro",
         api_key: Optional[str] = None,
-        max_tokens: int = 4096,
+        max_tokens: int = 8192,
         max_retries: int = 5,
     ):
         """Initialize Gemini vision judge.

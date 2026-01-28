@@ -50,7 +50,7 @@ class OpenAIJudge(BaseJudge):
         use_azure: bool = True,
         azure_endpoint: Optional[str] = None,
         api_version: Optional[str] = None,
-        max_tokens: int = 4096,
+        max_tokens: int = 8192,
         max_retries: int = 5,
     ):
         """Initialize OpenAI vision judge.
