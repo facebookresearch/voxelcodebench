@@ -149,7 +149,7 @@ class PerAngleRankingStrategy:
         Returns:
             Tuple of (final_ranking, agreement_metrics, agreement_score, combined_judge_rankings)
         """
-        from ..consistency.metrics import compute_borda_scores
+        from ..consistency.metrics import borda_count
 
         # For each judge, aggregate their per-angle rankings
         judge_combined_rankings = {}
@@ -166,7 +166,7 @@ class PerAngleRankingStrategy:
 
             if all_rankings:
                 # Use Borda count to aggregate per-angle rankings
-                borda_scores = compute_borda_scores(all_rankings, models)
+                borda_scores = borda_count(all_rankings, models)
                 # Sort by Borda score (descending)
                 combined_ranking = sorted(
                     models,
