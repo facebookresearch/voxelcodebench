@@ -131,15 +131,25 @@ class OpenAIJudge(BaseJudge):
 
         for attempt in range(self.max_retries):
             try:
-                response = self._client.chat.completions.create(
-                    model=self.model_id,
-                    messages=[
+                # Newer models (GPT-5, o1, etc.) use max_completion_tokens
+                # Older models use max_tokens
+                use_new_param = any(x in self.model_id.lower() for x in ['gpt-5', 'o1', 'o3'])
+
+                create_kwargs = {
+                    "model": self.model_id,
+                    "messages": [
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_content}
                     ],
-                    max_tokens=self.max_tokens,
-                    temperature=0.3,
-                )
+                    "temperature": 0.3,
+                }
+
+                if use_new_param:
+                    create_kwargs["max_completion_tokens"] = self.max_tokens
+                else:
+                    create_kwargs["max_tokens"] = self.max_tokens
+
+                response = self._client.chat.completions.create(**create_kwargs)
 
                 return response.choices[0].message.content
 
