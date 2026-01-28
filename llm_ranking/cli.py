@@ -53,10 +53,9 @@ def cli():
 )
 @click.option(
     "--judges", "-j",
-    multiple=True,
-    type=click.Choice(JudgeRegistry.list_available()),
-    default=["claude-sonnet-4", "gemini-3-pro", "gpt-5"],
-    help="Judges to use (can specify multiple)",
+    type=str,
+    default="claude-sonnet-4,gemini-3-pro,gpt-5",
+    help="Comma-separated list of judges to use. Use 'list-judges' command to see available options.",
 )
 @click.option(
     "--gemini-api-key",
@@ -109,7 +108,7 @@ def rank(
     screenshots_dir: str,
     tasks: str,
     output: str,
-    judges: tuple,
+    judges: str,
     gemini_api_key: Optional[str],
     openai_api_key: Optional[str],
     max_concurrent: int,
@@ -126,9 +125,20 @@ def rank(
     """
     import os
 
+    # Parse comma-separated judges list
+    judge_list = [j.strip() for j in judges.split(",") if j.strip()]
+
     # Get API keys from environment if not provided
     gemini_key = gemini_api_key or os.environ.get("GEMINI_API_KEY")
     openai_key = openai_api_key or os.environ.get("OPENAI_API_KEY")
+
+    # Validate judges
+    available_judges = JudgeRegistry.list_available()
+    invalid_judges = [j for j in judge_list if j not in available_judges]
+    if invalid_judges:
+        click.echo(f"Error: Invalid judge(s): {invalid_judges}", err=True)
+        click.echo(f"Available judges: {available_judges}", err=True)
+        sys.exit(1)
 
     # Load tasks
     click.echo(f"Loading tasks from {tasks}...")
@@ -147,9 +157,9 @@ def rank(
     click.echo(f"Processing {len(task_dict)} tasks...")
 
     # Create judges
-    click.echo(f"Creating judges: {list(judges)}")
+    click.echo(f"Creating judges: {judge_list}")
     judge_instances = create_judges(
-        list(judges),
+        judge_list,
         gemini_api_key=gemini_key,
         openai_api_key=openai_key,
     )
