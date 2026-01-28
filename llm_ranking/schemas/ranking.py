@@ -14,6 +14,17 @@ class FlagReason(Enum):
 
 
 @dataclass
+class AngleRanking:
+    """A judge's ranking for a specific angle."""
+    angle: str  # e.g., "000deg", "090deg"
+    ranking: List[str]  # Model names in order (best to worst)
+    confidence: float
+    reasoning: str
+    quality_scores: Dict[str, float] = field(default_factory=dict)
+    faithfulness_scores: Dict[str, float] = field(default_factory=dict)
+
+
+@dataclass
 class JudgeRanking:
     """A single judge's ranking for a task."""
     judge_name: str
@@ -23,6 +34,7 @@ class JudgeRanking:
     quality_scores: Dict[str, float] = field(default_factory=dict)  # Model -> quality score
     faithfulness_scores: Dict[str, float] = field(default_factory=dict)  # Model -> faithfulness score
     error: Optional[str] = None  # Error message if evaluation failed
+    per_angle_rankings: Optional[List[AngleRanking]] = None  # Per-angle details (for per-angle strategy)
 
 
 @dataclass
@@ -77,6 +89,17 @@ class RankingOutput:
                             "quality_scores": jr.quality_scores,
                             "faithfulness_scores": jr.faithfulness_scores,
                             "error": jr.error,
+                            "per_angle_rankings": [
+                                {
+                                    "angle": ar.angle,
+                                    "ranking": ar.ranking,
+                                    "confidence": ar.confidence,
+                                    "reasoning": ar.reasoning,
+                                    "quality_scores": ar.quality_scores,
+                                    "faithfulness_scores": ar.faithfulness_scores,
+                                }
+                                for ar in jr.per_angle_rankings
+                            ] if jr.per_angle_rankings else None,
                         }
                         for jr in result.judge_rankings
                     ],
@@ -103,8 +126,24 @@ class RankingOutput:
         """Create from dictionary."""
         task_rankings = {}
         for task_id, result_data in data.get("task_rankings", {}).items():
-            judge_rankings = [
-                JudgeRanking(
+            judge_rankings = []
+            for jr in result_data.get("judge_rankings", []):
+                # Parse per-angle rankings if present
+                per_angle_rankings = None
+                if jr.get("per_angle_rankings"):
+                    per_angle_rankings = [
+                        AngleRanking(
+                            angle=ar["angle"],
+                            ranking=ar["ranking"],
+                            confidence=ar["confidence"],
+                            reasoning=ar["reasoning"],
+                            quality_scores=ar.get("quality_scores", {}),
+                            faithfulness_scores=ar.get("faithfulness_scores", {}),
+                        )
+                        for ar in jr["per_angle_rankings"]
+                    ]
+
+                judge_rankings.append(JudgeRanking(
                     judge_name=jr["judge_name"],
                     ranking=jr["ranking"],
                     confidence=jr["confidence"],
@@ -112,9 +151,8 @@ class RankingOutput:
                     quality_scores=jr.get("quality_scores", {}),
                     faithfulness_scores=jr.get("faithfulness_scores", {}),
                     error=jr.get("error"),
-                )
-                for jr in result_data.get("judge_rankings", [])
-            ]
+                    per_angle_rankings=per_angle_rankings,
+                ))
 
             metrics_data = result_data.get("agreement_metrics", {})
             agreement_metrics = AgreementMetrics(

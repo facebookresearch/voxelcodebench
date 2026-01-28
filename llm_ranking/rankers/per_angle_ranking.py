@@ -4,7 +4,7 @@ import asyncio
 from typing import Dict, List, Optional, Tuple, Any
 
 from ..judges.base import BaseJudge
-from ..schemas.ranking import JudgeRanking, TaskRankingResult, AgreementMetrics
+from ..schemas.ranking import JudgeRanking, TaskRankingResult, AgreementMetrics, AngleRanking
 from ..utils.image_loader import ImageLoader
 from ..consistency.aggregator import aggregate_rankings
 from ..consistency.flagging import check_needs_review, FlaggingConfig
@@ -153,16 +153,28 @@ class PerAngleRankingStrategy:
 
         # For each judge, aggregate their per-angle rankings
         judge_combined_rankings = {}
+        judge_per_angle_details = {}  # Store per-angle details for each judge
 
         for judge in self.judges:
             judge_name = judge.judge_name
-            # Collect all rankings for this judge across angles
+            # Collect all rankings and reasoning for this judge across angles
             all_rankings = []
+            per_angle_list = []
+
             for angle in self.ANGLES:
                 if angle in angle_rankings and judge_name in angle_rankings[angle]:
-                    ranking = angle_rankings[angle][judge_name].ranking
-                    if ranking:
-                        all_rankings.append(ranking)
+                    jr = angle_rankings[angle][judge_name]
+                    if jr.ranking:
+                        all_rankings.append(jr.ranking)
+                        # Store per-angle details
+                        per_angle_list.append(AngleRanking(
+                            angle=angle,
+                            ranking=jr.ranking,
+                            confidence=jr.confidence,
+                            reasoning=jr.reasoning,
+                            quality_scores=jr.quality_scores,
+                            faithfulness_scores=jr.faithfulness_scores,
+                        ))
 
             if all_rankings:
                 # Use Borda count to aggregate per-angle rankings
@@ -174,17 +186,35 @@ class PerAngleRankingStrategy:
                     reverse=True
                 )
                 judge_combined_rankings[judge_name] = combined_ranking
+                judge_per_angle_details[judge_name] = per_angle_list
 
         # Create JudgeRanking objects for aggregated results
         combined_judge_rankings = []
         for judge_name, ranking in judge_combined_rankings.items():
+            per_angle_list = judge_per_angle_details.get(judge_name, [])
+
+            # Build combined reasoning from per-angle reasoning
+            reasoning_parts = []
+            for ar in per_angle_list:
+                # Extract first sentence or up to 200 chars of reasoning
+                short_reasoning = ar.reasoning[:200].split('.')[0] if ar.reasoning else "No reasoning"
+                reasoning_parts.append(f"[{ar.angle}] #{1}: {ar.ranking[0] if ar.ranking else 'N/A'} - {short_reasoning}")
+
+            # Build overall reasoning
+            overall_reasoning = (
+                f"FINAL RANKING (aggregated via Borda count across {len(per_angle_list)} angles):\n"
+                f"Winner: {ranking[0] if ranking else 'N/A'}\n\n"
+                f"PER-ANGLE SUMMARIES:\n" + "\n".join(reasoning_parts)
+            )
+
             combined_judge_rankings.append(JudgeRanking(
                 judge_name=judge_name,
                 ranking=ranking,
-                confidence=0.8,  # Slightly lower confidence due to aggregation
-                reasoning=f"Aggregated from {len(self.ANGLES)} angle rankings",
+                confidence=sum(ar.confidence for ar in per_angle_list) / len(per_angle_list) if per_angle_list else 0.5,
+                reasoning=overall_reasoning,
                 quality_scores={},
                 faithfulness_scores={},
+                per_angle_rankings=per_angle_list,
             ))
 
         # Now aggregate across judges
