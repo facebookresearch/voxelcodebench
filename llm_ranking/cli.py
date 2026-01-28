@@ -133,6 +133,11 @@ def cli():
     default="per-angle",
     help="Ranking strategy: 'full' (all angles at once) or 'per-angle' (rank each angle, then aggregate). Default: per-angle",
 )
+@click.option(
+    "--resume",
+    is_flag=True,
+    help="Resume from existing output file if available. Skips already completed tasks.",
+)
 def rank(
     screenshots_dir: str,
     tasks: str,
@@ -151,6 +156,7 @@ def rank(
     max_angles: int,
     max_image_size: Optional[int],
     strategy: str,
+    resume: bool,
 ):
     """Run full ranking on screenshots using multiple LLM judges.
 
@@ -251,8 +257,65 @@ def rank(
         if verbose or current % 10 == 0 or current == total:
             click.echo(f"[{current}/{total}] Processed {task_id}")
 
+    # Load existing results if resuming
+    completed_tasks = {}
+    output_path = Path(output)
+
+    if resume and output_path.exists():
+        click.echo(f"Resuming from existing file: {output}")
+        try:
+            with open(output_path, 'r') as f:
+                existing_data = json.load(f)
+            existing_output = RankingOutput.from_dict(existing_data)
+            completed_tasks = existing_output.task_rankings
+            click.echo(f"Loaded {len(completed_tasks)} completed tasks")
+        except Exception as e:
+            click.echo(f"Warning: Could not load existing results: {e}", err=True)
+            click.echo("Starting fresh...")
+            completed_tasks = {}
+
+    # Create save callback for progressive saving
+    def save_progress(results_dict):
+        """Save current results to output file."""
+        flagged = [task_id for task_id, result in results_dict.items() if result.needs_human_review]
+
+        partial_output = RankingOutput(
+            metadata={
+                "judges": [j.judge_name for j in judge_instances],
+                "total_tasks": len(results_dict),
+                "tasks_flagged": len(flagged),
+                "screenshots_dir": screenshots_dir,
+                "ranking_strategy": strategy,
+                "status": "in_progress",
+                "flagging_config": {
+                    "min_kendall_tau": min_kendall_tau,
+                    "min_majority_vote": min_majority_vote,
+                },
+                "image_settings": {
+                    "max_angles": max_angles if strategy == "full" else "N/A (per-angle)",
+                    "max_image_size": max_image_size,
+                },
+            },
+            task_rankings=results_dict,
+            flagged_for_review=flagged,
+            summary={
+                "total_tasks": len(results_dict),
+                "flagged_count": len(flagged),
+                "flagged_percent": len(flagged) / len(results_dict) * 100 if results_dict else 0,
+                "avg_agreement_score": (
+                    sum(r.agreement_score for r in results_dict.values()) / len(results_dict)
+                    if results_dict else 0
+                ),
+            },
+        )
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(output_path, 'w') as f:
+            json.dump(partial_output.to_dict(), f, indent=2)
+
     # Run ranking
-    click.echo("\nStarting ranking...")
+    pending_count = len(task_dict) - len(completed_tasks)
+    click.echo(f"\nStarting ranking... ({pending_count} tasks to process)")
 
     async def run():
         return await ranking_strategy.rank_all_tasks(
@@ -260,6 +323,8 @@ def rank(
             max_concurrent_tasks=effective_max_concurrent,
             progress_callback=progress,
             delay_between_tasks=effective_delay,
+            completed_tasks=completed_tasks,
+            save_callback=save_progress,
         )
 
     results = asyncio.run(run())
@@ -274,6 +339,7 @@ def rank(
             "tasks_flagged": len(flagged),
             "screenshots_dir": screenshots_dir,
             "ranking_strategy": strategy,
+            "status": "complete",
             "flagging_config": {
                 "min_kendall_tau": min_kendall_tau,
                 "min_majority_vote": min_majority_vote,
@@ -296,8 +362,7 @@ def rank(
         },
     )
 
-    # Save output
-    output_path = Path(output)
+    # Save final output
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, 'w') as f:
         json.dump(ranking_output.to_dict(), f, indent=2)

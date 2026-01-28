@@ -351,6 +351,8 @@ class PerAngleRankingStrategy:
         max_concurrent_tasks: int = 5,
         progress_callback: Optional[callable] = None,
         delay_between_tasks: float = 0.0,
+        completed_tasks: Optional[Dict[str, TaskRankingResult]] = None,
+        save_callback: Optional[callable] = None,
     ) -> Dict[str, TaskRankingResult]:
         """Rank all tasks using per-angle strategy.
 
@@ -360,20 +362,39 @@ class PerAngleRankingStrategy:
             max_concurrent_tasks: Maximum concurrent task evaluations
             progress_callback: Optional callback(task_id, current, total)
             delay_between_tasks: Delay in seconds between tasks
+            completed_tasks: Optional dict of already completed tasks (for resume)
+            save_callback: Optional callback(results_dict) called after each task
 
         Returns:
             Dict mapping task_id -> TaskRankingResult
         """
-        print(f"[DEBUG] Per-angle rank_all_tasks: {len(tasks)} tasks")
-        results = {}
+        # Start with completed tasks if resuming
+        results = dict(completed_tasks) if completed_tasks else {}
+        skipped = len(results)
+
+        # Filter out already completed tasks
+        pending_tasks = {
+            task_id: prompt
+            for task_id, prompt in tasks.items()
+            if task_id not in results
+        }
+
+        if skipped > 0:
+            print(f"[RESUME] Skipping {skipped} already completed tasks, {len(pending_tasks)} remaining")
+
+        if not pending_tasks:
+            print("[RESUME] All tasks already completed")
+            return results
+
+        print(f"[DEBUG] Per-angle rank_all_tasks: {len(pending_tasks)} pending tasks")
         semaphore = asyncio.Semaphore(max_concurrent_tasks)
         total = len(tasks)
-        completed = 0
+        completed = skipped
 
         async def process_task(task_id: str, prompt: str) -> Tuple[str, TaskRankingResult]:
             nonlocal completed
             async with semaphore:
-                if delay_between_tasks > 0 and completed > 0:
+                if delay_between_tasks > 0 and completed > skipped:
                     await asyncio.sleep(delay_between_tasks)
                 result = await self.rank_task(task_id, prompt, models)
                 completed += 1
@@ -383,11 +404,18 @@ class PerAngleRankingStrategy:
 
         task_coroutines = [
             process_task(task_id, prompt)
-            for task_id, prompt in tasks.items()
+            for task_id, prompt in pending_tasks.items()
         ]
 
         for coro in asyncio.as_completed(task_coroutines):
             task_id, result = await coro
             results[task_id] = result
+
+            # Save progress after each task
+            if save_callback:
+                try:
+                    save_callback(results)
+                except Exception as e:
+                    print(f"[WARNING] Failed to save progress: {e}")
 
         return results

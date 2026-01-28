@@ -129,6 +129,8 @@ class FullRankingStrategy:
         max_concurrent_tasks: int = 5,
         progress_callback: Optional[callable] = None,
         delay_between_tasks: float = 0.0,
+        completed_tasks: Optional[Dict[str, TaskRankingResult]] = None,
+        save_callback: Optional[callable] = None,
     ) -> Dict[str, TaskRankingResult]:
         """Rank all tasks.
 
@@ -138,15 +140,34 @@ class FullRankingStrategy:
             max_concurrent_tasks: Maximum concurrent task evaluations
             progress_callback: Optional callback(task_id, current, total)
             delay_between_tasks: Delay in seconds between tasks (helps with rate limits)
+            completed_tasks: Optional dict of already completed tasks (for resume)
+            save_callback: Optional callback(results_dict) called after each task
 
         Returns:
             Dict mapping task_id -> TaskRankingResult
         """
-        print(f"[DEBUG] rank_all_tasks called with {len(tasks)} tasks, max_concurrent={max_concurrent_tasks}, delay={delay_between_tasks}")
-        results = {}
+        # Start with completed tasks if resuming
+        results = dict(completed_tasks) if completed_tasks else {}
+        skipped = len(results)
+
+        # Filter out already completed tasks
+        pending_tasks = {
+            task_id: prompt
+            for task_id, prompt in tasks.items()
+            if task_id not in results
+        }
+
+        if skipped > 0:
+            print(f"[RESUME] Skipping {skipped} already completed tasks, {len(pending_tasks)} remaining")
+
+        if not pending_tasks:
+            print("[RESUME] All tasks already completed")
+            return results
+
+        print(f"[DEBUG] rank_all_tasks called with {len(pending_tasks)} pending tasks, max_concurrent={max_concurrent_tasks}, delay={delay_between_tasks}")
         semaphore = asyncio.Semaphore(max_concurrent_tasks)
         total = len(tasks)
-        completed = 0
+        completed = skipped
 
         async def process_task(task_id: str, prompt: str) -> Tuple[str, TaskRankingResult]:
             nonlocal completed
@@ -154,7 +175,7 @@ class FullRankingStrategy:
             async with semaphore:
                 print(f"[DEBUG] process_task acquired semaphore: {task_id}")
                 # Add delay if sequential mode (helps with rate limits)
-                if delay_between_tasks > 0 and completed > 0:
+                if delay_between_tasks > 0 and completed > skipped:
                     print(f"[DEBUG] Waiting {delay_between_tasks}s before processing {task_id}")
                     await asyncio.sleep(delay_between_tasks)
                 result = await self.rank_task(task_id, prompt, models)
@@ -165,12 +186,19 @@ class FullRankingStrategy:
 
         task_coroutines = [
             process_task(task_id, prompt)
-            for task_id, prompt in tasks.items()
+            for task_id, prompt in pending_tasks.items()
         ]
 
         for coro in asyncio.as_completed(task_coroutines):
             task_id, result = await coro
             results[task_id] = result
+
+            # Save progress after each task
+            if save_callback:
+                try:
+                    save_callback(results)
+                except Exception as e:
+                    print(f"[WARNING] Failed to save progress: {e}")
 
         return results
 
