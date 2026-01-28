@@ -18,13 +18,30 @@ from .base import BaseJudge
 class OpenAIJudge(BaseJudge):
     """Judge using OpenAI/Azure GPT models with vision capabilities."""
 
-    # Map friendly names to OpenAI model IDs
+    # Map friendly names to OpenAI model IDs (deployment names)
     MODEL_MAP = {
         "gpt-5": "gpt-5",
+        "gpt-5.2": "gpt-5.2",
         "gpt-5-chat": "gpt-5-chat",
         "gpt-4o": "gpt-4o",
         "gpt-4-vision": "gpt-4-vision-preview",
     }
+
+    # Model-specific API versions (for Azure)
+    API_VERSION_MAP = {
+        "gpt-5.2": "2025-04-01-preview",
+    }
+
+    # Model-specific Azure endpoints
+    ENDPOINT_MAP = {
+        "gpt-5.2": "https://azure-services-fair-openai1-eastus2n7.azure-api.net",
+    }
+
+    # Default API version
+    DEFAULT_API_VERSION = "2025-03-01-preview"
+
+    # Default Azure endpoint
+    DEFAULT_ENDPOINT = "https://azure-services-fair-openai1-eastus2n3.azure-api.net"
 
     def __init__(
         self,
@@ -32,7 +49,7 @@ class OpenAIJudge(BaseJudge):
         api_key: Optional[str] = None,
         use_azure: bool = True,
         azure_endpoint: Optional[str] = None,
-        api_version: str = "2025-03-01-preview",
+        api_version: Optional[str] = None,
         max_tokens: int = 4096,
         max_retries: int = 5,
     ):
@@ -43,7 +60,7 @@ class OpenAIJudge(BaseJudge):
             api_key: OpenAI/Azure API key
             use_azure: Whether to use Azure OpenAI
             azure_endpoint: Azure endpoint URL
-            api_version: Azure API version
+            api_version: Azure API version (auto-detected if not provided)
             max_tokens: Maximum response tokens
             max_retries: Maximum retry attempts
         """
@@ -62,12 +79,20 @@ class OpenAIJudge(BaseJudge):
         if not self.api_key:
             raise ValueError("OPENAI_API_KEY environment variable or api_key parameter required")
 
+        # Determine API version (use model-specific if available)
+        if api_version is None:
+            api_version = self.API_VERSION_MAP.get(model_id, self.DEFAULT_API_VERSION)
+
         # Create client
         if use_azure:
-            self.azure_endpoint = azure_endpoint or os.environ.get(
-                "AZURE_OPENAI_ENDPOINT",
-                "https://azure-services-fair-openai1-eastus2n3.azure-api.net"
-            )
+            # Use model-specific endpoint if available, otherwise use provided or default
+            if azure_endpoint:
+                self.azure_endpoint = azure_endpoint
+            else:
+                self.azure_endpoint = self.ENDPOINT_MAP.get(
+                    model_id,
+                    os.environ.get("AZURE_OPENAI_ENDPOINT", self.DEFAULT_ENDPOINT)
+                )
             self._client = AzureOpenAI(
                 api_key=self.api_key,
                 api_version=api_version,

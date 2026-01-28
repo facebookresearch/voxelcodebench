@@ -25,6 +25,7 @@ class JudgeRegistry:
 
         # OpenAI judges
         "gpt-5": OpenAIJudge,
+        "gpt-5.2": OpenAIJudge,
         "gpt-5-chat": OpenAIJudge,
         "gpt-4o": OpenAIJudge,
     }
