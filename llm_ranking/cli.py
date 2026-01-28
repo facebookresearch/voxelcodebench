@@ -14,7 +14,7 @@ except ImportError:
     sys.exit(1)
 
 from .judges import create_judges, JudgeRegistry
-from .rankers import FullRankingStrategy
+from .rankers import FullRankingStrategy, PerAngleRankingStrategy
 from .schemas.ranking import RankingOutput
 from .integration import export_flagged_tasks, load_flagged_tasks
 from .consistency import FlaggingConfig
@@ -115,6 +115,24 @@ def cli():
     default=0.0,
     help="Delay in seconds between tasks (helps with rate limits, e.g., --delay 5)",
 )
+@click.option(
+    "--max-angles",
+    type=int,
+    default=4,
+    help="Maximum number of angles per model (1-4, reduces input size for LLMs). Default: 4",
+)
+@click.option(
+    "--max-image-size",
+    type=int,
+    default=None,
+    help="Maximum image dimension in pixels. Larger images will be resized. E.g., --max-image-size 1024",
+)
+@click.option(
+    "--strategy",
+    type=click.Choice(["full", "per-angle"]),
+    default="per-angle",
+    help="Ranking strategy: 'full' (all angles at once) or 'per-angle' (rank each angle, then aggregate). Default: per-angle",
+)
 def rank(
     screenshots_dir: str,
     tasks: str,
@@ -130,6 +148,9 @@ def rank(
     verbose: bool,
     sequential: bool,
     delay: float,
+    max_angles: int,
+    max_image_size: Optional[int],
+    strategy: str,
 ):
     """Run full ranking on screenshots using multiple LLM judges.
 
@@ -190,13 +211,33 @@ def rank(
     )
 
     # Create ranking strategy
-    strategy = FullRankingStrategy(
-        judges=judge_instances,
-        screenshots_dir=screenshots_dir,
-        flagging_config=flagging_config,
-        max_concurrent_judges=3,
-        sequential_judges=sequential,
-    )
+    click.echo(f"Using ranking strategy: {strategy}")
+
+    if strategy == "per-angle":
+        ranking_strategy = PerAngleRankingStrategy(
+            judges=judge_instances,
+            screenshots_dir=screenshots_dir,
+            flagging_config=flagging_config,
+            max_concurrent_judges=3,
+            sequential_judges=sequential,
+            max_image_size=max_image_size,
+        )
+    else:  # full
+        ranking_strategy = FullRankingStrategy(
+            judges=judge_instances,
+            screenshots_dir=screenshots_dir,
+            flagging_config=flagging_config,
+            max_concurrent_judges=3,
+            sequential_judges=sequential,
+            max_angles=max_angles,
+            max_image_size=max_image_size,
+        )
+
+    # Log image reduction settings
+    if strategy == "full" and (max_angles < 4 or max_image_size):
+        click.echo(f"Image reduction: max_angles={max_angles}, max_image_size={max_image_size or 'unlimited'}")
+    elif max_image_size:
+        click.echo(f"Image reduction: max_image_size={max_image_size}")
 
     # Compute effective settings
     effective_max_concurrent = 1 if sequential else max_concurrent
@@ -214,7 +255,7 @@ def rank(
     click.echo("\nStarting ranking...")
 
     async def run():
-        return await strategy.rank_all_tasks(
+        return await ranking_strategy.rank_all_tasks(
             task_dict,
             max_concurrent_tasks=effective_max_concurrent,
             progress_callback=progress,
@@ -232,9 +273,14 @@ def rank(
             "total_tasks": len(results),
             "tasks_flagged": len(flagged),
             "screenshots_dir": screenshots_dir,
+            "ranking_strategy": strategy,
             "flagging_config": {
                 "min_kendall_tau": min_kendall_tau,
                 "min_majority_vote": min_majority_vote,
+            },
+            "image_settings": {
+                "max_angles": max_angles if strategy == "full" else "N/A (per-angle)",
+                "max_image_size": max_image_size,
             },
         },
         task_rankings=results,

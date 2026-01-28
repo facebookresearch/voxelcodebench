@@ -5,6 +5,13 @@ import os
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import re
+import io
+
+try:
+    from PIL import Image
+    PIL_AVAILABLE = True
+except ImportError:
+    PIL_AVAILABLE = False
 
 
 class ImageLoader:
@@ -14,13 +21,23 @@ class ImageLoader:
     ANGLE_PATTERN = re.compile(r'^(.+)_Horizontal_(000deg|090deg|180deg|270deg)$')
     ANGLE_ORDER = {'000deg': 0, '090deg': 1, '180deg': 2, '270deg': 3}
 
-    def __init__(self, screenshots_dir: str):
+    def __init__(
+        self,
+        screenshots_dir: str,
+        max_angles: int = 4,
+        max_image_size: Optional[int] = None,
+    ):
         """Initialize image loader.
 
         Args:
             screenshots_dir: Base directory containing model subdirectories with screenshots
+            max_angles: Maximum number of angles to load per model (1-4, default 4)
+            max_image_size: Maximum image dimension (width/height). Images larger than this
+                           will be resized. None means no resizing.
         """
         self.screenshots_dir = Path(screenshots_dir)
+        self.max_angles = min(4, max(1, max_angles))
+        self.max_image_size = max_image_size
 
     def find_model_directories(self) -> List[str]:
         """Find all model directories in the screenshots directory.
@@ -44,7 +61,8 @@ class ImageLoader:
             model_name: The model directory name
 
         Returns:
-            List of image paths (sorted by angle for multi-angle screenshots)
+            List of image paths (sorted by angle for multi-angle screenshots),
+            limited to max_angles
         """
         model_dir = self.screenshots_dir / model_name
 
@@ -70,7 +88,9 @@ class ImageLoader:
 
         # Return multi-angle if available, otherwise single
         if multi_angle_images:
-            return [multi_angle_images[k] for k in sorted(multi_angle_images.keys())]
+            # Sort by order and limit to max_angles
+            sorted_images = [multi_angle_images[k] for k in sorted(multi_angle_images.keys())]
+            return sorted_images[:self.max_angles]
         elif single_image:
             return [single_image]
         else:
@@ -85,11 +105,6 @@ class ImageLoader:
         Returns:
             Tuple of (base64_encoded_data, media_type)
         """
-        with open(image_path, 'rb') as f:
-            image_data = f.read()
-
-        base64_data = base64.standard_b64encode(image_data).decode('utf-8')
-
         # Determine media type
         ext = image_path.suffix.lower()
         media_types = {
@@ -101,6 +116,44 @@ class ImageLoader:
         }
         media_type = media_types.get(ext, 'image/png')
 
+        # Check if resizing is needed
+        if self.max_image_size is not None and PIL_AVAILABLE:
+            with Image.open(image_path) as img:
+                width, height = img.size
+
+                # Check if image exceeds max size
+                if width > self.max_image_size or height > self.max_image_size:
+                    # Calculate new size maintaining aspect ratio
+                    if width > height:
+                        new_width = self.max_image_size
+                        new_height = int(height * (self.max_image_size / width))
+                    else:
+                        new_height = self.max_image_size
+                        new_width = int(width * (self.max_image_size / height))
+
+                    # Resize image
+                    img_resized = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
+
+                    # Save to bytes buffer
+                    buffer = io.BytesIO()
+                    # Convert RGBA to RGB for JPEG
+                    if ext in ['.jpg', '.jpeg'] and img_resized.mode == 'RGBA':
+                        img_resized = img_resized.convert('RGB')
+
+                    save_format = 'JPEG' if ext in ['.jpg', '.jpeg'] else ext[1:].upper()
+                    if save_format == 'JPG':
+                        save_format = 'JPEG'
+                    img_resized.save(buffer, format=save_format, quality=85)
+                    image_data = buffer.getvalue()
+
+                    base64_data = base64.standard_b64encode(image_data).decode('utf-8')
+                    return base64_data, media_type
+
+        # No resizing needed or PIL not available
+        with open(image_path, 'rb') as f:
+            image_data = f.read()
+
+        base64_data = base64.standard_b64encode(image_data).decode('utf-8')
         return base64_data, media_type
 
     def load_task_images_for_model(
@@ -138,10 +191,16 @@ class ImageLoader:
             models = self.find_model_directories()
 
         result = {}
+        missing_models = []
         for model_name in models:
             images = self.load_task_images_for_model(task_id, model_name)
             if images:  # Only include models that have images
                 result[model_name] = images
+            else:
+                missing_models.append(model_name)
+
+        if missing_models:
+            print(f"[WARNING] Task {task_id}: No images found for models: {missing_models}", flush=True)
 
         return result
 
@@ -176,7 +235,9 @@ class ImageLoader:
 def load_task_images(
     screenshots_dir: str,
     task_id: str,
-    models: Optional[List[str]] = None
+    models: Optional[List[str]] = None,
+    max_angles: int = 4,
+    max_image_size: Optional[int] = None,
 ) -> Dict[str, List[Tuple[str, str]]]:
     """Convenience function to load task images.
 
@@ -184,9 +245,11 @@ def load_task_images(
         screenshots_dir: Base screenshots directory
         task_id: The task identifier
         models: Optional list of model names to include
+        max_angles: Maximum number of angles to load per model (1-4)
+        max_image_size: Maximum image dimension for resizing
 
     Returns:
         Dict mapping model_name -> list of (base64_data, media_type) tuples
     """
-    loader = ImageLoader(screenshots_dir)
+    loader = ImageLoader(screenshots_dir, max_angles=max_angles, max_image_size=max_image_size)
     return loader.load_task_images_all_models(task_id, models)

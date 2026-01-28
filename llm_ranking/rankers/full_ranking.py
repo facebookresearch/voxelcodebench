@@ -20,6 +20,8 @@ class FullRankingStrategy:
         flagging_config: Optional[FlaggingConfig] = None,
         max_concurrent_judges: int = 3,
         sequential_judges: bool = False,
+        max_angles: int = 4,
+        max_image_size: Optional[int] = None,
     ):
         """Initialize full ranking strategy.
 
@@ -29,9 +31,15 @@ class FullRankingStrategy:
             flagging_config: Configuration for flagging
             max_concurrent_judges: Maximum concurrent judge evaluations
             sequential_judges: If True, run judges one at a time (helps with rate limits)
+            max_angles: Maximum number of angles per model (1-4, reduces input size)
+            max_image_size: Maximum image dimension in pixels (resizes larger images)
         """
         self.judges = judges
-        self.image_loader = ImageLoader(screenshots_dir)
+        self.image_loader = ImageLoader(
+            screenshots_dir,
+            max_angles=max_angles,
+            max_image_size=max_image_size,
+        )
         self.flagging_config = flagging_config or FlaggingConfig()
         self.max_concurrent = 1 if sequential_judges else max_concurrent_judges
         self.sequential_judges = sequential_judges
