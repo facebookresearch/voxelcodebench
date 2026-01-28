@@ -154,6 +154,8 @@ class OpenAIJudge(BaseJudge):
         # Build user content: text + images
         user_content = [{"type": "text", "text": user_prompt}] + image_content
 
+        print(f"[OpenAI] Invoking {self.model_id} with {len(image_content)} image blocks...")
+
         for attempt in range(self.max_retries):
             try:
                 # Newer models (GPT-5, o1, etc.) use max_completion_tokens
@@ -174,7 +176,9 @@ class OpenAIJudge(BaseJudge):
                 else:
                     create_kwargs["max_tokens"] = self.max_tokens
 
+                print(f"[OpenAI] Sending request (attempt {attempt + 1}/{self.max_retries})...")
                 response = self._client.chat.completions.create(**create_kwargs)
+                print(f"[OpenAI] Response received")
 
                 return response.choices[0].message.content
 

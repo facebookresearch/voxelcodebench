@@ -109,6 +109,12 @@ def cli():
     is_flag=True,
     help="Run judges sequentially (one at a time) to avoid rate limits",
 )
+@click.option(
+    "--delay",
+    type=float,
+    default=0.0,
+    help="Delay in seconds between tasks (helps with rate limits, e.g., --delay 5)",
+)
 def rank(
     screenshots_dir: str,
     tasks: str,
@@ -123,6 +129,7 @@ def rank(
     min_majority_vote: float,
     verbose: bool,
     sequential: bool,
+    delay: float,
 ):
     """Run full ranking on screenshots using multiple LLM judges.
 
@@ -191,8 +198,12 @@ def rank(
         sequential_judges=sequential,
     )
 
+    # Compute effective settings
+    effective_max_concurrent = 1 if sequential else max_concurrent
+    effective_delay = delay if delay > 0 else (2.0 if sequential else 0.0)
+
     if sequential:
-        click.echo("Running judges sequentially (one at a time) to avoid rate limits")
+        click.echo(f"Running in sequential mode (1 task, 1 judge at a time, {effective_delay}s delay) to avoid rate limits")
 
     # Progress callback
     def progress(task_id: str, current: int, total: int):
@@ -205,8 +216,9 @@ def rank(
     async def run():
         return await strategy.rank_all_tasks(
             task_dict,
-            max_concurrent_tasks=max_concurrent,
+            max_concurrent_tasks=effective_max_concurrent,
             progress_callback=progress,
+            delay_between_tasks=effective_delay,
         )
 
     results = asyncio.run(run())

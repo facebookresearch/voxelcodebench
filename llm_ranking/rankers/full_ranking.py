@@ -52,10 +52,12 @@ class FullRankingStrategy:
         Returns:
             Complete ranking result for the task
         """
+        print(f"[DEBUG] Loading images for task {task_id}...")
         # Load images for all models
         model_images = self.image_loader.load_task_images_all_models(task_id, models)
 
         if not model_images:
+            print(f"[DEBUG] No images found for task {task_id}")
             return TaskRankingResult(
                 task_id=task_id,
                 prompt=task_prompt,
@@ -75,13 +77,17 @@ class FullRankingStrategy:
             )
 
         models_to_rank = list(model_images.keys())
+        print(f"[DEBUG] Found {len(models_to_rank)} models with images: {models_to_rank}")
 
         # Run all judges concurrently
         semaphore = asyncio.Semaphore(self.max_concurrent)
 
         async def run_judge(judge: BaseJudge) -> JudgeRanking:
             async with semaphore:
-                return await judge.rank_screenshots(task_prompt, model_images)
+                print(f"[DEBUG] Running judge {judge.judge_name}...")
+                result = await judge.rank_screenshots(task_prompt, model_images)
+                print(f"[DEBUG] Judge {judge.judge_name} completed")
+                return result
 
         judge_tasks = [run_judge(judge) for judge in self.judges]
         judge_rankings = await asyncio.gather(*judge_tasks)
@@ -114,6 +120,7 @@ class FullRankingStrategy:
         models: Optional[List[str]] = None,
         max_concurrent_tasks: int = 5,
         progress_callback: Optional[callable] = None,
+        delay_between_tasks: float = 0.0,
     ) -> Dict[str, TaskRankingResult]:
         """Rank all tasks.
 
@@ -122,10 +129,12 @@ class FullRankingStrategy:
             models: Optional list of model names to evaluate
             max_concurrent_tasks: Maximum concurrent task evaluations
             progress_callback: Optional callback(task_id, current, total)
+            delay_between_tasks: Delay in seconds between tasks (helps with rate limits)
 
         Returns:
             Dict mapping task_id -> TaskRankingResult
         """
+        print(f"[DEBUG] rank_all_tasks called with {len(tasks)} tasks, max_concurrent={max_concurrent_tasks}, delay={delay_between_tasks}")
         results = {}
         semaphore = asyncio.Semaphore(max_concurrent_tasks)
         total = len(tasks)
@@ -133,7 +142,13 @@ class FullRankingStrategy:
 
         async def process_task(task_id: str, prompt: str) -> Tuple[str, TaskRankingResult]:
             nonlocal completed
+            print(f"[DEBUG] process_task waiting for semaphore: {task_id}")
             async with semaphore:
+                print(f"[DEBUG] process_task acquired semaphore: {task_id}")
+                # Add delay if sequential mode (helps with rate limits)
+                if delay_between_tasks > 0 and completed > 0:
+                    print(f"[DEBUG] Waiting {delay_between_tasks}s before processing {task_id}")
+                    await asyncio.sleep(delay_between_tasks)
                 result = await self.rank_task(task_id, prompt, models)
                 completed += 1
                 if progress_callback:
