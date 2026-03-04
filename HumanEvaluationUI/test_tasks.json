@@ -1,0 +1,11 @@
+[
+  {"index": 1, "task_id": "symbolic_pattern_3", "batch": "test", "paper_category": "Symbolic", "category": "symbolic_reasoning", "subcategory": "patterns", "difficulty": "easy", "prompt": "Create a simple repeating geometric pattern using triangles.", "num_models_rated": 8},
+  {"index": 2, "task_id": "artistic_writing_words_18", "batch": "test", "paper_category": "Symbolic", "category": "symbolic_reasoning", "subcategory": "writing", "difficulty": "medium", "prompt": "Write the word 'HELLO' using 3D block letters.", "num_models_rated": 8},
+  {"index": 3, "task_id": "artistic_writing_sentences_25", "batch": "test", "paper_category": "Symbolic", "category": "symbolic_reasoning", "subcategory": "writing", "difficulty": "hard", "prompt": "Write a short sentence using stylized 3D voxel letters.", "num_models_rated": 8},
+  {"index": 4, "task_id": "symbolic_single_shape_2", "batch": "test", "paper_category": "Geometry", "category": "geometric_structures", "subcategory": "single_shapes", "difficulty": "easy", "prompt": "Create a single geometric shape - a sphere.", "num_models_rated": 8},
+  {"index": 5, "task_id": "twist_cube", "batch": "test", "paper_category": "Geometry", "category": "geometric_structures", "subcategory": "complex_shapes", "difficulty": "medium", "prompt": "Create a twisted cube structure.", "num_models_rated": 8},
+  {"index": 6, "task_id": "wave", "batch": "test", "paper_category": "Geometry", "category": "geometric_structures", "subcategory": "complex_shapes", "difficulty": "hard", "prompt": "Create a wave-like undulating surface.", "num_models_rated": 8},
+  {"index": 7, "task_id": "starfish", "batch": "test", "paper_category": "Artistic", "category": "artistic_composition", "subcategory": "animals", "difficulty": "easy", "prompt": "Create a simple starfish.", "num_models_rated": 8},
+  {"index": 8, "task_id": "bar_stool", "batch": "test", "paper_category": "Artistic", "category": "artistic_composition", "subcategory": "furniture", "difficulty": "medium", "prompt": "Create a bar stool with four legs.", "num_models_rated": 8},
+  {"index": 9, "task_id": "rooftop", "batch": "test", "paper_category": "Artistic", "category": "artistic_composition", "subcategory": "architecture", "difficulty": "hard", "prompt": "Create a detailed rooftop scene.", "num_models_rated": 8}
+]
