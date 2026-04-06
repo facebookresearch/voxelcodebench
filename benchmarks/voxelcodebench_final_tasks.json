@@ -1,0 +1,2875 @@
+[
+  {
+    "index": 1,
+    "task_id": "symbolic_arrangement_14",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Three cubes in a horizontal line along the X-axis, spaced 280 units apart using green color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 2,
+    "task_id": "symbolic_arrangement_2",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "medium",
+    "prompt": "Create Five spheres in a circular arrangement with radius 560 at Y=0 using brown color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 3,
+    "task_id": "symbolic_arrangement_26",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "hard",
+    "prompt": "Create Six tetrahedrons arranged in a hexagon with radius 600 using WoodenFloor material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 4,
+    "task_id": "symbolic_arrangement_30",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "medium",
+    "prompt": "Create Five prisms in a circular arrangement with radius 360 at Y=0 using grey color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 5,
+    "task_id": "symbolic_arrangement_38",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Two prisms positioned 400 units apart along the Z-axis using chartreuse color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 6,
+    "task_id": "symbolic_arrangement_46",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Three cones in a horizontal line along the Y-axis, spaced 440 units apart using Bark material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 7,
+    "task_id": "symbolic_arrangement_54",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Two dodecahedrons positioned 200 units apart along the Y-axis using green color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 8,
+    "task_id": "symbolic_discrete_55",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "discrete_placement",
+    "difficulty": "hard",
+    "prompt": "Create a line of 5 white cubes starting at position (280, 120, 320) extending along the positive X-axis.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 9,
+    "task_id": "symbolic_discrete_59",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "discrete_placement",
+    "difficulty": "hard",
+    "prompt": "Create a line of 4 cubes starting at position (-120, -200, 80) extending along the positive Y-axis.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 10,
+    "task_id": "symbolic_pattern_1",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a number 4 pattern using megenta voxels at Y=40.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 11,
+    "task_id": "symbolic_pattern_4",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "easy",
+    "prompt": "Create a square outline 5x5 pattern using green voxels at Y=200.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 12,
+    "task_id": "symbolic_pattern_42",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a letter G shape using DarkTile at Y=-200.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 13,
+    "task_id": "symbolic_pattern_45",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a cube maze 7x7 using Ice at Y=40.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 14,
+    "task_id": "symbolic_pattern_5",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a letter H pattern using MuddyLeaves at Y=-40.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 15,
+    "task_id": "symbolic_single_shape_14",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "easy",
+    "prompt": "Create a wedge with Aluminium material, side length 200, at position (-200, -600, 600), rotated 45° around y-axis.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "wedge"
+    }
+  },
+  {
+    "index": 16,
+    "task_id": "symbolic_single_shape_2",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "easy",
+    "prompt": "Create a brown cone, radius 160, height 320, at position (-560, -280, 480).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "cone"
+    }
+  },
+  {
+    "index": 17,
+    "task_id": "symbolic_single_shape_31",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a dome with MetallicBlue material, radius 320, at position (400, 400, 240).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "dome"
+    }
+  },
+  {
+    "index": 18,
+    "task_id": "symbolic_single_shape_34",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a black torus, major radius 240, minor radius 80, at position (520, -80, 400).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "torus"
+    }
+  },
+  {
+    "index": 19,
+    "task_id": "symbolic_single_shape_36",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a pentagonal prism with WoodenFloor material, base size 160, height 280, at position (-520, 0, 440).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "pentagonal prism"
+    }
+  },
+  {
+    "index": 20,
+    "task_id": "symbolic_single_shape_38",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a megenta tetrahedron (Platonic solid), edge length 480, at position (-200, -280, 400).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "tetrahedron"
+    }
+  },
+  {
+    "index": 21,
+    "task_id": "symbolic_single_shape_39",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create an ellipsoid with Brass material, with dimensions (320, 200, 400), at position (-80, -560, 240).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "ellipsoid"
+    }
+  },
+  {
+    "index": 22,
+    "task_id": "symbolic_single_shape_40",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a chartreuse capsule, with dimensions (200, 80, 120), at position (-280, 80, 160).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "capsule"
+    }
+  },
+  {
+    "index": 23,
+    "task_id": "symbolic_single_shape_41",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a white dome, radius 320, at position (-240, 80, 0).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "dome"
+    }
+  },
+  {
+    "index": 24,
+    "task_id": "symbolic_single_shape_42",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a pipe with Gold material, radius 280, height 280, at position (600, -480, 160).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "pipe"
+    }
+  },
+  {
+    "index": 25,
+    "task_id": "symbolic_single_shape_43",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a pentagonal prism with Snow material, base size 240, height 560, at position (0, -320, 560).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "pentagonal prism"
+    }
+  },
+  {
+    "index": 26,
+    "task_id": "symbolic_single_shape_48",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a white capsule, with dimensions (240, 200, 120), at position (40, 600, 400).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "capsule"
+    }
+  },
+  {
+    "index": 27,
+    "task_id": "symbolic_single_shape_49",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a prism with Wall material, base size 320, height 560, at position (480, 200, 160).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "prism"
+    }
+  },
+  {
+    "index": 28,
+    "task_id": "symbolic_single_shape_51",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create an orange torus, major radius 240, minor radius 40, at position (200, 240, 360).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "torus"
+    }
+  },
+  {
+    "index": 29,
+    "task_id": "symbolic_single_shape_53",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a frustum with Ice material, base size 240, height 240, at position (-160, -80, 160).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "frustum"
+    }
+  },
+  {
+    "index": 30,
+    "task_id": "symbolic_single_shape_54",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a brown column, radius 240, height 200, at position (160, 480, 480).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "column"
+    }
+  },
+  {
+    "index": 31,
+    "task_id": "symbolic_single_shape_55",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a dome with BlackMetal material, radius 360, at position (200, -280, 560).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "dome"
+    }
+  },
+  {
+    "index": 32,
+    "task_id": "symbolic_single_shape_56",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a teal column, radius 200, height 560, at position (-40, 600, 440).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "column"
+    }
+  },
+  {
+    "index": 33,
+    "task_id": "symbolic_single_shape_57",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a star shape with Grass material, size 320, at position (480, -240, 240).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "star"
+    }
+  },
+  {
+    "index": 34,
+    "task_id": "symbolic_single_shape_58",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a staircase with Wall material, 5 steps, step height 120, at position (120, -240, 360).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "staircase"
+    }
+  },
+  {
+    "index": 35,
+    "task_id": "symbolic_single_shape_59",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a dodecahedron (Platonic solid) with Bark material, edge length 280, at position (440, 520, 360).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "dodecahedron"
+    }
+  },
+  {
+    "index": 36,
+    "task_id": "symbolic_single_shape_63",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a megenta heart shape, size 600, at position (-40, 600, 80).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "heart"
+    }
+  },
+  {
+    "index": 37,
+    "task_id": "symbolic_single_shape_70",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a blue crescent shape, size 320, at position (240, -160, 440).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "crescent"
+    }
+  },
+  {
+    "index": 38,
+    "task_id": "symbolic_single_shape_71",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a paraboloid, base radius 200, height 800, at position (-520, 240, 240).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "paraboloid"
+    }
+  },
+  {
+    "index": 39,
+    "task_id": "symbolic_single_shape_72",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a green heart shape, size 560, at position (-440, 400, 240).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "heart"
+    }
+  },
+  {
+    "index": 40,
+    "task_id": "symbolic_single_shape_73",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a blue spring, radius 160, height 560, with 7 complete turns, at position (-200, 360, 160).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "spring"
+    }
+  },
+  {
+    "index": 41,
+    "task_id": "symbolic_single_shape_74",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a yellow star shape, size 320, at position (-480, 240, 0).",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "shape": "star"
+    }
+  },
+  {
+    "index": 42,
+    "task_id": "symbolic_discrete_60",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "discrete_placement",
+    "difficulty": "hard",
+    "prompt": "Create a line of 5 rose cubes starting at position (120, -120, 160) extending along the positive X-axis.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 43,
+    "task_id": "symbolic_pattern_47",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a Fibonacci spiral approximation at Y=80.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 44,
+    "task_id": "symbolic_pattern_49",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a red number 8 shape (figure-eight) at Y=80.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 45,
+    "task_id": "symbolic_single_shape_46",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "medium",
+    "prompt": "Create a hexagonal prism with RustyMetal material, base size 360, height 320, at position (560, -200, 240).",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "shape": "hexagonal prism"
+    }
+  },
+  {
+    "index": 46,
+    "task_id": "symbolic_single_shape_62",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a hyperboloid with Aluminium material, base radius 360, height 760, at position (40, 40, 320).",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "shape": "hyperboloid"
+    }
+  },
+  {
+    "index": 47,
+    "task_id": "symbolic_single_shape_65",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a crescent shape with Aluminium material, size 200, at position (120, -120, 440).",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "shape": "crescent"
+    }
+  },
+  {
+    "index": 48,
+    "task_id": "symbolic_single_shape_67",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "hard",
+    "prompt": "Create a white paraboloid, base radius 240, height 440, at position (-560, 600, 40).",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "shape": "paraboloid"
+    }
+  },
+  {
+    "index": 49,
+    "task_id": "symbolic_arrangement_58",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Three pyramids in a horizontal line along the Y-axis, spaced 520 units apart using grey color.",
+    "num_models_rated": 6
+  },
+  {
+    "index": 50,
+    "task_id": "symbolic_discrete_53",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "discrete_placement",
+    "difficulty": "hard",
+    "prompt": "Create a line of 5 white cubes starting at position (240, 200, 160) extending along the positive X-axis.",
+    "num_models_rated": 6
+  },
+  {
+    "index": 51,
+    "task_id": "symbolic_discrete_54",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "discrete_placement",
+    "difficulty": "hard",
+    "prompt": "Create a line of 5 Wall cubes starting at position (-360, -400, 200) extending along the positive X-axis.",
+    "num_models_rated": 6
+  },
+  {
+    "index": 52,
+    "task_id": "symbolic_pattern_46",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a green letter Q shape at Y=80.",
+    "num_models_rated": 6
+  },
+  {
+    "index": 53,
+    "task_id": "symbolic_pattern_48",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "hard",
+    "prompt": "Create a letter B shape (with curves) using Snow at Y=200.",
+    "num_models_rated": 6
+  },
+  {
+    "index": 54,
+    "task_id": "symbolic_arrangement_5",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "medium",
+    "prompt": "Create Four cones in a square formation with side length 480 using yellow color.",
+    "num_models_rated": 1
+  },
+  {
+    "index": 55,
+    "task_id": "symbolic_arrangement_6",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "hard",
+    "prompt": "Create Six planes arranged in a hexagon with radius 200 using orange color.",
+    "num_models_rated": 1
+  },
+  {
+    "index": 56,
+    "task_id": "symbolic_single_shape_29",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "single_3d_object_shape",
+    "difficulty": "easy",
+    "prompt": "Create an orange cube, side length 360, centered at position (-320, -400, 80).",
+    "num_models_rated": 1,
+    "extra_metadata": {
+      "shape": "cube"
+    }
+  },
+  {
+    "index": 57,
+    "task_id": "artistic_writing_words_59",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "writing_systems",
+    "difficulty": "medium",
+    "prompt": "Create the word 'VOXEL' in Latin script using chartreuse color.",
+    "num_models_rated": 0,
+    "extra_metadata": {
+      "script": "Latin",
+      "word": "VOXEL"
+    }
+  },
+  {
+    "index": 58,
+    "task_id": "artistic_writing_words_56",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "writing_systems",
+    "difficulty": "medium",
+    "prompt": "Create the emoji sequence '😀🌍' (Happy Face + Earth).",
+    "num_models_rated": 0,
+    "extra_metadata": {
+      "script": "Emoji",
+      "word": "😀🌍"
+    }
+  },
+  {
+    "index": 59,
+    "task_id": "symbolic_molecule_ethanol",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "hard",
+    "prompt": "Ball-and-stick model of Ethanol (C2H5OH) with label.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 60,
+    "task_id": "symbolic_molecule_h2o",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "easy",
+    "prompt": "Ball-and-stick model of Water (H2O).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 61,
+    "task_id": "symbolic_molecule_co2",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "easy",
+    "prompt": "Ball-and-stick model of Carbon Dioxide (CO2).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 62,
+    "task_id": "symbolic_molecule_ch4",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "easy",
+    "prompt": "Ball-and-stick model of Methane (CH4).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 63,
+    "task_id": "symbolic_molecule_nh3",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "easy",
+    "prompt": "Ball-and-stick model of Ammonia (NH3).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 64,
+    "task_id": "symbolic_molecule_nacl",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "medium",
+    "prompt": "Ball-and-stick model of Sodium Chloride (NaCl).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 65,
+    "task_id": "symbolic_molecule_o2",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "easy",
+    "prompt": "Ball-and-stick model of Oxygen (O2).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 66,
+    "task_id": "symbolic_molecule_c6h12o6",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "hard",
+    "prompt": "Ball-and-stick model of Glucose (C6H12O6).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 67,
+    "task_id": "symbolic_molecule_h2so4",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "hard",
+    "prompt": "Ball-and-stick model of Sulfuric Acid (H2SO4).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 68,
+    "task_id": "symbolic_molecule_c6h6",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "hard",
+    "prompt": "Ball-and-stick model of Benzene (C6H6).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 69,
+    "task_id": "symbolic_molecule_caco3",
+    "batch": "new",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "molecular_models",
+    "difficulty": "medium",
+    "prompt": "Ball-and-stick model of Calcium Carbonate (CaCO3).",
+    "num_models_rated": 0
+  },
+  {
+    "index": 70,
+    "task_id": "symbolic_arrangement_1",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Three planes in a horizontal line along the Z-axis, spaced 280 units apart using Stone material.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 71,
+    "task_id": "symbolic_arrangement_10",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Three beams in a horizontal line along the Y-axis, spaced 280 units apart using sand color.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 72,
+    "task_id": "symbolic_arrangement_11",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create A vertical stack of 6 slabs starting at the origin using LightTile material.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 73,
+    "task_id": "symbolic_arrangement_12",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create A vertical stack of 3 cones starting at the origin using grey color.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 74,
+    "task_id": "symbolic_arrangement_13",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Two pyramids positioned 240 units apart along the Z-axis using MetallicBlue material.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 75,
+    "task_id": "symbolic_arrangement_14",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Two rings positioned 560 units apart along the Z-axis using megenta color.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 76,
+    "task_id": "symbolic_arrangement_15",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create A vertical stack of 4 wedges starting at the origin using Gold material.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 77,
+    "task_id": "symbolic_arrangement_16",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "simple_spatial_arrangements",
+    "difficulty": "easy",
+    "prompt": "Create Three cylinders in a horizontal line along the Y-axis, spaced 520 units apart using grey color.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 78,
+    "task_id": "geometric_surface_92",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "medium",
+    "prompt": "Generate an organic blob: sphere (radius 400) with 5 random protrusions, smoothed using chartreuse color.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 79,
+    "task_id": "geometric_surface_94",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "hard",
+    "prompt": "Generate a terrain with 3 peaks of varying heights using green color.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 80,
+    "task_id": "geometric_surface_95",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "medium",
+    "prompt": "Generate a smooth torus (major 480, minor 160) with 2 smoothing iterations using sand color.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 81,
+    "task_id": "geometric_surface_98",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "medium",
+    "prompt": "Generate a bumpy sphere: sphere (radius 280) with random height variation using MetallicBlue material.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 82,
+    "task_id": "geometric_surface_99",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "hard",
+    "prompt": "Generate a flowing surface: parametric wave pattern 760x880 grid using LightWall material.",
+    "num_models_rated": 7
+  },
+  {
+    "index": 83,
+    "task_id": "geometric_surface_85",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "hard",
+    "prompt": "Generate a terrain surface: 640x1120 grid with wave height variation (amplitude 120) using Snow material.",
+    "num_models_rated": 4
+  },
+  {
+    "index": 84,
+    "task_id": "geometric_surface_90",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "hard",
+    "prompt": "Generate a flowing surface: parametric wave pattern 1040x1040 grid using yellow color.",
+    "num_models_rated": 2
+  },
+  {
+    "index": 85,
+    "task_id": "geometric_surface_97",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "surface_generation",
+    "difficulty": "hard",
+    "prompt": "Generate a flowing surface: parametric wave pattern 840x1120 grid using blue color.",
+    "num_models_rated": 1
+  },
+  {
+    "index": 86,
+    "task_id": "geometric_iterative_20",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "iterative_construction",
+    "difficulty": "easy",
+    "prompt": "Build a circular arrangement of 280 spheres (radius 80) in a circle of radius 440 at Y=0 using chartreuse color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 87,
+    "task_id": "geometric_iterative_27",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "iterative_construction",
+    "difficulty": "medium",
+    "prompt": "Build a spiral staircase with 440 steps, each rotated 45 degrees and elevated 120 units using teal color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 88,
+    "task_id": "geometric_iterative_28",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "iterative_construction",
+    "difficulty": "hard",
+    "prompt": "Build a wave pattern: 440 cylinders (radius 160, height 320) with sinusoidal height variation using teal color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 89,
+    "task_id": "geometric_iterative_3",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "iterative_construction",
+    "difficulty": "easy",
+    "prompt": "Build a row of 240 columns (cylinders: radius 160, height 440), spaced 200 units apart along X-axis using Gravel material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 90,
+    "task_id": "geometric_iterative_36",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "iterative_construction",
+    "difficulty": "medium",
+    "prompt": "Build a gradient structure: 480 cubes increasing in size from 160 to 480, stacked vertically with 320 unit spacing using Gravel material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 91,
+    "task_id": "geometric_iterative_41",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "iterative_construction",
+    "difficulty": "medium",
+    "prompt": "Build a gradient structure: 440 cubes increasing in size from 120 to 320, stacked vertically with 320 unit spacing using Brass material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 92,
+    "task_id": "geometric_parametric_100",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "medium",
+    "prompt": "Create a torus with major radius 480 and minor radius 200 using Grass material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 93,
+    "task_id": "geometric_parametric_64",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "hard",
+    "prompt": "Create a spiral staircase with 4 steps, each rotated 45 degrees using WoodenFloor material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 94,
+    "task_id": "geometric_parametric_66",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "easy",
+    "prompt": "Create a dome (hemisphere) with radius 440 using orange color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 95,
+    "task_id": "geometric_parametric_67",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "medium",
+    "prompt": "Create a star shape with 5 points, outer radius 240, inner radius 80 using MetallicBlue material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 96,
+    "task_id": "geometric_parametric_69",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 480x480x680, rotating 90 degrees from bottom to top using green color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 97,
+    "task_id": "geometric_parametric_70",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "medium",
+    "prompt": "Create an octagonal prism with side length 320, height 400 using yellow color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 98,
+    "task_id": "geometric_parametric_73",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 480x480x360, rotating 270 degrees from bottom to top using yellow color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 99,
+    "task_id": "geometric_parametric_92",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "hard",
+    "prompt": "Create a helix with radius 360, pitch 80, making 5 complete rotations using WoodenFloor material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 100,
+    "task_id": "geometric_parametric_95",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "medium",
+    "prompt": "Create a star shape with 5 points, outer radius 280, inner radius 160 using green color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 101,
+    "task_id": "geometric_parametric_96",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "medium",
+    "prompt": "Create an arch with outer radius 240, inner radius 200, thickness 80 using white color.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 102,
+    "task_id": "geometric_parametric_99",
+    "batch": "batch2",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "medium",
+    "prompt": "Create a torus with major radius 560 and minor radius 80 using Brass material.",
+    "num_models_rated": 8
+  },
+  {
+    "index": 103,
+    "task_id": "geometric_parametric_3",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "parameterized_primitives",
+    "difficulty": "hard",
+    "prompt": "Create a twisted cube: 360x360x360, rotating 135 degrees from bottom to top using LightStone material.",
+    "num_models_rated": 2
+  },
+  {
+    "index": 104,
+    "task_id": "geometric_operations_1",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 360) placed on top of a cylinder (radius 320, height 800) using white color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "placement"
+    }
+  },
+  {
+    "index": 105,
+    "task_id": "geometric_operations_16",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a cube (size 320) cut in half and one half placed next to the other using grey color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 106,
+    "task_id": "geometric_operations_23",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a cube (size 600) cut in half and one half placed next to the other using LightTile material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 107,
+    "task_id": "geometric_operations_24",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a sphere (radius 320) intersected with cube (size 480) using MuddyLeaves material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "intersect"
+    }
+  },
+  {
+    "index": 108,
+    "task_id": "geometric_operations_26",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 400) placed on top of a cylinder (radius 280, height 760) using teal color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "placement"
+    }
+  },
+  {
+    "index": 109,
+    "task_id": "geometric_operations_31",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a sphere (radius 120) cut in half, with halves placed 280 units apart using Ice material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 110,
+    "task_id": "geometric_operations_33",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 360) and sphere (radius 240) at same position, return union using MuddyLeaves material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "union"
+    }
+  },
+  {
+    "index": 111,
+    "task_id": "geometric_operations_4",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a sphere (radius 240) placed next to a pyramid (base 360, height 480) using teal color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "placement"
+    }
+  },
+  {
+    "index": 112,
+    "task_id": "geometric_operations_40",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a cylinder (radius 280, height 520) split into two halves placed on opposite sides using teal color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 113,
+    "task_id": "geometric_operations_46",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "hard",
+    "prompt": "Create a cube (size 560) with four cylindrical holes at corners (radius 240) using LightWall material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "subtract"
+    }
+  },
+  {
+    "index": 114,
+    "task_id": "geometric_operations_47",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a cylinder (radius 280, height 640) split into two halves placed on opposite sides using blue color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 115,
+    "task_id": "geometric_operations_49",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a sphere (radius 160) placed next to a pyramid (base 480, height 760)",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "placement"
+    }
+  },
+  {
+    "index": 116,
+    "task_id": "geometric_operations_57",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a cube (size 400) with cylindrical hole through it along Y-axis (radius 160) using MetallicBlue material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "subtract"
+    }
+  },
+  {
+    "index": 117,
+    "task_id": "geometric_operations_58",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a sphere (radius 200) with a cubic cutout (size 520) using white color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "subtract"
+    }
+  },
+  {
+    "index": 118,
+    "task_id": "geometric_operations_6",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a torus (major 200, minor 120) placed around a cylinder (radius 200, height 440) using BlackMetal material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "placement"
+    }
+  },
+  {
+    "index": 119,
+    "task_id": "geometric_operations_65",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a cube (size 520) cut in half and one half placed next to the other using Bark material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 120,
+    "task_id": "geometric_operations_70",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 360) placed on top of a cylinder (radius 120, height 520) using RustyMetal material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "placement"
+    }
+  },
+  {
+    "index": 121,
+    "task_id": "geometric_operations_71",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a cube (size 480) cut in half and one half placed next to the other using BlackMetal material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 122,
+    "task_id": "geometric_operations_73",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 320) and sphere (radius 160) at same position, return union using Stone material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "union"
+    }
+  },
+  {
+    "index": 123,
+    "task_id": "geometric_operations_75",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a torus (major 480, minor 320) placed around a cylinder (radius 240, height 480) using Stone material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "placement"
+    }
+  },
+  {
+    "index": 124,
+    "task_id": "geometric_operations_81",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 640) with a spherical hole (radius 120) carved from center using green color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "subtract"
+    }
+  },
+  {
+    "index": 125,
+    "task_id": "geometric_operations_83",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 400) with a spherical hole (radius 200) carved from center using MuddyLeaves material.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "subtract"
+    }
+  },
+  {
+    "index": 126,
+    "task_id": "geometric_operations_84",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "medium",
+    "prompt": "Create a sphere (radius 280) cut in half, with halves placed 480 units apart using megenta color.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "operation": "cut_and_place"
+    }
+  },
+  {
+    "index": 127,
+    "task_id": "geometric_operations_10",
+    "batch": "batch1",
+    "paper_category": "Geometric",
+    "category": "geometric_construction",
+    "subcategory": "geometry_operations",
+    "difficulty": "easy",
+    "prompt": "Create a cube (size 520) and sphere (radius 320) at same position, return union using Grass material.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "operation": "union"
+    }
+  },
+  {
+    "index": 128,
+    "task_id": "artistic_animal_1",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a wolf.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "wolf"
+    }
+  },
+  {
+    "index": 129,
+    "task_id": "artistic_animal_10",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a pig with curly tail.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "pig"
+    }
+  },
+  {
+    "index": 130,
+    "task_id": "artistic_animal_11",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a tiny hummingbird.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "hummingbird"
+    }
+  },
+  {
+    "index": 131,
+    "task_id": "artistic_animal_13",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a bald eagle with spread wings.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "eagle"
+    }
+  },
+  {
+    "index": 132,
+    "task_id": "artistic_animal_16",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a jellyfish with tentacles.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "jellyfish"
+    }
+  },
+  {
+    "index": 133,
+    "task_id": "artistic_animal_17",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a clownfish with stripes.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "clownfish"
+    }
+  },
+  {
+    "index": 134,
+    "task_id": "artistic_animal_3",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a sea turtle with shell.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "sea turtle"
+    }
+  },
+  {
+    "index": 135,
+    "task_id": "artistic_animal_6",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a hippopotamus.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "hippo"
+    }
+  },
+  {
+    "index": 136,
+    "task_id": "artistic_animal_7",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of an octopus with 8 tentacles.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "octopus"
+    }
+  },
+  {
+    "index": 137,
+    "task_id": "artistic_animal_9",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a rhinoceros with horn.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "animal_type": "rhino"
+    }
+  },
+  {
+    "index": 138,
+    "task_id": "artistic_fruit_6",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "fruits",
+    "difficulty": "medium",
+    "prompt": "Create a honeydew melon.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "fruit_type": "honeydew"
+    }
+  },
+  {
+    "index": 139,
+    "task_id": "artistic_fruit_8",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "fruits",
+    "difficulty": "hard",
+    "prompt": "Create a bunch of grapes.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "fruit_type": "grape bunch"
+    }
+  },
+  {
+    "index": 140,
+    "task_id": "artistic_housing_10",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "medium",
+    "prompt": "Build a simple house with walls, roof, door, and windows.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "structure_type": "family house"
+    }
+  },
+  {
+    "index": 141,
+    "task_id": "artistic_housing_12",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "easy",
+    "prompt": "Build a single-story bungalow.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "structure_type": "bungalow"
+    }
+  },
+  {
+    "index": 142,
+    "task_id": "artistic_housing_2",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "hard",
+    "prompt": "Build a sports stadium.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "structure_type": "stadium"
+    }
+  },
+  {
+    "index": 143,
+    "task_id": "artistic_housing_54",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "hard",
+    "prompt": "Build a beach house on stilts.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "structure_type": "beach house"
+    }
+  },
+  {
+    "index": 144,
+    "task_id": "artistic_housing_6",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "hard",
+    "prompt": "Build a cinema building with screen room.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "structure_type": "cinema"
+    }
+  },
+  {
+    "index": 145,
+    "task_id": "artistic_housing_8",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "hard",
+    "prompt": "Build a shopping mall.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "structure_type": "shopping mall"
+    }
+  },
+  {
+    "index": 146,
+    "task_id": "artistic_natural_11",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "natural_forms",
+    "difficulty": "medium",
+    "prompt": "Create a cactus with spines.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "form_type": "cactus"
+    }
+  },
+  {
+    "index": 147,
+    "task_id": "artistic_natural_15",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "natural_forms",
+    "difficulty": "easy",
+    "prompt": "Create a fluffy cloud.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "form_type": "cloud"
+    }
+  },
+  {
+    "index": 148,
+    "task_id": "artistic_natural_20",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "natural_forms",
+    "difficulty": "medium",
+    "prompt": "Create a winding river.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "form_type": "river"
+    }
+  },
+  {
+    "index": 149,
+    "task_id": "artistic_natural_28",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "natural_forms",
+    "difficulty": "medium",
+    "prompt": "Create a meteor with trail.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "form_type": "meteor"
+    }
+  },
+  {
+    "index": 150,
+    "task_id": "artistic_natural_4",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "natural_forms",
+    "difficulty": "hard",
+    "prompt": "Create a palm tree with fronds.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "form_type": "palm tree"
+    }
+  },
+  {
+    "index": 151,
+    "task_id": "artistic_object_10",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "easy",
+    "prompt": "Create a rectangular dining table with legs.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "object_type": "dining table"
+    }
+  },
+  {
+    "index": 152,
+    "task_id": "artistic_object_11",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create an open laptop computer.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "object_type": "laptop computer"
+    }
+  },
+  {
+    "index": 153,
+    "task_id": "artistic_object_2",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a golf club with head.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "object_type": "golf club"
+    }
+  },
+  {
+    "index": 154,
+    "task_id": "artistic_object_4",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "hard",
+    "prompt": "Create a desktop computer with monitor and tower.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "object_type": "desktop computer"
+    }
+  },
+  {
+    "index": 155,
+    "task_id": "artistic_object_7",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "hard",
+    "prompt": "Create a wardrobe with double doors.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "object_type": "wardrobe closet"
+    }
+  },
+  {
+    "index": 156,
+    "task_id": "artistic_vehicle_1",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a passenger ferry.",
+    "num_models_rated": 8,
+    "extra_metadata": {
+      "vehicle_type": "ferry boat"
+    }
+  },
+  {
+    "index": 157,
+    "task_id": "artistic_animal_18",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a walrus with tusks.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "walrus"
+    }
+  },
+  {
+    "index": 158,
+    "task_id": "artistic_animal_19",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a horse with mane and tail.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "horse"
+    }
+  },
+  {
+    "index": 159,
+    "task_id": "artistic_animal_21",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a koala bear on branch.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "koala"
+    }
+  },
+  {
+    "index": 160,
+    "task_id": "artistic_animal_23",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a simple geometric representation of a lion with mane.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "lion"
+    }
+  },
+  {
+    "index": 161,
+    "task_id": "artistic_animal_25",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a dolphin with fin.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "dolphin"
+    }
+  },
+  {
+    "index": 162,
+    "task_id": "artistic_animal_27",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a simple geometric representation of a rabbit with long ears.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "rabbit"
+    }
+  },
+  {
+    "index": 163,
+    "task_id": "artistic_animal_33",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a chameleon on branch in a climbing pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "chameleon"
+    }
+  },
+  {
+    "index": 164,
+    "task_id": "artistic_animal_35",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a robin with red breast in a standing pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "robin"
+    }
+  },
+  {
+    "index": 165,
+    "task_id": "artistic_animal_38",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a penguin in a standing pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "penguin"
+    }
+  },
+  {
+    "index": 166,
+    "task_id": "artistic_animal_39",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "easy",
+    "prompt": "Create a hamster in a running pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "hamster"
+    }
+  },
+  {
+    "index": 167,
+    "task_id": "artistic_animal_42",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a sloth hanging from branch in a hanging pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "sloth"
+    }
+  },
+  {
+    "index": 168,
+    "task_id": "artistic_animal_45",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a cow with horns in a lying down pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "cow"
+    }
+  },
+  {
+    "index": 169,
+    "task_id": "artistic_animal_48",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a deer with antlers in a walking pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "deer"
+    }
+  },
+  {
+    "index": 170,
+    "task_id": "artistic_animal_50",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create an elegant swan in a floating pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "swan"
+    }
+  },
+  {
+    "index": 171,
+    "task_id": "artistic_animal_51",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a toucan with large beak in a perching pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "toucan"
+    }
+  },
+  {
+    "index": 172,
+    "task_id": "artistic_animal_53",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "hard",
+    "prompt": "Create a blue whale in a floating pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "whale"
+    }
+  },
+  {
+    "index": 173,
+    "task_id": "artistic_animal_55",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "medium",
+    "prompt": "Create a tabby cat with stripes in a standing pose using basic geometric shapes.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "animal_type": "tabby cat"
+    }
+  },
+  {
+    "index": 174,
+    "task_id": "artistic_fruit_1",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "fruits",
+    "difficulty": "medium",
+    "prompt": "Create a persimmon fruit.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "fruit_type": "persimmon"
+    }
+  },
+  {
+    "index": 175,
+    "task_id": "artistic_housing_18",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "easy",
+    "prompt": "Build a storage shed.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "structure_type": "shed"
+    }
+  },
+  {
+    "index": 176,
+    "task_id": "artistic_natural_17",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "natural_forms",
+    "difficulty": "medium",
+    "prompt": "Create a floating iceberg.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "form_type": "iceberg"
+    }
+  },
+  {
+    "index": 177,
+    "task_id": "artistic_object_1",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "easy",
+    "prompt": "Create a smartphone with screen.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "smartphone"
+    }
+  },
+  {
+    "index": 178,
+    "task_id": "artistic_object_100",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a desk globe on stand.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "globe"
+    }
+  },
+  {
+    "index": 179,
+    "task_id": "artistic_object_3",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "easy",
+    "prompt": "Create a ceramic flower pot.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "flower pot"
+    }
+  },
+  {
+    "index": 180,
+    "task_id": "artistic_object_5",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a tape measure.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "tape measure"
+    }
+  },
+  {
+    "index": 181,
+    "task_id": "artistic_object_6",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a travel suitcase.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "suitcase"
+    }
+  },
+  {
+    "index": 182,
+    "task_id": "artistic_object_8",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a dinner fork with four prongs.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "dinner fork"
+    }
+  },
+  {
+    "index": 183,
+    "task_id": "artistic_object_82",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a tall floor lamp.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "floor lamp"
+    }
+  },
+  {
+    "index": 184,
+    "task_id": "artistic_object_85",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a decorative vase.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "vase"
+    }
+  },
+  {
+    "index": 185,
+    "task_id": "artistic_object_87",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a video game controller with buttons.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "game controller"
+    }
+  },
+  {
+    "index": 186,
+    "task_id": "artistic_object_88",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a soccer ball with hexagons.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "soccer ball"
+    }
+  },
+  {
+    "index": 187,
+    "task_id": "artistic_object_89",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a woven basket.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "basket"
+    }
+  },
+  {
+    "index": 188,
+    "task_id": "artistic_object_9",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a wine glass with stem and base.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "wine glass"
+    }
+  },
+  {
+    "index": 189,
+    "task_id": "artistic_object_92",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "hard",
+    "prompt": "Create an open umbrella.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "open umbrella"
+    }
+  },
+  {
+    "index": 190,
+    "task_id": "artistic_object_93",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a tall bookshelf with five shelves.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "tall bookshelf"
+    }
+  },
+  {
+    "index": 191,
+    "task_id": "artistic_object_94",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "hard",
+    "prompt": "Create a pair of scissors.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "pair of scissors"
+    }
+  },
+  {
+    "index": 192,
+    "task_id": "artistic_object_95",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "easy",
+    "prompt": "Create a wooden pencil with eraser.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "wooden pencil"
+    }
+  },
+  {
+    "index": 193,
+    "task_id": "artistic_object_96",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a dining chair with seat, backrest, and four legs.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "dining chair"
+    }
+  },
+  {
+    "index": 194,
+    "task_id": "artistic_object_97",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "medium",
+    "prompt": "Create a clipboard with clip.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "clipboard"
+    }
+  },
+  {
+    "index": 195,
+    "task_id": "artistic_object_98",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "everyday_objects",
+    "difficulty": "hard",
+    "prompt": "Create a mechanical gear with teeth.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "object_type": "mechanical gear"
+    }
+  },
+  {
+    "index": 196,
+    "task_id": "artistic_vehicle_11",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a monster truck with huge tires.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "monster truck"
+    }
+  },
+  {
+    "index": 197,
+    "task_id": "artistic_vehicle_15",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "medium",
+    "prompt": "Create a mountain bicycle with thick tires.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "mountain bike"
+    }
+  },
+  {
+    "index": 198,
+    "task_id": "artistic_vehicle_16",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "easy",
+    "prompt": "Create a child's tricycle.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "tricycle"
+    }
+  },
+  {
+    "index": 199,
+    "task_id": "artistic_vehicle_22",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a vintage 1950s car.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "vintage car"
+    }
+  },
+  {
+    "index": 200,
+    "task_id": "artistic_vehicle_24",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "medium",
+    "prompt": "Create a police car with lights.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "police car"
+    }
+  },
+  {
+    "index": 201,
+    "task_id": "artistic_vehicle_28",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a fire truck with ladder.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "fire truck"
+    }
+  },
+  {
+    "index": 202,
+    "task_id": "artistic_vehicle_33",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "medium",
+    "prompt": "Create an ambulance with cross.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "ambulance"
+    }
+  },
+  {
+    "index": 203,
+    "task_id": "artistic_vehicle_36",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "medium",
+    "prompt": "Create a glider aircraft.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "glider"
+    }
+  },
+  {
+    "index": 204,
+    "task_id": "artistic_vehicle_38",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a seaplane with floats.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "seaplane"
+    }
+  },
+  {
+    "index": 205,
+    "task_id": "artistic_vehicle_39",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a long limousine.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "limousine"
+    }
+  },
+  {
+    "index": 206,
+    "task_id": "artistic_vehicle_40",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "medium",
+    "prompt": "Create a small fishing boat.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "fishing boat"
+    }
+  },
+  {
+    "index": 207,
+    "task_id": "artistic_vehicle_44",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "medium",
+    "prompt": "Create a delivery van.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "delivery van"
+    }
+  },
+  {
+    "index": 208,
+    "task_id": "artistic_vehicle_47",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a city bus with windows.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "city bus"
+    }
+  },
+  {
+    "index": 209,
+    "task_id": "artistic_vehicle_48",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a cement mixer truck.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "cement mixer"
+    }
+  },
+  {
+    "index": 210,
+    "task_id": "artistic_vehicle_50",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "medium",
+    "prompt": "Create a hot air balloon with basket.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "hot air balloon"
+    }
+  },
+  {
+    "index": 211,
+    "task_id": "symbolic_pattern_3",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "pattern_reconstruction",
+    "difficulty": "easy",
+    "prompt": "Create a letter L shape using LightTile at Y=-40.",
+    "num_models_rated": 0
+  },
+  {
+    "index": 212,
+    "task_id": "artistic_writing_words_18",
+    "batch": "batch2",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "writing_systems",
+    "difficulty": "medium",
+    "prompt": "Create the Chinese character '光' (Light) using megenta color.",
+    "num_models_rated": 0,
+    "extra_metadata": {
+      "script": "Chinese",
+      "word": "光"
+    }
+  },
+  {
+    "index": 213,
+    "task_id": "artistic_writing_sentences_1",
+    "batch": "batch1",
+    "paper_category": "Symbolic",
+    "category": "symbolic_reasoning",
+    "subcategory": "writing_systems",
+    "difficulty": "hard",
+    "prompt": "Create the sentence 'HELLO WORLD' in Latin using teal voxels arranged in 3D space with proper spacing between words.",
+    "num_models_rated": 0,
+    "extra_metadata": {
+      "script": "Latin"
+    }
+  },
+  {
+    "index": 214,
+    "task_id": "artistic_vehicle_7",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "easy",
+    "prompt": "Create a canoe with paddles.",
+    "num_models_rated": 0,
+    "extra_metadata": {
+      "vehicle_type": "canoe"
+    }
+  },
+  {
+    "index": 215,
+    "task_id": "artistic_vehicle_55",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a vintage biplane with two wings.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "biplane"
+    }
+  },
+  {
+    "index": 216,
+    "task_id": "artistic_animal_29",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "animals",
+    "difficulty": "easy",
+    "prompt": "Create a simple geometric representation of a starfish with 5 arms.",
+    "num_models_rated": 6,
+    "extra_metadata": {
+      "animal_type": "starfish"
+    }
+  },
+  {
+    "index": 217,
+    "task_id": "artistic_housing_57",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "hard",
+    "prompt": "Build a penthouse apartment on rooftop.",
+    "num_models_rated": 0,
+    "extra_metadata": {
+      "structure_type": "penthouse"
+    }
+  },
+  {
+    "index": 218,
+    "task_id": "artistic_housing_56",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "housing_and_buildings",
+    "difficulty": "medium",
+    "prompt": "Build a grain silo.",
+    "num_models_rated": 0,
+    "extra_metadata": {
+      "structure_type": "grain silo"
+    }
+  },
+  {
+    "index": 219,
+    "task_id": "artistic_vehicle_4",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a luxury yacht.",
+    "num_models_rated": 6,
+    "extra_metadata": {
+      "vehicle_type": "yacht"
+    }
+  },
+  {
+    "index": 220,
+    "task_id": "artistic_vehicle_54",
+    "batch": "batch2",
+    "paper_category": "Artistic",
+    "category": "artistic_composition",
+    "subcategory": "vehicles",
+    "difficulty": "hard",
+    "prompt": "Create a fighter jet with weapons.",
+    "num_models_rated": 7,
+    "extra_metadata": {
+      "vehicle_type": "fighter jet"
+    }
+  }
+]
